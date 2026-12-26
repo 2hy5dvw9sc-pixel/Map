@@ -57,7 +57,7 @@ button[aria-pressed=true]{background:var(--sign);border-color:var(--sign);color:
 .ends span:nth-child(2){color:var(--red);font-weight:700}
 button{white-space:nowrap}.row>span{white-space:nowrap}
 #btns{gap:6px}#btns button{flex:1;padding:6px 2px;font-size:14px}
-#gps,#cam{flex:1;padding:6px 4px;font-size:15px;background:var(--sign);border-color:var(--sign);color:#fff}#gps[aria-pressed=true],#cam[aria-pressed=true]{background:var(--p);color:var(--ink);border-color:var(--line)}[hidden]{display:none!important}
+#gps,#cam{flex:1;padding:6px 4px;font-size:15px}#gps.wait,#cam.wait{background:var(--num);border-color:var(--num);color:#10201b}[hidden]{display:none!important}
 #more{position:fixed;inset:auto 0 0 0;margin:auto;width:100%;max-width:560px;max-height:82vh;overflow:auto;border:0;border-radius:14px 14px 0 0;background:var(--p);color:var(--ink);padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
 #more::backdrop{background:#0006}
 #more h2{font-size:19px;line-height:1.2;margin:18px 0 8px}#more h2:first-of-type{margin-top:0}
@@ -87,7 +87,7 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <h2>Playback</h2><div class="seg" id="rate"><button data-r="1">Real time</button><button data-r="4">4 times</button><button data-r="12">12 times</button></div>
  <h2>Your speed traps</h2><p>Marks the spot where the car is now. Saved in this browser only.</p>
  <button id="mark">Mark a speed trap here</button><ul id="marks"></ul>
- <h2>Using GPS</h2><p id="gnote">Tap Follow my GPS before you set off, with the phone fixed in a holder. The app watches your position, direction, speed and the daylight. It speaks for groups of crashes and for serious ones, and only shows the minor single ones. Only Camera watch looks at the road itself. Do not touch it while driving. Your position stays on this phone.</p>
+ <h2>Using GPS</h2><p id="gnote">Tap Turn on GPS before you set off, with the phone fixed in a holder. The app watches your position, direction, speed and the daylight. It speaks for groups of crashes and for serious ones, and only shows the minor single ones. Only Camera watch looks at the road itself. Do not touch it while driving. Your position stays on this phone.</p>
  <h2>Camera watch</h2><p>In the app version, the phone camera looks for cars, lorries, buses, motorbikes, bicycles, people and animals, and draws them in the 3D view. Pictures stay on the phone and are not saved. It is experimental: it will miss things, distances are rough, and it is poor in the dark, rain or low sun. Never rely on it.</p>
  <button id="demo">Show example hazards</button>
  <h2>What this is</h2><p>A 3D companion for these two routes, not a full sat nav. It gives no directions once you leave the route. The road lines are fitted through recorded crash positions, so they can be a few hundred metres out where records are sparse. Hills, junctions and scenery are simplified, not surveyed. Speed limits come from old crash records and may have changed. Never steer by it.</p>
@@ -427,7 +427,7 @@ function build(){const c=(real?real.list:[]).slice().sort((a,b)=>a.s-b.s),o=[];
  $('marks').replaceChildren(...marks.map((m,i)=>{const l=document.createElement('li'),b=document.createElement('button');l.textContent=(markS(m)/1609).toFixed(1)+' miles from Ely, '+m.on;b.textContent='Remove';b.onclick=()=>{allMarks=allMarks.filter(q=>q!==m);store.set('ely-marks',allMarks);build()};l.append(b);return l}));tagBuild()}
 const go=h=>!h.d||h.d===st.dir,rel=h=>(h.s-st.s)*st.dir,ent=h=>h.k==='cam'?rel(h):((st.dir>0?h.a:h.b)-st.s)*st.dir,ext=h=>h.k==='cam'?rel(h):((st.dir>0?h.b:h.a)-st.s)*st.dir;
 const TG=[];function tagBuild(){TG.forEach(t=>t.e.remove());TG.length=0;const add=(t,c,x,y,z,r,h)=>{const e=document.createElement('b');e.textContent=t;e.className=c;e.style.display='none';$('tags').append(e);TG.push({e,x,y,z,r,h})};
- PLACES.forEach(p=>add(p[0],'',p[1],p[3],p[2],p[3]>30?5000:1800));MAPT.forEach(o=>o.e.remove());MAPT.length=0;for(const n of TOWNS){const e=document.createElement('b');e.textContent=n.n;e.className='town r'+n.r;e.style.display='none';$('tags').append(e);MAPT.push({e,x:n.x,y:0,z:n.z,r:1e9,rk:n.r})}[0,1,2].forEach(i=>{const h=W.filter(h=>h.k==='crash').sort((a,b)=>b.w-a.w)[i];if(!h)return;const e=document.createElement('b'),p=at(h.s);e.className='crash';e.textContent=h.n+' crashes';e.style.display='none';$('tags').append(e);MAPT.push({e,x:p.x/1e3,z:p.z/1e3,y:0,r:1e9,rk:5,hw:h.w})});W.forEach(h=>{const p=at(h.s,h.k==='cam'?-hw(h.s)-3:0);add(h.t,h.k,p.x,p.y+(h.k==='cam'?6:17),p.z,h.k==='cam'?500:kind(h.s)?1200:900,h)})}
+ PLACES.forEach(p=>add(p[0],'',p[1],p[3],p[2],p[3]>30?5000:1800));MAPT.forEach(o=>o.e.remove());MAPT.length=0;{const e=document.createElement('b');e.textContent='You';e.style.display='none';$('tags').append(e);MAPT.push({e,me:1,x:0,y:0,z:0,r:1e9,rk:9})}for(const n of TOWNS){const e=document.createElement('b');e.textContent=n.n;e.className='town r'+n.r;e.style.display='none';$('tags').append(e);MAPT.push({e,x:n.x,y:0,z:n.z,r:1e9,rk:n.r})}[0,1,2].forEach(i=>{const h=W.filter(h=>h.k==='crash').sort((a,b)=>b.w-a.w)[i];if(!h)return;const e=document.createElement('b'),p=at(h.s);e.className='crash';e.textContent=h.n+' crashes';e.style.display='none';$('tags').append(e);MAPT.push({e,x:p.x/1e3,z:p.z/1e3,y:0,r:1e9,rk:5,hw:h.w})});W.forEach(h=>{const p=at(h.s,h.k==='cam'?-hw(h.s)-3:0);add(h.t,h.k,p.x,p.y+(h.k==='cam'?6:17),p.z,h.k==='cam'?500:kind(h.s)?1200:900,h)})}
 
 const NIGHT=[
  {n:'Day',sun:[-.45,.62,.5],c:[2.5,2.3,1.95],a:[.50,.62,.80],z:[.10,.27,.66],h:[.66,.82,.98],N:0,f:.00012},
@@ -444,19 +444,23 @@ function traffic(d,run){for(const t of T){const k=kind(clamp(t.s,0,LEN)),sp=k===
 const chunks=new Map(),tiles=new Map();let eye=[0,3,0],DPR=min(devicePixelRatio||1,2),slow=0,shots=0,F=null,O=[0,0];
 const loc=(s,l)=>{const p=at(s,l);p.x-=O[0];p.z-=O[1];return p};
 const carM=(s,d,ln=0)=>{const l=-(lane(s)-ln*3.57)*d,p=loc(s,l);return{p,yaw:Math.atan2(-p.tx*d,-p.tz*d)}};
-const wipe=()=>{for(const m of[chunks,tiles]){for(const o of m.values()){free(o.m);o.g&&free(o.g)}m.clear()}};
+let built=null;function busy(x,z){if(!built){built=new Map;const s=atob(RD.dots);for(let i=0;i<s.length;i+=3){const v=s.charCodeAt(i)<<16|s.charCodeAt(i+1)<<8|s.charCodeAt(i+2),k=(((v>>12)-512)*.4>>0)+','+(((v>>2&1023)-512)*.4>>0);built.set(k,(built.get(k)||0)+1)}}return min(1,(built.get((x/1e3>>0)+','+(z/1e3>>0))||0)/6)}
+const wilds=new Map();
+function wild(i,j){const b=new B,R=rng(i*7349+j*911+3),x0=i*400,z0=j*400,q=busy(x0+200,z0+200),c=Math.round(st.s/STEP),a=max(0,c-300),e=min(N-1,c+300),yaw=R()*3,put=f=>{const x=x0+R()*400,z=z0+R()*400,g=ground(x,z,a,e,3);if(g.d<45+hw(g.s)||shore(x,z)<50||(live.show&&hypot(x-live.show.x,z-live.show.z)<16))return;const n=b.a.length;f(x,z);for(let k=n+1;k<b.a.length;k+=12)b.a[k]+=g.y-.15};
+ for(let k=0;k<10+R()*14;k++)put((x,z)=>tree(b,x,z,R));for(let k=0;k<q*34;k++)put((x,z)=>house(b,x,z,yaw+floor(R()*2)*PI/2,R));return up(b,x0,z0)}
+const wipe=()=>{for(const m of[chunks,tiles,wilds]){for(const o of m.values()){free(o.m);o.g&&free(o.g)}m.clear()}};
 
 function render(){if(st.view===3)return renderMap();
  const E=NIGHT[st.time],sun=nrm(E.sun),w=cv.clientWidth,h=cv.clientHeight,W2=floor(w*DPR),H2=floor(h*DPR);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2;document.documentElement.style.setProperty('--dk',$('dock').offsetHeight+'px')}
- const w0=at(st.s);O=[Math.round(w0.x/28900)*28900,Math.round(w0.z/28900)*28900];
- const c=carM(st.s,st.dir),p=c.p,fx=p.tx*st.dir,fz=p.tz*st.dir,K=kind(st.s);
+ const fr=away()?pose():null,w0=fr||at(st.s);O=[Math.round(w0.x/28900)*28900,Math.round(w0.z/28900)*28900];
+ const c=fr?{p:{...fr,x:fr.x-O[0],z:fr.z-O[1]},yaw:Math.atan2(-fr.tx*st.dir,-fr.tz*st.dir)}:carM(st.s,st.dir),p=c.p,fx=p.tx*st.dir,fz=p.tz*st.dir,K=kind(st.s);
  /* camera */
  const k=sm(0,1,st.intro),ya=st.yaw+(1-k)*2.75,V=[[10.5,4.1,14],[.1,1.32,30],[150,105,20]][st.view],R=V[0]*(st.view===1?1:st.zoom),hh=st.view===1?1.32:V[1]*st.zoom*(1+st.pit*1.6)+(1-k)*1.2;
  const dx=fx*cos(ya)-fz*sin(ya),dz=fx*sin(ya)+fz*cos(ya);
  let tgt;if(st.view===1){eye=[p.x+fx*.25-fz*.35,p.y+1.24,p.z+fz*.25+fx*.35];tgt=[eye[0]+dx*30,eye[1]-.6+st.pit*14,eye[2]+dz*30]}
  else{const i=clamp(floor(st.s/STEP),0,N-1),gx=p.x-dx*R,gz=p.z-dz*R,g=ground(gx+O[0],gz+O[1],max(0,i-60),min(N-1,i+60)).y;eye=[gx,max(p.y+hh,g+1.6),gz];const a=V[2]*k;tgt=[p.x+dx*a,p.y+1.7+(1-k)*2,p.z+dz*a]}
  /* follow the slope of the road ahead */
- if(st.view!==2){const u=at(st.s+st.dir*40).y-at(st.s).y;tgt[1]+=u*(st.view===1?.75:.3)*k*max(0,cos(ya))}
+ if(st.view!==2&&!fr){const u=at(st.s+st.dir*40).y-at(st.s).y;tgt[1]+=u*(st.view===1?.75:.3)*k*max(0,cos(ya))}
  const asp=w/h,fov=st.view===1?1.1:clamp(1.02/sqrt(min(asp,1)),.95,1.25),v=look(eye,tgt),pr=persp(fov,asp,.3,16000);
  pr[9]=asp<1?-.10:-.06;const VP=mul(pr,v);F={VP,w,h};
  /* road pieces and ground tiles, a few new ones each frame */
@@ -468,6 +472,7 @@ function render(){if(st.view===3)return renderMap();
  want.sort((a,b)=>a[4]-b[4]);const keep=new Set;
  for(const[size,n,i,j]of want){const id=size+','+i+','+j;keep.add(id);let o=tiles.get(id);if(!o&&(mk<(made?2:4)||shots)){const m=vao(tile(i,j,size,n,st.s,size>400));o={m,x:i*size,z:j*size,far:size>400};tiles.set(id,o);mk++}if(o)land.push(o);else if(size===400)full=false}
  if(tiles.size>200)for(const[id,o]of tiles)if(!keep.has(id)){free(o.m);tiles.delete(id)}
+ const yard=[];if(fr){const tx=floor(wx/400),tz=floor(wz/400);let n=0;for(const[i,j]of[[0,0],[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1],[2,0],[-2,0],[0,2],[0,-2]]){const id=(tx+i)+','+(tz+j);let o=wilds.get(id);if(!o&&(n<1||shots)){o=wild(tx+i,tz+j);wilds.set(id,o);n++}if(o)yard.push(o)}}if(wilds.size>40||(!fr&&wilds.size))for(const[id,o]of wilds)if(!yard.includes(o)){free(o.m);wilds.delete(id)}
  const hx=floor(wx/400)*400-O[0],hz=floor(wz/400)*400-O[1],hole=full?[hx-1200,hz-1200,hx+1600,hz+1600]:[1,1,0,0];
  const sights=LMK.filter(o=>hypot(o.x-wx,o.z-wz)<o.r);for(const o of sights)if(!o.u){o.u=vao(shift(o.b.a,o.x,o.z,o.y));o.b=0}
  /* shadow */
@@ -477,8 +482,9 @@ function render(){if(st.view===3)return renderMap();
  const cars=[[c.p,c.yaw,[.01,.17,.10],CAR]];if(!live.on)for(const t of T){if(t.s<0||abs(t.s-st.s)>1900)continue;const m=carM(t.s,t.d,t.ln);if(!(t.d===st.dir&&t.ln===0&&abs(t.s-st.s)<16))cars.push([m.p,m.yaw,t.c,t.h?FIG.truck:CAR])}
  const gats=W.filter(o=>o.k==='cam'&&abs(o.s-st.s)<2000).map(o=>{const d=o.d||st.dir,g=loc(o.s,-(hw(o.s)+3)*d);return model(g.x,g.y,g.z,Math.atan2(g.tx*d,g.tz*d)+PI,1.15)});
  /* what the camera sees, set on the road ahead of us */
- const spot=HZ.tr.filter(q=>q.n>2&&q.d<160).map(q=>{const y=clamp(q.lat-laneAt(q.d),-14,14),e=st.s+st.dir*(q.d+2.2),g=loc(e,(-lane(e)+y)*st.dir),on=!kind(e)&&y>2.2&&'vm'.includes(HK[q.k][0]);q.px=[g.x+O[0],g.y,g.z+O[1]];const s={dog:.45,sheep:.65,cat:.25}[q.k]||1;return{q,g,m:model(g.x,g.y+.13,g.z,Math.atan2(-g.tx*st.dir,-g.tz*st.dir)+(on?PI:0),s)}});
+ const spot=HZ.tr.filter(q=>q.n>2&&q.d<160).map(q=>{const y=clamp(q.lat-laneAt(q.d),-14,14),e=st.s+st.dir*(q.d+2.2),g=fr?{x:p.x+fx*(q.d+2.2)-fz*y,y:p.y,z:p.z+fz*(q.d+2.2)+fx*y,tx:p.tx,tz:p.tz}:loc(e,(-lane(e)+y)*st.dir),on=!kind(e)&&y>2.2&&'vm'.includes(HK[q.k][0]);q.px=[g.x+O[0],g.y,g.z+O[1]];const s={dog:.45,sheep:.65,cat:.25}[q.k]||1;return{q,g,m:model(g.x,g.y+.13,g.z,Math.atan2(-g.tx*st.dir,-g.tz*st.dir)+(on?PI:0),s)}});
  const geo=(u,sh)=>{for(const[i,o]of vis)if(!sh||abs(i-ci)<=1){gl.uniformMatrix4fv(u.uM,false,model(o.x-O[0],0,o.z-O[1],0));gl.bindVertexArray(o.m.v);gl.drawArrays(gl.TRIANGLES,0,o.m.n)}
+  for(const o of yard)if(!sh||hypot(o.x+200-wx,o.z+200-wz)<500){gl.uniformMatrix4fv(u.uM,false,model(o.x-O[0],0,o.z-O[1],0));gl.bindVertexArray(o.m.v);gl.drawArrays(gl.TRIANGLES,0,o.m.n)}
   for(const o of sights)if(!sh||hypot(o.x-wx,o.z-wz)<700){gl.uniformMatrix4fv(u.uM,false,model(o.x-O[0],o.y,o.z-O[1],0));gl.bindVertexArray(o.u.v);gl.drawArrays(gl.TRIANGLES,0,o.u.n)}
   cars.forEach(([a,y,t,f],i)=>{gl.bindVertexArray(f.m.v);if(u.uDrv)gl.uniform1f(u.uDrv,st.view===1&&!i?1:0);gl.uniformMatrix4fv(u.uM,false,model(a.x,a.y+.13,a.z,y));if(u.uTint)gl.uniform3fv(u.uTint,t);gl.drawArrays(gl.TRIANGLES,0,f.m.n)});if(u.uDrv)gl.uniform1f(u.uDrv,0);
   for(const o of spot){const f=FIG[o.q.k];gl.bindVertexArray(f.m.v);gl.uniformMatrix4fv(u.uM,false,o.m);if(u.uTint)gl.uniform3fv(u.uTint,[[.5,.52,.55],[.16,.2,.45],[.55,.08,.06]][o.q.id%3]);gl.drawArrays(gl.TRIANGLES,0,f.m.n)}
@@ -492,7 +498,7 @@ function render(){if(st.view===3)return renderMap();
  gl.bindTexture(gl.TEXTURE_2D,smT);gl.uniform1i(u.uS,1);gl.uniform4f(u.uHole,1,1,0,0);geo(u,false);
  gl.enable(gl.POLYGON_OFFSET_FILL);gl.polygonOffset(2,8);
  for(const o of land){gl.uniform4f(u.uHole,...(o.far?hole:[1,1,0,0]));gl.uniformMatrix4fv(u.uM,false,model(o.x-O[0],0,o.z-O[1],0));gl.bindVertexArray(o.m.v);gl.drawArrays(gl.TRIANGLES,0,o.m.n)}
- const sea=shore(wx,wz)<9e3;gl.uniform4f(u.uHole,p.x-5200,p.z-5200,p.x+5200,p.z+5200);gl.uniformMatrix4fv(u.uM,false,model(p.x,min(w0.y-elev(st.s)-4,sea?-9:1e9)-sty(st.s)[1]*.5,p.z,0,2.2,1,2.2));gl.bindVertexArray(GR.v);gl.drawArrays(gl.TRIANGLES,0,6);gl.uniform4f(u.uHole,1,1,0,0);
+ const sea=shore(wx,wz)<9e3;gl.uniform4f(u.uHole,p.x-5200,p.z-5200,p.x+5200,p.z+5200);gl.uniformMatrix4fv(u.uM,false,model(p.x,min(w0.y-(fr?0:elev(st.s))-4,sea?-9:1e9)-sty(st.s)[1]*.5,p.z,0,2.2,1,2.2));gl.bindVertexArray(GR.v);gl.drawArrays(gl.TRIANGLES,0,6);gl.uniform4f(u.uHole,1,1,0,0);
  if(sea){gl.uniformMatrix4fv(u.uM,false,model(p.x,0,p.z,0));gl.bindVertexArray(SEA.v);gl.drawArrays(gl.TRIANGLES,0,6)}
  gl.disable(gl.POLYGON_OFFSET_FILL);
  /* sky */
@@ -517,6 +523,8 @@ function render(){if(st.view===3)return renderMap();
   if(o.n>1){const s=st.dir>0?e0:e1,H=6.4*big;for(const l of[lm-wd-.3,lm+wd+.3]){const A=loc(s,l-.35),B1=loc(s,l+.35);qd([A.x,A.y,A.z],[B1.x,B1.y,B1.z],[B1.x,B1.y+H,B1.z],[A.x,A.y+H,A.z],col,.75,.75)}const A=loc(s,lm-wd-.65),B1=loc(s,lm+wd+.65);qd([A.x,A.y+H,A.z],[B1.x,B1.y+H,B1.z],[B1.x,B1.y+H+.6,B1.z],[A.x,A.y+H+.6,A.z],col,.75,.75)}
   o.c.forEach((k,i)=>{let j=0;for(let q=i-1;q>=0&&abs(o.c[q].s-k.s)<7;q--)j++;const lat=lm+(j?(j%2?1:-1)*Math.ceil(j/2)*2.6:0);beam(loc(k.s,lat),[1.9,1.45,1.05][k.v-1]*big,[15,11.5,8][k.v-1]*big,COL[k.v-1],[.6,.5,.42][k.v-1]*pu)})}
  for(const{q,g}of spot){const v=q.lvl,r0=HK[q.k][0]==='v'?2.1:1;beam(g,r0,v>1?7:v?5:1.2,v>1?[1,.03,.05]:v?[1,.55,0]:[.3,.8,1],(v?.7:.35)*pu,18)}
+ /* a line across the land to the nearest point of the route */
+ if(fr){const q=at(st.s),X1=q.x-O[0],Z1=q.z-O[1],L=hypot(X1-p.x,Z1-p.z)||1,ux=(X1-p.x)/L,uz=(Z1-p.z)/L,i0=max(0,Math.round(st.s/STEP)-60),i1=min(N-1,i0+120),gy=l=>ground(p.x+ux*l+O[0],p.z+uz*l+O[1],i0,i1,6).y+.6;for(let l=7;l<min(L,900);l+=16){const e=min(L,l+9),y0=gy(l),y1=gy(e),f0=.9*(1-l/950);qd([p.x+ux*l-uz*.6,y0,p.z+uz*l+ux*.6],[p.x+ux*l+uz*.6,y0,p.z+uz*l-ux*.6],[p.x+ux*e+uz*.6,y1,p.z+uz*e-ux*.6],[p.x+ux*e-uz*.6,y1,p.z+uz*e+ux*.6],RC,f0,f0)}}
  glow(a,VP);gl.depthMask(true);tags()}
 function glow(a,VP){gl.useProgram(X.p);gl.uniformMatrix4fv(X.u.uVP,false,VP);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindVertexArray(DYN.v);gl.bindBuffer(gl.ARRAY_BUFFER,DYN.b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.DYNAMIC_DRAW);gl.drawArrays(gl.TRIANGLES,0,a.length/7)}
 
@@ -526,7 +534,7 @@ let DOTS=null;const MAPT=[];
 function dotsVao(){const s=atob(RD.dots),n=s.length/3,a=new Float32Array(n*3);for(let i=0;i<n;i++){const v=s.charCodeAt(i*3)<<16|s.charCodeAt(i*3+1)<<8|s.charCodeAt(i*3+2);a[i*3]=((v>>12)-512)*.4;a[i*3+1]=((v>>2&1023)-512)*.4;a[i*3+2]=v&3}
  const o={v:gl.createVertexArray(),b:gl.createBuffer(),n};gl.bindVertexArray(o.v);gl.bindBuffer(gl.ARRAY_BUFFER,o.b);gl.bufferData(gl.ARRAY_BUFFER,a,gl.STATIC_DRAW);gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,3,gl.FLOAT,false,12,0);return o}
 function renderMap(){const w=cv.clientWidth,h=cv.clientHeight,W2=floor(w*DPR),H2=floor(h*DPR);if(cv.width!==W2||cv.height!==H2){cv.width=W2;cv.height=H2}
- DOTS=DOTS||dotsVao();const A=P[0],Z=P[N-1],a0=st.dir>0?A:Z,a1=st.dir>0?Z:A,asp=w/h,span=hypot(A.x-Z.x,A.z-Z.z)/1e3,here=at(st.s);
+ DOTS=DOTS||dotsVao();const A=P[0],Z=P[N-1],a0=st.dir>0?A:Z,a1=st.dir>0?Z:A,asp=w/h,span=hypot(A.x-Z.x,A.z-Z.z)/1e3,here=away()?live.show:at(st.s);if(st.mf&&live.on)st.mc=[here.x/1e3,here.z/1e3];
  /* the way we travel points up on a tall screen and across on a wide one */
  const hd=Math.atan2(a1.x-a0.x,-(a1.z-a0.z))-(asp>1.2?PI/2:0)+st.yaw*0,fx=sin(hd),fz=-cos(hd);
  if(!st.mc)st.mc=[(A.x+Z.x)/2e3,(A.z+Z.z)/2e3];const D0=span*(asp>1.2?1.05/min(asp,1.7)*1.25:2.25)*st.mz,pit=clamp(.98-st.pit*.4,.45,1.45),c=st.mc;
@@ -539,7 +547,7 @@ function renderMap(){const w=cv.clientWidth,h=cv.clientHeight,W2=floor(w*DPR),H2
  function tower(x,z,r,H,c){const k=[[-r,-r],[r,-r],[r,r],[-r,r]];for(let i=0;i<4;i++){const s=k[i],e=k[(i+1)%4],f=[.62,.8,1,.74][i],cc=c.map(v=>v*f);qd([x+s[0],0,z+s[1]],[x+e[0],0,z+e[1]],[x+e[0],H,z+e[1]],[x+s[0],H,z+s[1]],cc,.8,.95)}qd([x-r,H,z-r],[x+r,H,z-r],[x+r,H,z+r],[x-r,H,z+r],c.map(v=>min(1,v*1.25+.12)),1,1)}
  const ph=(st.t*.6)%1,X0=here.x/1e3,Z0=here.z/1e3;for(let i=0;i<24;i++){const p0=i/24*2*PI,p1=(i+1)/24*2*PI,R1=D0*(.008+.022*ph),R2=R1+D0*.004,g=D0*.007;qd([X0+cos(p0)*R1,.05,Z0+sin(p0)*R1],[X0+cos(p1)*R1,.05,Z0+sin(p1)*R1],[X0+cos(p1)*R2,.05,Z0+sin(p1)*R2],[X0+cos(p0)*R2,.05,Z0+sin(p0)*R2],[1,1,1],1-ph,1-ph);qd([X0+cos(p0)*g,.04,Z0+sin(p0)*g],[X0+cos(p1)*g,.04,Z0+sin(p1)*g],[X0+cos(p1)*g*.6,D0*.14,Z0+sin(p1)*g*.6],[X0+cos(p0)*g*.6,D0*.14,Z0+sin(p0)*g*.6],[1,1,1],.7,0)}
  gl.depthMask(true);glow(a,VP);tags()}
-function tags(){for(const e of HZ.tags||[])if(!HZ.tr.includes(e.q)){e.t.e.remove();e.dead=1}HZ.tags=(HZ.tags||[]).filter(e=>!e.dead);for(const q of HZ.tr)if(q.px){let o=HZ.tags.find(e=>e.q===q);if(!o){const e=document.createElement('b');$('tags').append(e);o={q,t:{e,r:200}};HZ.tags.push(o)}const n=HK[q.k][1]+', about '+max(5,Math.round(q.d/5)*5)+' m';if(o.t.e.textContent!==n)o.t.e.textContent=n;o.t.e.style.background=q.lvl>1?'#d3202c':q.lvl?'#ff8a00':'';o.t.e.style.color=q.lvl>1?'#fff':'';Object.assign(o.t,{x:q.px[0],y:q.px[1]+HK[q.k][2]+.8,z:q.px[2]})}const m=F.VP,used=[],T0=$('top').getBoundingClientRect(),dk=$('dock').offsetTop,ox=F.map?0:O[0],oz=F.map?0:O[1];if(F.map){for(const o of TG.concat(HZ.tags.map(o=>o.t)))o.e.style.display='none';const mx=max(1,...W.map(h=>h.w||0));for(const o of MAPT)if(o.hw)o.y=F.D0*(.008+.062*o.hw/mx)}else for(const o of MAPT)o.e.style.display='none';
+function tags(){for(const e of HZ.tags||[])if(!HZ.tr.includes(e.q)){e.t.e.remove();e.dead=1}HZ.tags=(HZ.tags||[]).filter(e=>!e.dead);for(const q of HZ.tr)if(q.px){let o=HZ.tags.find(e=>e.q===q);if(!o){const e=document.createElement('b');$('tags').append(e);o={q,t:{e,r:200}};HZ.tags.push(o)}const n=HK[q.k][1]+', about '+max(5,Math.round(q.d/5)*5)+' m';if(o.t.e.textContent!==n)o.t.e.textContent=n;o.t.e.style.background=q.lvl>1?'#d3202c':q.lvl?'#ff8a00':'';o.t.e.style.color=q.lvl>1?'#fff':'';Object.assign(o.t,{x:q.px[0],y:q.px[1]+HK[q.k][2]+.8,z:q.px[2]})}const m=F.VP,used=[],T0=$('top').getBoundingClientRect(),dk=$('dock').offsetTop,ox=F.map?0:O[0],oz=F.map?0:O[1];if(F.map){for(const o of TG.concat(HZ.tags.map(o=>o.t)))o.e.style.display='none';const mx=max(1,...W.map(h=>h.w||0));{const o=MAPT.find(o=>o.me),q=away()?live.show:at(st.s);if(o){o.x=q.x/1e3;o.z=q.z/1e3;o.y=F.D0*.045}}for(const o of MAPT)if(o.hw)o.y=F.D0*(.008+.062*o.hw/mx)}else for(const o of MAPT)o.e.style.display='none';
  for(const t of(F.map?MAPT.filter(o=>(o.rk>=(F.D0>160?2:F.D0>45?1:0))||(o.e.style.display='none',0)):TG.concat(HZ.tags.map(o=>o.t))).map(t=>{if(t.h&&t.h.k==='crash'){const h=t.h,q=at(clamp(st.s+st.dir*(kind(st.s)?110:70),h.a,h.b),kind(h.s)?-lane(h.s)*st.dir:0);t.x=q.x;t.z=q.z;t.y=q.y+17;t.gone=ext(h)<0}return t}).map(t=>(t.dd=F.map?-t.rk:hypot(t.x-ox-eye[0],t.z-oz-eye[2]),t)).sort((a,b)=>a.dd-b.dd)){const X=t.x-ox,Z=t.z-oz,w=m[3]*X+m[7]*t.y+m[11]*Z+m[15];let on=w>(F.map?.01:4)&&t.dd<t.r&&!t.gone;if(on){const x=(m[0]*X+m[4]*t.y+m[8]*Z+m[12])/w*.5+.5,y=.5-(m[1]*X+m[5]*t.y+m[9]*Z+m[13])/w*.5,px=x*F.w,py=y*F.h,wd=t.e.textContent.length*3.9+14;
   on=px>wd&&px<F.w-wd&&py>34&&py<dk-8&&!(px-wd<T0.right&&py-32<T0.bottom)&&!used.some(u=>abs(u[0]-px)<u[2]+wd&&abs(u[1]-py)<32);if(on){used.push([px,py,wd]);t.e.style.transform=`translate(${px.toFixed(1)}px,${py.toFixed(1)}px) translate(-50%,-100%)`}}t.e.style.display=on?'':'none'}}
 
@@ -551,29 +559,43 @@ function step(d){if(HZ.demo)demoStep(performance.now()/1000);if(live.on)return l
  if(st.play)st.s=clamp(st.s+st.dir*st.v*d*(st.intro<1?1:st.rate),0,LEN);traffic(d,st.play?min(st.rate,4):1);
  if(!drag&&st.view===1)st.yaw*=1-min(1,d*2)}
 function liveStep(d){st.t+=d;st.intro=1;const age=(performance.now()-live.t)/1000;
- if(live.s===null||live.off){st.v=0;return}
+ if(away()){const v=age<4?live.v:0;st.v+=(v-st.v)*min(1,d*2.5);const ax=live.pos.x+sin(live.hd)*v*min(age,4),az=live.pos.z-cos(live.hd)*v*min(age,4),q=live.show,far=hypot(ax-q.x,az-q.z)>200,k=far?1:min(1,d*2);q.x=mix(q.x,ax,k);q.z=mix(q.z,az,k);return}if(live.s===null){st.v=0;return}
  const v=age<4?live.v:0;st.v+=(v-st.v)*min(1,d*2.5);const aim=clamp(live.s+st.dir*live.v*min(age,4),0,LEN),e=aim-st.s;
  if(abs(e)>150)st.s=aim;else st.s=clamp(st.s+st.dir*st.v*d+e*min(1,d*1.6),0,LEN);
  if(!drag&&st.view===1)st.yaw*=1-min(1,d*2)}
 function flip(d){if(d===st.dir)return;st.dir=d;store.set('ely-route',[ROUTE,d]);build();ui()}
-function fix(g){const c=g.coords,now=performance.now();if(c.accuracy>120){live.msg='Weak GPS signal, waiting for a better fix';return}
+/* metres from each route, so that GPS can pick the one we are on */
+const lineOf=id=>id==='mine'?RD.line:CAMPTS.map(p=>LL(...p));
+function awayFrom(id,x,z){const L=lineOf(id);let b=1e18;for(let i=0;i<L.length-1;i++){const a=L[i],c=L[i+1],ux=c[0]-a[0],uz=c[1]-a[1],u=clamp(((x-a[0])*ux+(z-a[1])*uz)/(ux*ux+uz*uz||1),0,1);b=min(b,(a[0]+ux*u-x)**2+(a[1]+uz*u-z)**2)}return sqrt(b)}
+function fix(g){if(!live.on&&!live.test)return;const c=g.coords,now=performance.now();live.acc=c.accuracy;
+ /* a rough fix is good enough to show roughly where we are, but not to replace a good one */
+ if(c.accuracy>120&&live.pos&&live.best<=120&&now-live.t<30000)return;live.best=c.accuracy;
+ {const[x,z]=LL(c.latitude,c.longitude),first=!live.pos;if(first){const o=ROUTE==='cam'?'mine':'cam',d0=awayFrom(ROUTE,x,z),d1=awayFrom(o,x,z);if(d0>400&&d1<250){useRoute(o,st.dir);live.s=null}}
+  if(!first&&live.v>2.5){const dx=x-live.pos.x,dz=z-live.pos.z;if(c.heading!=null&&!isNaN(c.heading))live.hd=c.heading*PI/180;else if(hypot(dx,dz)>6)live.hd=Math.atan2(dx,-dz)}
+  live.pos={x,z};if(first&&st.view===3){st.mf=true;st.mz=ROUTE==='mine'?.2:.6}}
  const [x,z]=LL(c.latitude,c.longitude),n=snap(x,z),dt=(now-live.t)/1000;live.msg='';
- if(n.d>max(tolAt(n.s),c.accuracy+30)){live.off=n.d;live.t=now;if(c.speed!=null&&c.speed>=0)live.v=c.speed;return}
+ if(n.d>max(tolAt(n.s),min(c.accuracy,100)+30)){if(!live.off||!live.show){live.show={...live.pos};if(live.hd==null){const q=at(n.s);live.hd=Math.atan2(q.x-x,-(q.z-z))}}live.off=n.d;st.s=n.s;live.s=null;live.t=now;if(c.speed!=null&&c.speed>=0)live.v=c.speed;return}
  const prev=live.off?null:live.s;live.off=0;const der=prev===null||dt<=0||dt>10?null:(n.s-prev)/dt;
  live.v=c.speed!=null&&c.speed>=0?c.speed:der===null?0:abs(der)<60?mix(live.v,abs(der),.5):live.v;if(live.v<.6)live.v=0;
  /* direction: from the heading when moving, otherwise from progress along the road */
  let way=0;if(live.v>3&&c.heading!=null&&!isNaN(c.heading)){const a=at(n.s),h=c.heading*PI/180,q=sin(h)*a.tx-cos(h)*a.tz;if(abs(q)>.5)way=q>0?1:-1}else if(live.v>3&&der!==null&&abs(der)>2)way=der>0?1:-1;
  live.back=way&&way!==st.dir?live.back+1:0;if(live.back>=(live.s===null?1:2)||(live.s===null&&way)){flip(way);live.back=0}
  live.s=n.s;live.t=now;if(prev===null){st.s=n.s;st.v=live.v}}
-let wid=null,lock=null;const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
+let wid=null,lock=null,poll=0;const wake=async()=>{try{lock=await navigator.wakeLock?.request('screen')}catch{}};
 document.addEventListener('visibilitychange',()=>{if(live.on&&document.visibilityState==='visible')wake()});
-function gpsStop(m){if(wid!==null)navigator.geolocation.clearWatch(wid);wid=null;live.on=false;lock?.release?.().catch(()=>{});lock=null;st.play=false;st.v=0;ui();hud();if(m){$('man').textContent='GPS is off';$('sub').textContent=m}}
+function gpsStop(m){if(wid!==null)navigator.geolocation.clearWatch(wid);wid=null;clearInterval(poll);live.on=false;live.off=0;live.pos=live.show=null;st.mf=false;lock?.release?.().catch(()=>{});lock=null;st.play=false;st.v=0;ui();hud();if(m){$('man').textContent='GPS is off';$('sub').textContent=m}}
 function gpsStart(){if(!navigator.geolocation||!isSecureContext)return gpsStop('Open this page from an https web address to use GPS.');
- Object.assign(live,{on:true,t0:performance.now(),rest:0,s:null,v:0,off:0,back:0,t:performance.now(),msg:'Finding your position'});st.v=0;st.voice=true;zone='';st.yaw=st.pit=0;ui();hud();wake();say('GPS on');
- wid=navigator.geolocation.watchPosition(fix,e=>{if(e.code===1)gpsStop('Location is blocked. Allow it for this site in your browser settings.');else live.msg='No GPS signal yet'},{enableHighAccuracy:true,maximumAge:0,timeout:15000})}
-function liveHud(){$('mph').textContent=Math.round((live.off?live.v:st.v)/.447);const age=(performance.now()-live.t)/1000;let a='',b='';
- if(live.s===null&&!live.off){a='Waiting for GPS';b=live.msg||'Finding your position'}else if(live.off){a='Off this route';b=(live.off/1609).toFixed(1)+' miles from the nearest point'}else if(age>8){a='GPS signal lost';b='Showing your last known position'}
- if(a){$('man').textContent=a;$('sub').textContent=b;$('arrow').setAttribute('d','M20 34V34M20 26V7');$('alert').hidden=true;$('eta').textContent=live.off?'off route':'no position';said.clear()}return!!a}
+ Object.assign(live,{on:true,pos:null,show:null,hd:null,best:1e9,t0:performance.now(),rest:0,s:null,v:0,off:0,back:0,t:performance.now(),msg:'Finding your position'});st.v=0;st.voice=true;zone='';st.yaw=st.pit=0;ui();hud();wake();say('GPS on');
+ wid=navigator.geolocation.watchPosition(fix,e=>{if(e.code===1)gpsStop('Location is blocked. Allow it for this site in your browser settings.');else live.msg='No GPS signal yet'},{enableHighAccuracy:true,maximumAge:0,timeout:15000});
+ navigator.geolocation.getCurrentPosition(g=>{if(live.on&&!live.pos)fix(g)},()=>{},{enableHighAccuracy:false,maximumAge:60000,timeout:8000});
+ clearInterval(poll);poll=setInterval(()=>{if(live.on&&performance.now()-live.t>5000)navigator.geolocation.getCurrentPosition(fix,()=>{},{enableHighAccuracy:true,maximumAge:0,timeout:9000})},5000)}
+function gpsBtn(){const e=$('gps'),wait=live.on&&!live.pos,a=!live.on?'Turn on GPS':wait?'Finding you, tap to stop':'GPS on, tap to stop';if(e.textContent!==a)e.textContent=a;e.classList.toggle('wait',wait);e.setAttribute('aria-pressed',live.on&&!wait)}
+/* away from the route the car is shown where it really is, on open land */
+const away=()=>live.on&&live.off&&live.show;
+function pose(){const q=live.show,i=Math.round(st.s/STEP),y=ground(q.x,q.z,max(0,i-300),min(N-1,i+300)).y,a=live.hd;return{x:q.x,z:q.z,y:y+.02,tx:sin(a)*st.dir,tz:-cos(a)*st.dir}}
+function liveHud(){gpsBtn();$('arrow').removeAttribute('transform');$('mph').textContent=Math.round((live.off?live.v:st.v)/.447);const age=(performance.now()-live.t)/1000;let a='',b='';
+ if(live.s===null&&!live.off){a='Finding you';b=live.msg||'This can take a minute indoors'}else if(live.off){a='You are off this route';b=(live.off/1609).toFixed(1)+' miles to the nearest point'+(live.best>120?', rough position':'')}else if(age>(live.v>2?10:90)){a='GPS signal lost';b='Showing your last known position'}
+ if(a){$('man').textContent=a;$('sub').textContent=b;if(live.off&&live.show){const q=at(st.s),h=Math.atan2(q.x-live.show.x,-(q.z-live.show.z))-live.hd;$('arrow').setAttribute('d','M20 37V6M9 17 20 6l11 11');$('arrow').setAttribute('transform','rotate('+Math.round(h*180/PI)+' 20 21)')}else $('arrow').setAttribute('d','M20 34V34M20 26V7');$('alert').hidden=true;$('eta').textContent=live.off?'off route':'no position';if(live.off&&!held)$('pos').value=(st.dir>0?st.s:LEN-st.s)/LEN*1000;said.clear()}return!!a}
 function hud(){light();hazHud();document.body.classList.toggle('map',st.view===3);if(live.on&&liveHud())return;const m=Math.round(st.v/.447),left=st.dir>0?LEN-st.s:st.s;$('mph').textContent=st.view===3&&!live.on?min(m,mphAt(st.s)):m;$('eta').textContent=(left/1609).toFixed(1)+' miles left';if(!held)$('pos').value=(st.dir>0?st.s:LEN-st.s)/LEN*1000;
  const n=(st.dir>0?STEPS:STEPS.slice().reverse()).find(q=>(q[0]-st.s)*st.dir>0),o=st.dir>0?1:3;
  if(left<25){$('man').textContent='You have arrived';$('sub').textContent=ENDS[st.dir>0?1:0]}else if(n){const g=(n[0]-st.s)*st.dir;$('man').textContent=n[o];$('sub').textContent=n[o+1]+', '+dist(g)}else{$('man').textContent='Continue';$('sub').textContent='to the end, '+dist(left)}
@@ -632,15 +654,15 @@ function hazHud(){const e=$('haz'),t=performance.now()/1000,m=HZ.msg;let c='',a=
  else if(m&&t-m.t<1.6){c=m.l>1?'hot':'';a=(HZ.demo?'Example: ':'')+m.a;b=m.b}
  else if(HZ.on&&HZ.dim>4){c='off';a='Too dark for the camera';b='It will miss things'}
  e.hidden=!a;if(a){e.className=c;if($('ht').textContent!==a)$('ht').textContent=a;if($('hd').textContent!==b)$('hd').textContent=b}
- const s=!HZ.on?'Camera watch':'Stop camera, '+HZ.tr.filter(q=>q.n>2).length+' seen';if(!HZ.busy&&$('cam').textContent!==s)$('cam').textContent=s;$('cam').setAttribute('aria-pressed',HZ.on);$('aim').hidden=!HZ.on||speedNow()>1.4}
+ const s=!HZ.on?'Camera watch':'Camera on, '+HZ.tr.filter(q=>q.n>2).length+' seen';if(!HZ.busy&&$('cam').textContent!==s)$('cam').textContent=s;$('cam').setAttribute('aria-pressed',HZ.on);$('aim').hidden=!HZ.on||speedNow()>1.4}
 async function loadDet(){let err;for(const u of LIBS)try{const m=await import(u+'/vision_bundle.mjs'),fs=await m.FilesetResolver.forVisionTasks(u+'/wasm');for(const p of MODELS)for(const g of['GPU','CPU'])try{return await m.ObjectDetector.createFromOptions(fs,{baseOptions:{modelAssetPath:p,delegate:g},runningMode:'VIDEO',scoreThreshold:.42,maxResults:14,categoryAllowlist:Object.keys(HK)})}catch(e){err=e}}catch(e){err=e}throw err}
-async function camStart(){const say2=(a,b)=>{HZ.busy=false;hazHud();$('haz').hidden=false;$('haz').className='off';$('ht').textContent=a;$('hd').textContent=b};
+async function camStart(){const say2=(a,b)=>{HZ.busy=false;$('cam').classList.remove('wait');hazHud();$('haz').hidden=false;$('haz').className='off';$('ht').textContent=a;$('hd').textContent=b};
  if(!navigator.mediaDevices?.getUserMedia)return say2('No camera here','Open this page from its https web address');
- HZ.busy=true;$('cam').textContent='Starting camera';if(!live.on)gpsStart();
+ HZ.busy=true;$('cam').classList.add('wait');$('cam').textContent='Starting camera';if(!live.on)gpsStart();
  try{HZ.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}catch(e){return say2('Camera is blocked','Allow it for this site in your browser settings')}
  const vd=$('vid');vd.srcObject=HZ.stream;try{await vd.play()}catch{}
  $('cam').textContent='Loading detector';if(!HZ.det)try{HZ.det=await loadDet()}catch(e){console.error(e);HZ.stream.getTracks().forEach(t=>t.stop());vd.srcObject=null;return say2('Detector did not load','Check your internet connection and try again')}
- HZ.busy=false;HZ.demo=0;Object.assign(HZ,{on:true,tr:[],last:performance.now()/1000,warned:false,dim:0,msg:null});DPR=min(DPR,1.25);say('Camera watch on. It can miss things, so keep looking.');hazHud();camLoop(++HZ.run)}
+ HZ.busy=false;$('cam').classList.remove('wait');HZ.demo=0;Object.assign(HZ,{on:true,tr:[],last:performance.now()/1000,warned:false,dim:0,msg:null});DPR=min(DPR,1.25);say('Camera watch on. It can miss things, so keep looking.');hazHud();camLoop(++HZ.run)}
 function camStop(){HZ.on=false;HZ.run++;HZ.stream?.getTracks().forEach(t=>t.stop());HZ.stream=null;$('vid').srcObject=null;HZ.tr=[];HZ.msg=null;hazHud()}
 const tiny=document.createElement('canvas');tiny.width=16;tiny.height=9;let seen=-1,dimT=0;
 function camLoop(run){if(!HZ.on||run!==HZ.run)return;const vd=$('vid'),now=performance.now();let wait=60;
@@ -654,10 +676,10 @@ const SHOW=[{k:'car',a:0,b:6,d:[48,6],l:[0,0]},{k:'bicycle',a:7,b:13,d:[52,5],l:
 function demoStep(t){const e=t-HZ.demo;if(e>27){HZ.demo=0;HZ.tr=[];HZ.msg=null;return}if(t-HZ.last<.12)return;HZ.last=t;const f=1280/(2*Math.tan(33*PI/180));track(SHOW.filter(o=>e>=o.a&&e<=o.b).flatMap(o=>{const u=(e-o.a)/(o.b-o.a),d=mix(...o.d,u),l=mix(...o.l,u)+laneAt(d),H=HK[o.k][2],w={car:1.8,truck:2.5,motorcycle:.8,bicycle:.6,person:.5}[o.k];const box=(k,h,y)=>({k,x:640+(l-w/2)*f/d,y:360+(1.3-h-y)*f/d,w:w*f/d,h:h*f/d});return o.k==='bicycle'||o.k==='motorcycle'?[box(o.k,1.05,0),box('person',H-.35,.35)]:[box(o.k,H,0)]}),1280,720,t)}
 let drag=null,held=false,last=0,hu=0;const pts=new Map();
 cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=1;st.intro=1};
-cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const g=()=>{const q=[...pts.values()];return hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])},b=pts.size===2?g():0;if(F?.map){if(b)st.mz=clamp(st.mz*b/max(hypot(...(q=>[q[0][0]-q[1][0],q[0][1]-q[1][1]])([...pts.values()].map((v,i)=>[...pts.keys()][i]===e.pointerId?[e.clientX,e.clientY]:v))),1),.03,1.8);else{const k=F.D0*.92/F.h,dx=(e.clientX-o[0])*k,dy=(e.clientY-o[1])*k*1.2;st.mc=[st.mc[0]+F.fz*dx+F.fx*dy,st.mc[1]-F.fx*dx+F.fz*dy]}pts.set(e.pointerId,[e.clientX,e.clientY]);return}st.yaw+=pts.size<2?(e.clientX-o[0])*.007*(st.view===1?-.5:1):0;if(pts.size<2)st.pit=clamp(st.pit+(e.clientY-o[1])*.006,-.55,2.4);pts.set(e.pointerId,[e.clientX,e.clientY]);if(b)st.zoom=clamp(st.zoom*b/max(g(),1),.5,3)};
+cv.onpointermove=e=>{const o=pts.get(e.pointerId);if(!o)return;const g=()=>{const q=[...pts.values()];return hypot(q[0][0]-q[1][0],q[0][1]-q[1][1])},b=pts.size===2?g():0;if(F?.map){if(!b)st.mf=false;if(b)st.mz=clamp(st.mz*b/max(hypot(...(q=>[q[0][0]-q[1][0],q[0][1]-q[1][1]])([...pts.values()].map((v,i)=>[...pts.keys()][i]===e.pointerId?[e.clientX,e.clientY]:v))),1),.03,1.8);else{const k=F.D0*.92/F.h,dx=(e.clientX-o[0])*k,dy=(e.clientY-o[1])*k*1.2;st.mc=[st.mc[0]+F.fz*dx+F.fx*dy,st.mc[1]-F.fx*dx+F.fz*dy]}pts.set(e.pointerId,[e.clientX,e.clientY]);return}st.yaw+=pts.size<2?(e.clientX-o[0])*.007*(st.view===1?-.5:1):0;if(pts.size<2)st.pit=clamp(st.pit+(e.clientY-o[1])*.006,-.55,2.4);pts.set(e.pointerId,[e.clientX,e.clientY]);if(b)st.zoom=clamp(st.zoom*b/max(g(),1),.5,3)};
 cv.onpointerup=cv.onpointercancel=e=>{pts.delete(e.pointerId);if(!pts.size)drag=null};cv.addEventListener('wheel',e=>{e.preventDefault();if(st.view===3)st.mz=clamp(st.mz*(1+e.deltaY*.001),.03,1.8);else st.zoom=clamp(st.zoom*(1+e.deltaY*.001),.5,3)},{passive:false});
 cv.ondblclick=()=>{st.mc=null;st.mz=1;st.yaw=st.pit=0;st.zoom=1};
-const ui=()=>{$('gps').textContent=live.on?'Stop GPS':'Follow my GPS';$('gps').setAttribute('aria-pressed',live.on);$('kind').textContent=live.on?'mph, from GPS':'mph, simulated';for(const i of['next','play'])$(i).hidden=live.on;$('pos').disabled=live.on;$('rate').hidden=$('rate').previousElementSibling.hidden=live.on;$('view').textContent=['Chase','Driver','Sky','Chase'][st.view];$('pick').hidden=live.on;$('time').textContent=st.auto?'Auto':NIGHT[st.time].n;$('play').textContent=st.play?'Pause':'Drive';$('play').setAttribute('aria-label',st.play?'Pause the drive':'Start the drive');$('voice').setAttribute('aria-pressed',st.voice);$('route').value=ROUTE+st.dir;$('map').setAttribute('aria-pressed',st.view===3);$('map').textContent=st.view===3?'Road':'Map';document.querySelectorAll('#rate button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===st.rate))};
+const ui=()=>{gpsBtn();$('kind').textContent=live.on?'mph, from GPS':'mph, simulated';for(const i of['next','play'])$(i).hidden=live.on;$('pos').disabled=live.on;$('rate').hidden=$('rate').previousElementSibling.hidden=live.on;$('view').textContent=['Chase','Driver','Sky','Chase'][st.view];$('pick').hidden=live.on;$('time').textContent=st.auto?'Auto':NIGHT[st.time].n;$('play').textContent=st.play?'Pause':'Drive';$('play').setAttribute('aria-label',st.play?'Pause the drive':'Start the drive');$('voice').setAttribute('aria-pressed',st.voice);$('route').value=ROUTE+st.dir;$('map').setAttribute('aria-pressed',st.view===3);$('map').textContent=st.view===3?'Road':'Map';document.querySelectorAll('#rate button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.r===st.rate))};
 $('play').onclick=()=>{const l=st.dir>0?LEN-st.s:st.s;if(!st.play&&l<25)st.s=st.dir>0?60:LEN-60;st.play=!st.play;ui()};
 $('view').onclick=()=>{st.view=st.view===3?0:(st.view+1)%3;st.yaw=st.pit=0;st.zoom=1;st.intro=1;ui()};$('time').onclick=()=>{if(st.auto){st.auto=false;st.time=0}else if(st.time<2)st.time++;else st.auto=true;light();ui()};$('voice').onclick=()=>{st.voice=!st.voice;ui();if(st.voice)beep();if(st.voice)say('Voice warnings on');else try{speechSynthesis.cancel()}catch{}};
 $('next').onclick=()=>{let n=W.filter(h=>go(h)&&ent(h)>310&&(major(h)||!kind(h.s))).sort((a,b)=>ent(a)-ent(b))[0]||W.filter(go).sort((a,b)=>(a.s-b.s)*st.dir)[0];if(n){st.s=clamp(st.s+st.dir*(ent(n)-300),0,LEN);st.v=mphAt(st.s)*.447;st.intro=1;st.yaw=0}};
@@ -666,7 +688,7 @@ if(self===top&&isSecureContext&&'serviceWorker'in navigator){for(const[a,b]of[['
 $('on').hidden=self!==top;$('cam').onclick=()=>{if(HZ.busy)return;HZ.on?camStop():camStart()};$('demo').onclick=()=>{$('more').close();HZ.on&&camStop();Object.assign(HZ,{demo:performance.now()/1000,tr:[],cool:{},spoke:-99,msg:null,last:0});st.intro=1;st.play=true;st.rate=1;st.view=0;st.yaw=st.pit=0;ui()};if(self!==top)$('gnote').textContent='GPS only works when this page is opened from its own https web address, not inside another app.';$('gps').onclick=()=>live.on?gpsStop():gpsStart();
 $('open').onclick=()=>$('more').showModal();$('close').onclick=()=>$('more').close();$('more').onclick=e=>{if(e.target===$('more'))$('more').close()};
 $('route').onchange=e=>{const[,a,b]=e.target.value.match(/([a-z]+)(-?1)/),keep=a===ROUTE;if(live.on){if(keep)flip(+b);else{useRoute(a,+b);live.s=null}return}useRoute(a,+b,keep?LEN-0<0?0:(+b>0?60:LEN-60):undefined);st.intro=still?1:0};
-$('map').onclick=()=>{st.view=st.view===3?0:3;st.yaw=st.pit=0;st.zoom=1;st.mc=null;st.mz=1;st.intro=1;ui()};
+$('map').onclick=()=>{st.view=st.view===3?0:3;st.yaw=st.pit=0;st.zoom=1;st.mc=null;st.mz=1;st.mf=false;if(live.on&&live.pos){st.mf=true;st.mz=ROUTE==='mine'?.2:.6}st.intro=1;ui()};
 $('rate').onclick=e=>{if(e.target.dataset.r){st.rate=+e.target.dataset.r;ui()}};
 $('mark').onclick=()=>{allMarks.push({r:2,rt:ROUTE,f:st.s/LEN,on:new Date().toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})});store.set('ely-marks',allMarks);build()};
 
