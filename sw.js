@@ -1,5 +1,5 @@
 // Newest version when online, saved copy when there is no signal.
-const C='road-watch',BIG=/jsdelivr|huggingface|hf\.co|googleapis\.com\/mediapipe/;
+const C='road-watch',BIG=/elevation-tiles-prod|jsdelivr|huggingface|hf\.co|googleapis\.com\/mediapipe/;
 self.addEventListener('install',e=>e.waitUntil(caches.open(C).then(c=>c.addAll(['./','routes.js','manifest.json','icon.png','c/index.json'])).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||/version\.json|eox\.at|postcodes\.io|open-meteo\.com/.test(e.request.url))return;e.respondWith((async()=>{const c=await caches.open(C);
