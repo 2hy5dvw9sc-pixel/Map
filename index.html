@@ -122,12 +122,12 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <h2>Satellite pictures</h2><div class="row"><button id="sat" aria-pressed="false">Satellite on</button></div><p id="satn" style="margin-top:8px"></p><p>Real pictures from space, laid over the ground. They are about 10 metres to a dot, some months or years old, and not live. Turn them off to save mobile data.</p>
  <h2>Crash records</h2><p>583,000 police-recorded injury crashes in Great Britain, from the government files for 2021 to 2025 and provisional 2026. Crashes close together are joined into one spot. Every spot is shown nearby, but only the worst in each neighbourhood are spoken, so it does not talk all the time. It speaks up more at the times of week when a spot has had more crashes than usual, and stays quiet at times when a well-known spot has had none, unless it is a very bad one. Past crashes do not show where the next one will be.</p>
  <h2>Privacy</h2><p>Your trips, scores, known roads, speed traps and last position are kept in this browser on this device only. They are never sent to GitHub or to anyone, and the page is built so that it cannot send them there. GitHub only holds the app itself and public crash records, though like any website it can see that your device opened it and which 20 km squares of crash records it asked for.</p><p>To load things near you, the app tells OpenStreetMap servers, EOX and Amazon's open height maps the rough area you are in, and Open-Meteo a point rounded to about 10 km. A postcode you look up goes to postcodes.io.</p><button id="wipe">Delete everything saved here</button>
- <h2>Simulated drive</h2><p>Drives one of two sample routes without GPS.</p><div class="row" id="pick" style="margin-bottom:8px"><select id="route" aria-label="Sample route"><option value="cam1">Ely to Cambridge</option><option value="cam-1">Cambridge to Ely</option><option value="mine1">Ely to Minehead</option><option value="mine-1">Minehead to Ely</option></select></div><button id="simb">Start simulated drive</button><p style="margin:12px 0 6px">Playback speed</p><div class="seg" id="rate"><button data-r="1">Real time</button><button data-r="4">4 times</button><button data-r="12">12 times</button></div>
+ <h2>Simulated drive</h2><p>Drives a sample route without GPS.</p><div class="row" id="pick" style="margin-bottom:8px"><select id="route" aria-label="Sample route"><option value="cam1">Ely to Cambridge</option><option value="cam-1">Cambridge to Ely</option></select></div><button id="simb">Start simulated drive</button><p style="margin:12px 0 6px">Playback speed</p><div class="seg" id="rate"><button data-r="1">Real time</button><button data-r="4">4 times</button><button data-r="12">12 times</button></div>
  <p id="src" style="color:var(--ink);font-weight:700;margin-top:12px"></p><p>To change the crashes on the sample route only, choose a <b>Collisions</b> CSV from the <a href="https://www.gov.uk/government/statistical-data-sets/road-safety-open-data">government road safety open data page</a>.</p>
  <input id="file" type="file" accept=".csv,text/csv,text/plain,.ods" aria-label="Collisions CSV file">
  <p id="msg" role="status"></p>
  <h2>What this is</h2><p>An aid to safer driving, not a sat nav and not a substitute for looking. It cannot see traffic, closures or road works. Hills and scenery are simplified. It can be wrong, so always go by the road and the signs.</p>
- <p id="ver">Version 26 Dec 2026, 18</p>
+ <p id="ver">Version 26 Dec 2026, 19</p>
 </dialog>
 <script src="routes.js"></script>
 <script>
@@ -140,7 +140,7 @@ function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Ma
 
 /* ---------- routes: metres east (x) and south (z), transverse Mercator centred on 51.8 N, 1.6 W ---------- */
 const RE=6378137*.9996*1.0008,LL=(la,lo)=>{const p=la*PI/180,l=(lo+1.6)*PI/180,b=cos(p)*sin(l);return[RE*Math.atanh(b),-RE*(Math.atan2(Math.tan(p),cos(l))-51.8*PI/180)]};
-const RD=window.ROADS,STEP=10,NAMES={'cam1':'Ely to Cambridge','cam-1':'Cambridge to Ely','mine1':'Ely to Minehead','mine-1':'Minehead to Ely'};
+const RD=window.ROADS,STEP=10,NAMES={'cam1':'Ely to Cambridge','cam-1':'Cambridge to Ely'};
 let ROUTE='',P=[],N=0,LEN=0,BR=[],URB=[],PLACES=[],STEPS=[],SEG=[],STY=[],HILLS=[],LMK=[],ENDS=['',''],camS=null,A14=0,GIDX=null;
 /* coarse grid over the road samples, so that looking up the nearest point stays quick on a 257 mile route */
 function near(x,z){let b=1e18,j=0;if(N<4000){for(let i=0;i<N;i++){const d=(P[i].x-x)**2+(P[i].z-z)**2;if(d<b){b=d;j=i}}return{s:j*STEP,d:sqrt(b)}}
@@ -762,7 +762,7 @@ function osmNote(){const e=$('strn');if(!e)return;$('streets').textContent=OSM.w
 
 /* ---------- crashes on every road in Cambridge and Ely, for when we are off the two routes ---------- */
 let AR=[],arFor='';const arSaid=new Map;
-const areaRows=()=>store.get('ely-area',null)?.list||RD.area.concat(RD.mine.filter(r=>{const p=LL(52.3,.195);return abs(r[0]-p[0])>9000||abs(r[1]-p[1])>14500}));
+const areaRows=()=>store.get('ely-area',null)?.list||RD.area;
 /* Great Britain in squares 20 km wide. Only those within 9 km of us, or 15 km ahead, are fetched. */
 const GRID={ix:null,sq:new Map,near:'',bad:0};const G20=20000;
 async function gridGet(k){const o={l:[],ok:0};GRID.sq.set(k,o);try{const q=await fetch('c/'+k+'.json');if(!q.ok)throw Error(q.status);const[a,c]=k.split('_').map(Number);o.l=(await q.json()).map(gridSpot(a*G20,c*G20));o.ok=1;GRID.bad=0}catch{GRID.bad=performance.now();setTimeout(()=>{if(!o.ok){GRID.sq.delete(k);GRID.near=''}},15000)}GRID.near=''}
@@ -1173,7 +1173,7 @@ let shown=0,late2=0,nF=0;function frame(t){if(shots)return;requestAnimationFrame
  if(t>6000&&gap<100&&real<400){nF++;if(real>45)late2++;if(nF>=90){if(late2>40&&DPR>.75){DPR=max(.75,DPR*.85)}nF=late2=0}}}
 window.drive={VW,keepView,HT,hField,hAt,osGrid,MO,moStep,moLearn,moReady,scoreHit,waterside,steep,WA,partNow,timing,sosOpen,SOS,ME,STYLES,carUi,WX,wxSet,KN,known,TP,review,reviewEnd,get REV(){return REV},school,schoolTime,homeSave,homeGet,homeCells,HM,forget,tripEvent,GRID,TR,CO,trail,bend,coach,camList,roam,along,gridTick,placeAt,SC,marks,scoreEnd,mapped,nearStreets,simGo,dockUi,inset,building,get AR(){return AR},areaBuild,segAt,SPD,speedWatch,OSM,osmTick,pose,ears,SAT,satBtn,HZ,track,live,fix,at,sunUp,advice,st,step,hud,render,ui,stop(){shots=1},get LEN(){return LEN},get N(){return N},P:()=>P,useRoute,at,elev,chunk,tile,laneAt,say,TOL:tolAt,INV:(x,z)=>{let la=51.8,lo=-1.6;for(let i=0;i<6;i++){const q=LL(la,lo);la+=(q[1]-z)/111200;lo+=(x-q[0])/(111200*cos(la*PI/180))}return[la,lo]},kind,lane,snap,shore,ground,tiles,chunks,W:()=>W,near,LL};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();shots=1;$('man').textContent='3D view stopped';$('sub').textContent='Reload the page to carry on'});
-const start=d=>{setView(VW.m&&self===top?3:VW.v);st.intro=still||VW.v?1:0;st.mf=!!VW.m;const q=store.get('ely-route',['mine',1]),id=d?.route||(d?.s?'cam':RD[q[0]]?q[0]:'mine');useRoute(id,d?.dir||(q[1]===-1?-1:1));if(d&&d.s){const{route,...e}=d;Object.assign(st,e,{intro:1});st.s=clamp(st.s,0,LEN);build()}ui();hud();requestAnimationFrame(frame);if(self===top&&!window.NOAUTO&&!st.sim){const auto=()=>{if(live.on&&!live.pre||st.sim)return;gpsStart();live.auto=performance.now()};preview();const q=navigator.permissions?.query?.({name:'geolocation'});q?q.then(p=>p.state==='denied'?(live.err='Location is blocked for this site.'):auto()).catch(auto):auto()}};
+const start=d=>{setView(VW.m&&self===top?3:VW.v);st.intro=still||VW.v?1:0;st.mf=!!VW.m;const q=store.get('ely-route',['cam',1]),id='cam';useRoute(id,d?.dir||(q[1]===-1?-1:1));if(d&&d.s){const{route,...e}=d;Object.assign(st,e,{intro:1});st.s=clamp(st.s,0,LEN);build()}ui();hud();requestAnimationFrame(frame);if(self===top&&!window.NOAUTO&&!st.sim){const auto=()=>{if(live.on&&!live.pre||st.sim)return;gpsStart();live.auto=performance.now()};preview();const q=navigator.permissions?.query?.({name:'geolocation'});q?q.then(p=>p.state==='denied'?(live.err='Location is blocked for this site.'):auto()).catch(auto):auto()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({sim:st.sim,route:ROUTE,s:st.s,dir:st.dir,view:st.view,time:st.time,rate:st.rate}));hot?.ready?hot.ready(start):start(hot?.data);
 }
 }
