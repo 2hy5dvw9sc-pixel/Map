@@ -1,6 +1,6 @@
 {
- "name": "Ely 3D road watch",
- "short_name": "Road watch",
+ "name": "Back Seat Driver",
+ "short_name": "Back Seat",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
