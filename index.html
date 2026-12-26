@@ -110,7 +110,7 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <h2>Crossings, fords and low bridges</h2><p>Speaks up before level crossings, fords, bridges of 3 metres or lower and very narrow width limits. Zebra crossings, traffic lights, speed bumps and narrow bridges are only shown. It knows only what is on OpenStreetMap, and cannot tell if a crossing is open or how deep a ford is.</p>
  <h2>Roads you know</h2><div class="row"><button id="knb" aria-pressed="true">Quieter on roads I know</button><button id="knc">Forget my roads</button></div><p id="knn" style="margin-top:8px"></p><p>After you have driven a road on four different days, only the worst crash spots there are spoken. You still hear bends, limits, cameras, schools, weather, flood warnings and Camera watch, and still see every spot. Level crossings and low bridges there are shown, not spoken.</p>
  <h2>Schools</h2><p>On weekdays from 8:00 to 9:15 and 14:45 to 16:00, it warns you near schools. It skips August and Christmas but does not know other holidays.</p>
- <h2>Camera watch</h2><p>The phone camera looks for cars, lorries, buses, motorbikes, bicycles, people and animals, and draws them in the 3D view. Pictures stay on the phone and are not saved. It is experimental: it will miss things, distances are rough, and it is poor in the dark, rain or low sun. Never rely on it.</p>
+ <h2>Camera watch</h2><p>The phone camera looks for cars, lorries, buses, motorbikes, bicycles, people and animals, and draws them in the 3D view. Pictures stay on the phone and are not saved. It is experimental: it will miss things, distances are rough, and it is poor in the dark, rain or low sun. It tells you when the picture is too dark, blinded by glare or not clear, but cannot notice every problem. Quiet never means the road is clear.</p><p>“Too close” asks for a longer gap in rain, fog, snow or ice when Weather is on, and this counts in your driving score. In a queue with GPS on, it tells you when the vehicle ahead has moved and you have not. That does not mean it is safe to go. Never rely on it.</p>
  <p id="camn" role="status" style="color:var(--ink);font-weight:700"></p>
  <button id="demo">Show example hazards</button>
  <h2>Your speed traps</h2><p>Marks the spot where the car is now, so you are warned next time. Only do this when parked or ask a passenger. Saved in this browser only.</p>
@@ -123,7 +123,7 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <h2>Crash records</h2><p>583,000 police-recorded injury crashes in Great Britain, from the government files for 2021 to 2025 and provisional 2026. Crashes close together are joined into one spot. Every spot is shown nearby, but only the worst in each neighbourhood are spoken, so it does not talk all the time. It speaks up more at the times of week when a spot has had more crashes than usual, and stays quiet at times when a well-known spot has had none, unless it is a very bad one. Past crashes do not show where the next one will be.</p><p>On main roads it also looks at how many vehicles use the road each day, from Department for Transport traffic counts. A spot with many crashes for a quiet road is spoken more often. A spot with few for a very busy road is spoken less, unless someone died there or it is very bad. Many counts are estimates. Contains public sector information licensed under the Open Government Licence v3.0.</p>
  <h2>Privacy</h2><p>Your trips, scores, known roads, speed traps and last position are kept in this browser on this device only. They are never sent to GitHub or to anyone, and the page is built so that it cannot send them there. GitHub only holds the app itself and public crash records, though like any website it can see that your device opened it and which 20 km squares of crash and traffic records it asked for.</p><p>To load things near you, the app tells OpenStreetMap servers, EOX and Amazon's open height maps the rough area you are in, and Open-Meteo and the Environment Agency a point rounded to about 10 km. The Environment Agency also sees which flood areas near you the app looked up. A postcode you look up goes to postcodes.io.</p><button id="wipe">Delete everything saved here</button>
  <h2>What this is</h2><p>An aid to safer driving, not a sat nav and not a substitute for looking. It cannot see traffic, closures or road works. Hills and scenery are simplified. It can be wrong, so always go by the road and the signs.</p>
- <p id="ver">Version 26 Dec 2026, 22</p>
+ <p id="ver">Version 26 Dec 2026, 23</p>
 </dialog>
 <script src="routes.js"></script>
 <script>
@@ -1106,7 +1106,7 @@ const HFM='https://huggingface.co/litert-community/MediaPipe-ObjectDetector-Effi
 /* ways to run the detector, best first. On iPhone and iPad the 3D view already fills the graphics chip, so the processor goes first. */
 const APPLE=/iPhone|iPad/.test(navigator.userAgent)||(/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints>1);
 const WAYS=(()=>{const c=[['CPU',HFM+'int8.tflite'],['CPU',HFM+'float16.tflite'],['CPU',GCS]],g=[['GPU',HFM+'float16.tflite'],['GPU',GCS]];return APPLE?[...c,...g]:[...g,...c]})();
-const HZ={on:false,demo:0,tr:[],id:0,det:null,stream:null,last:0,ms:0,cool:{},msg:null,run:0,warned:false,dim:0};
+const HZ={on:false,demo:0,tr:[],id:0,det:null,stream:null,last:0,ms:0,cool:{},msg:null,run:0,warned:false,see:null,poor:''};
 const speedNow=()=>HZ.demo?max(st.v,13):live.on?live.v:st.v;
 /* where our lane will be, d metres ahead, relative to straight on: keeps oncoming cars on a bend out of our path */
 function laneAt(d){if(live.on&&(live.off||live.s===null||mapped()))return 0;const a=at(st.s,-lane(st.s)*st.dir),b=at(st.s+st.dir*d,-lane(st.s+st.dir*d)*st.dir);return(b.x-a.x)*-a.tz*st.dir+(b.z-a.z)*a.tx*st.dir}
@@ -1121,25 +1121,45 @@ function track(boxes,W0,H0,t){const f=max(W0,H0)/(2*Math.tan(33*PI/180));
   const real=HK[b.k][2]*(b.k==='bicycle'&&!b.rider?.68:1),cut=b.y<2||b.y+b.h>H0-2,d=f*real/b.h,lat=(b.x+b.w/2-W0/2)*d/f;
   if(best){free.delete(best);const q=best,dt=max(.02,t-q.t),n=q.d;if(!cut)q.d=mix(q.d,d,.45);const o=q.lat;q.lat=mix(q.lat,(b.x+b.w/2-W0/2)*q.d/f,.45);q.lv=mix(q.lv,(q.lat-o)/dt,.25);q.b=b;q.k=b.k;q.t=t;q.n++;if(!cut)q.hs.push([t,Math.log(b.h)]);while(q.hs.length&&t-q.hs[0][0]>.95)q.hs.shift()}
   else HZ.tr.push({id:++HZ.id,k:b.k,b,t,n:1,d,lat,lv:0,hs:cut?[]:[[t,Math.log(b.h)]],lvl:0,inp:0,near:0})}
- HZ.tr=HZ.tr.filter(q=>t-q.t<.7);for(const q of HZ.tr)judge(q,t)}
+ HZ.tr=HZ.tr.filter(q=>t-q.t<.7);for(const q of HZ.tr)judge(q,t);movedOff(t)}
 /* seconds until contact, from how fast the thing grows in the picture. Needs no distance estimate. */
 function ttc(q){const h=q.hs,n=h.length;if(n<4||h[n-1][0]-h[0][0]<.4)return 99;let a=0,b=0;for(const[x,y]of h){a+=x;b+=y}a/=n;b/=n;let u=0,v=0;for(const[x,y]of h){u+=(x-a)*(y-b);v+=(x-a)**2}const r=u/v;return r>.02?1/r:99}
+/* the least gap in seconds before "Too close". Longer when the road is slippery or hard to see */
+const gapNow=()=>HZ.demo?[1.2,'']:WX.ice||WX.snow?[2.6,WX.snow?'Snow':'Ice risk']:WX.wet?[1.8,'Wet road']:WX.fog?[1.8,'Fog']:[1.2,''];
+/* the vehicle in front of us in a queue has pulled away and we have not. Once for each stop, and only with a real GPS speed */
+const GO={t0:0,q:null,d:0,far:0,done:0,msg:null};
+function movedOff(t){const still2=HZ.on&&!HZ.demo&&live.on&&!live.man&&!live.pre&&live.pos&&live.v<.6&&performance.now()-live.heard<1e4;if(!still2){Object.assign(GO,{t0:0,q:null,far:0,done:0,msg:null});return}
+ GO.t0=GO.t0||t;if(GO.done||t-GO.t0<3)return;if(GO.q&&!HZ.tr.includes(GO.q)){GO.q=null;GO.far=0}
+ const mine=q=>/[vm]/.test(HK[q.k][0])&&q.n>5&&abs(q.lat)<1.6;
+ if(!GO.q){const q=HZ.tr.filter(q=>mine(q)&&q.d<14).sort((a,b)=>a.d-b.d)[0];if(q){GO.q=q;GO.d=q.d;GO.s=t;GO.far=0}return}
+ const q=GO.q;if(abs(q.lat)>2.6){GO.q=null;return}
+ /* it has to stand still for three seconds first, so passing traffic does not count */
+ if(t-GO.s<3){if(abs(q.d-GO.d)>max(1,GO.d*.15)){GO.d=q.d;GO.s=t}return}
+ if(q.d>GO.d+3&&q.d>GO.d*1.35){GO.far=GO.far||t;if(t-GO.far>2){GO.done=1;/* someone or something else may be in the gap */if(HZ.tr.some(o=>o!==q&&o.n>2&&o.d<q.d&&abs(o.lat)<3))return;GO.msg={t,a:'The '+HK[q.k][1].toLowerCase()+' ahead has moved',b:'Check the way is clear before you go'};say(GO.msg.a+'. '+GO.msg.b+'.',2)}}else{GO.far=0}}
+/* how well the camera can see, once a second from grey levels of the picture. Each fault must last about five seconds */
+const POOR={dark:['Too dark for the camera','It will miss things'],glare:['Glare is blinding the camera','It will miss things'],blur:['The camera picture is not clear','Check the lens and the windscreen']};
+function sight(px,w,h){let sum=0,n=0,blown=0,lo=0;const H=new Uint32Array(256),L=(x,y)=>{const i=(y*w+x)*4;return(px[i]*3+px[i+1]*6+px[i+2])/10};
+ for(let y=0;y<h;y+=4)for(let x=0;x<w-2;x+=2){const a=L(x,y);sum+=a;n++;/* the sky is often white, so glare is judged on the road */if(y>h*.5&&y<h*.85){lo++;if(a>=249)blown++}if(y>h*.3&&y<h*.8)H[min(255,Math.round(abs(L(x+2,y)-a)))]++}
+ const all=H.reduce((a,b)=>a+b,0);let c=0,e=255;for(;e>0;e--){c+=H[e];if(c>all*.03)break}const m=sum/n;return m<22?'dark':blown>lo*.3?'glare':e<7?'blur':''}
+function sightSet(k,t){const S=HZ.see=HZ.see||{dark:0,glare:0,blur:0};for(const q in S)S[q]=q===k?min(8,S[q]+1):max(0,S[q]-2);HZ.poor=HZ.poor&&S[HZ.poor]>0?HZ.poor:Object.keys(S).find(q=>S[q]>=5)||'';
+ if(HZ.poor&&speedNow()>3&&t-(HZ.spoke??-99)>4&&t-(HZ.cool['see'+HZ.poor]??-1e9)>1200){HZ.cool['see'+HZ.poor]=t;HZ.spoke=t;say(POOR[HZ.poor].join('. ')+'.',2)}}
 function judge(q,t){q.lvl=0;if(q.n<3||q.t<t)return;const v=speedNow(),g=HK[q.k][0],nm=HK[q.k][1],rel=q.lat-laneAt(q.d),c=ttc(q);q.c=c;if(v<3)return;const side=rel<-1.1?', left':rel>1.1?', right':'';
  q.inp=abs(rel)<(g==='v'?1.6:2.4)?q.inp+1:0;
  if(g==='v'||g==='m'){
   if(q.inp>=3&&c<2.8&&q.d<90){q.lvl=2;return hazard(2,nm+' ahead, closing fast','Ease off now','close',t)}
-  if(q.inp>=3&&v>11&&q.d/v<1.2){q.near=q.near||t;if(t-q.near>1.8){q.lvl=1;hazard(1,'Too close','Drop back from the '+nm.toLowerCase()+' ahead','gap',t)}}else q.near=0;
+  const[gs,why]=gapNow();if(q.inp>=3&&v>11&&q.d/v<gs){q.near=q.near||t;if(t-q.near>1.8){const wx=q.d/v>=1.2;q.lvl=1;hazard(1,'Too close',(why?why+'. ':'')+'Drop back from the '+nm.toLowerCase()+' ahead',wx?'gapw':'gap',t)}}else q.near=0;
   if(g==='m'&&q.d<max(25,v*2.5)&&abs(rel)<6){q.lvl=max(q.lvl,1);hazard(1,'Motorbike'+(side||' ahead'),'Give it room','m',t)}return}
  const wide=g==='a'?6:g==='b'?3:2.2,soon=rel+q.lv*1.5,into=abs(rel)<9&&abs(q.lv)>.7&&(rel*soon<0||abs(soon)<1.3);
  if(q.d<max(15,v*4)&&(abs(rel)<wide||into)){const hot=q.d<v*1.9||c<2.8;q.lvl=hot?2:1;hazard(q.lvl,nm+(into&&abs(rel)>1.1?' moving into the road':side?side.replace(', ',' ahead, '):' ahead'),g==='b'?'Slow down and give plenty of room':'Slow down',g+(hot?'!':''),t)}}
-function hazard(l,a,b,key,t){const m=HZ.msg;if(!m||l>m.l||t-m.t>1.2||m.key===key)HZ.msg={l,a,b,key,t};if((HZ.cool[key]??-99)<t-(l>1?5:12)&&(l>1||(HZ.spoke??-99)<t-3)){HZ.cool[key]=t;HZ.spoke=t;hush=performance.now()+2600;say((HZ.demo?'Example. ':'')+a.replace(', closing fast','. Closing fast')+'. '+b,l>1?3:2)}}
+function hazard(l,a,b,key,t){const m=HZ.msg;if(!m||l>m.l||t-m.t>1.2||m.key===key)HZ.msg={l,a,b,key,t};if((HZ.cool[key]??-99)<t-(l>1?5:key==='gapw'?45:12)&&(l>1||(HZ.spoke??-99)<t-3)){HZ.cool[key]=t;HZ.spoke=t;hush=performance.now()+2600;say((HZ.demo?'Example. ':'')+a.replace(', closing fast','. Closing fast')+'. '+b,l>1?3:2)}}
 function hazHud(){const e=$('haz'),t=performance.now()/1000,m=HZ.msg;let c='',a='',b='';
  if(HZ.err&&t-HZ.err.t<15){c='off';a=HZ.err.a;b=HZ.err.b}
  else if(HZ.on&&!HZ.demo&&!HZ.dead&&(HZ.swap||(!HZ.first&&performance.now()-HZ.since<20000))){c='off';a='Starting Camera watch';b='Not watching yet'}
  else if(HZ.on&&!HZ.demo&&(HZ.dead||t-HZ.last>3)){c='off';a='Camera watch is not working';b=HZ.dead?'The detector does not run on this phone':'Do not rely on it';if(!HZ.warned){HZ.warned=true;say('Camera watch has stopped',2)}}
  else if(m&&t-m.t<1.6){c=m.l>1?'hot':'';a=(HZ.demo?'Example: ':'')+m.a;b=m.b}
  else if(HZ.on&&HZ.ms>900){c='off';a='Camera watch is too slow';b='It checks about once every two seconds'}
- else if(HZ.on&&HZ.dim>4){c='off';a='Too dark for the camera';b='It will miss things'}
+ else if(HZ.on&&GO.msg&&t-GO.msg.t<6){a=GO.msg.a;b=GO.msg.b}
+ else if(HZ.on&&HZ.poor){c='off';[a,b]=POOR[HZ.poor]}
  e.hidden=!a;if(a){e.className=c;if($('ht').textContent!==a)$('ht').textContent=a;if($('hd').textContent!==b)$('hd').textContent=b}
  const s=!HZ.on?'Camera watch':'Camera on, '+HZ.tr.filter(q=>q.n>2).length+' seen';if(!HZ.busy&&$('cam').textContent!==s)$('cam').textContent=s;$('cam').setAttribute('aria-pressed',HZ.on);$('aim').hidden=!HZ.on||speedNow()>1.4;if($('more').open)camNote()}
 /* starts from way number "from" and returns the first that loads */
@@ -1155,9 +1175,9 @@ async function camStart(){const say2=(a,b)=>{HZ.busy=false;$('cam').classList.re
  try{HZ.stream=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}}})}catch(e){return say2('Camera is blocked','Allow it for this site in your browser settings')}
  const vd=camVid();vd.srcObject=HZ.stream;try{await vd.play()}catch{}
  $('cam').textContent='Loading detector';if(!HZ.det)try{HZ.det=await loadDet()}catch(e){console.error(e);HZ.stream.getTracks().forEach(t=>t.stop());vd.srcObject=null;return say2('Detector did not load',HZ.why||'Check your internet connection and try again')}
- HZ.busy=false;$('cam').classList.remove('wait');HZ.demo=0;Object.assign(HZ,{on:true,tr:[],last:performance.now()/1000,since:performance.now(),first:0,fails:0,dead:false,swap:false,why:'',warned:false,dim:0,msg:null});seen=-1;DPR=min(DPR,1.25);say('Camera watch starting. It can miss things, so keep looking.');hazHud();camLoop(++HZ.run)}
+ HZ.busy=false;$('cam').classList.remove('wait');HZ.demo=0;Object.assign(HZ,{on:true,tr:[],last:performance.now()/1000,since:performance.now(),first:0,fails:0,dead:false,swap:false,why:'',warned:false,see:null,poor:'',msg:null});seen=-1;DPR=min(DPR,1.25);say('Camera watch starting. It can miss things, so keep looking.');hazHud();camLoop(++HZ.run)}
 function camStop(){HZ.on=false;HZ.run++;HZ.stream?.getTracks().forEach(t=>t.stop());HZ.stream=null;$('vid').srcObject=null;HZ.tr=[];HZ.msg=null;hazHud()}
-const tiny=document.createElement('canvas');tiny.width=16;tiny.height=9;let seen=-1,dimT=0;
+let seen=-1,dimT=0;
 const pane=document.createElement('canvas');let seenT=0,stamp=0;
 function camLoop(run){if(!HZ.on||run!==HZ.run)return;const vd=$('vid'),now=performance.now();let wait=60;
  /* some phones do not advance the clock of a live camera, so a picture is also taken every quarter second regardless */
@@ -1165,7 +1185,7 @@ function camLoop(run){if(!HZ.on||run!==HZ.run)return;const vd=$('vid'),now=perfo
    const k=min(1,640/max(vd.videoWidth,vd.videoHeight)),W0=Math.round(vd.videoWidth*k),H0=Math.round(vd.videoHeight*k);if(pane.width!==W0||pane.height!==H0){pane.width=W0;pane.height=H0}const pc=pane.getContext('2d',{willReadFrequently:true});pc.drawImage(vd,0,0,W0,H0);
    stamp=max(stamp+1,Math.round(now));const r=HZ.det.detectForVideo(pane,stamp),e=performance.now();HZ.ms=HZ.first?mix(HZ.ms,e-now,.2):min(e-now,150);HZ.first=HZ.first||e;HZ.fails=0;HZ.last=e/1000;HZ.warned=false;
    track(r.detections.map(q=>({k:q.categories[0].categoryName,x:q.boundingBox.originX,y:q.boundingBox.originY,w:q.boundingBox.width,h:q.boundingBox.height})),W0,H0,now/1000);wait=clamp(HZ.ms*1.4,90,260);
-   if(now-dimT>1000){dimT=now;const c=tiny.getContext('2d',{willReadFrequently:true});c.drawImage(pane,0,0,16,9);const p=c.getImageData(0,0,16,9).data;let s=0;for(let i=0;i<p.length;i+=4)s+=p[i]+p[i+1]+p[i+2];HZ.dim=s/432<22?HZ.dim+1:0}}
+   if(now-dimT>1000){dimT=now;sightSet(sight(pc.getImageData(0,0,W0,H0).data,W0,H0),now/1000)}}
   catch(e){console.warn('detector',e);HZ.why=String(e&&e.message||e).slice(0,160);if(++HZ.fails>2)nextWay(run)}}
  setTimeout(()=>camLoop(run),wait)}
 document.addEventListener('visibilitychange',()=>{if(HZ.on&&document.visibilityState==='visible'){HZ.last=performance.now()/1000;if(HZ.stream?.getVideoTracks()[0]?.readyState==='ended'){camStop();camStart()}else $('vid').play().catch(()=>{})}});
@@ -1198,7 +1218,7 @@ $('mark').onclick=()=>{const on=new Date().toLocaleDateString('en-GB',{day:'nume
 let shown=0,late2=0,nF=0;function frame(t){if(shots)return;requestAnimationFrame(frame);const fg=pts.size>0||st.intro<1,gap=fg||!live.on?0:live.v>.6||HZ.on||performance.now()-moved<4000?30:110;if(t-shown<gap)return;const real=t-shown;shown=t;const d=min(gap>100?.12:.05,(t-last)/1000||.016);last=t;step(d);render();if(t-hu>150){hu=t;hud()}
  /* still struggling after a while: draw fewer dots. Pauses and parked frames do not count. */
  if(t>6000&&gap<100&&real<400){nF++;if(real>45)late2++;if(nF>=90){if(late2>40&&DPR>.75){DPR=max(.75,DPR*.85)}nF=late2=0}}}
-window.drive={FL,flood,floodTick,flRings,inRings,HX,hazards,hazWays,hazOf,metres,flowAt,perCar,VW,keepView,HT,hField,hAt,osGrid,MO,moStep,moLearn,moReady,scoreHit,waterside,steep,WA,partNow,timing,sosOpen,SOS,ME,STYLES,carUi,WX,wxSet,KN,known,TP,review,reviewEnd,get REV(){return REV},school,schoolTime,homeSave,homeGet,homeCells,HM,forget,tripEvent,GRID,TR,CO,trail,bend,coach,camList,roam,along,gridTick,placeAt,SC,marks,scoreEnd,mapped,nearStreets,simGo,dockUi,inset,building,get AR(){return AR},areaBuild,segAt,SPD,speedWatch,OSM,osmTick,pose,ears,SAT,satBtn,HZ,track,live,fix,at,sunUp,advice,st,step,hud,render,ui,stop(){shots=1},get LEN(){return LEN},get N(){return N},P:()=>P,useRoute,at,elev,chunk,tile,laneAt,say,TOL:tolAt,INV:(x,z)=>{let la=51.8,lo=-1.6;for(let i=0;i<6;i++){const q=LL(la,lo);la+=(q[1]-z)/111200;lo+=(x-q[0])/(111200*cos(la*PI/180))}return[la,lo]},kind,lane,snap,shore,ground,tiles,chunks,W:()=>W,near,LL};
+window.drive={GO,movedOff,sight,sightSet,gapNow,hazHud,FL,flood,floodTick,flRings,inRings,HX,hazards,hazWays,hazOf,metres,flowAt,perCar,VW,keepView,HT,hField,hAt,osGrid,MO,moStep,moLearn,moReady,scoreHit,waterside,steep,WA,partNow,timing,sosOpen,SOS,ME,STYLES,carUi,WX,wxSet,KN,known,TP,review,reviewEnd,get REV(){return REV},school,schoolTime,homeSave,homeGet,homeCells,HM,forget,tripEvent,GRID,TR,CO,trail,bend,coach,camList,roam,along,gridTick,placeAt,SC,marks,scoreEnd,mapped,nearStreets,simGo,dockUi,inset,building,get AR(){return AR},areaBuild,segAt,SPD,speedWatch,OSM,osmTick,pose,ears,SAT,satBtn,HZ,track,live,fix,at,sunUp,advice,st,step,hud,render,ui,stop(){shots=1},get LEN(){return LEN},get N(){return N},P:()=>P,useRoute,at,elev,chunk,tile,laneAt,say,TOL:tolAt,INV:(x,z)=>{let la=51.8,lo=-1.6;for(let i=0;i<6;i++){const q=LL(la,lo);la+=(q[1]-z)/111200;lo+=(x-q[0])/(111200*cos(la*PI/180))}return[la,lo]},kind,lane,snap,shore,ground,tiles,chunks,W:()=>W,near,LL};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();shots=1;$('man').textContent='3D view stopped';$('sub').textContent='Reload the page to carry on'});
 const start=d=>{setView(VW.m&&self===top?3:VW.v);st.intro=still||VW.v?1:0;st.mf=!!VW.m;const q=store.get('ely-route',['cam',1]),id='cam';useRoute(id,d?.dir||(q[1]===-1?-1:1));if(d&&d.s){const{route,...e}=d;Object.assign(st,e,{intro:1});st.s=clamp(st.s,0,LEN);build()}ui();hud();requestAnimationFrame(frame);if(self===top&&!window.NOAUTO&&!st.sim){const auto=()=>{if(live.on&&!live.pre||st.sim)return;gpsStart();live.auto=performance.now()};preview();const q=navigator.permissions?.query?.({name:'geolocation'});q?q.then(p=>p.state==='denied'?(live.err='Location is blocked for this site.'):auto()).catch(auto):auto()}};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({sim:st.sim,route:ROUTE,s:st.s,dir:st.dir,view:st.view,time:st.time,rate:st.rate}));hot?.ready?hot.ready(start):start(hot?.data);
