@@ -1,6 +1,6 @@
 {
- "name": "Back Seat Driver",
- "short_name": "Back Seat",
+ "name": "Nagivator",
+ "short_name": "Nagivator",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",

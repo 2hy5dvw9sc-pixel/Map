@@ -2,10 +2,10 @@
 <html lang="en"><head><meta charset="utf-8">
 <!-- The page may only talk to these services. Nothing about you or your trips can be sent anywhere else, GitHub included. -->
 <meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data: https://overpass.private.coffee https://ovp.dresel.systems https://tiles.maps.eox.at https://api.postcodes.io https://api.open-meteo.com https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co https://storage.googleapis.com">
-<title>Back Seat Driver</title>
-<meta name="claude:search" content="Back Seat Driver: a 3D road safety companion that runs beside a sat nav. It needs no destination. It follows GPS anywhere in Great Britain, loads the real streets nearby, and speaks up about crash spots, sharp bends, lower limits, speed cameras and hazards seen by the phone camera. It also scores the driving every 20 minutes.">
+<title>Nagivator</title>
+<meta name="claude:search" content="Nagivator: a 3D road safety companion that runs beside a sat nav. It needs no destination. It follows GPS anywhere in Great Britain, loads the real streets nearby, and speaks up about crash spots, sharp bends, lower limits, speed cameras and hazards seen by the phone camera. It also scores the driving every 20 minutes.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Back Seat">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Nagivator">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@500;700;900&display=swap">
 <style>
 /* A10 primary-route sign: green, white, yellow numerals. Panels are flat, the scene does the rest. */
@@ -99,7 +99,7 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <form id="pcf" class="row"><input id="pc" autocomplete="postal-code" autocapitalize="characters" placeholder="Postcode" aria-label="Postcode" style="flex:1;min-height:44px;font-size:16px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--p)"><button>Show</button></form><p id="pcm" role="status" style="font-weight:700"></p></dialog>
 <dialog id="std" aria-label="Choose your street"><div class="row" style="justify-content:space-between"><h2 style="margin:0">Which street are you on?</h2><button id="stx">Close</button></div><p>Nearest first, measured from your GPS position. Your choice stays until you drive off.</p><div id="stl"></div></dialog>
 <dialog id="more" aria-label="Setup">
- <div class="row" style="justify-content:space-between"><h2 style="margin:0">Back Seat Driver</h2><button id="close">Close</button></div>
+ <div class="row" style="justify-content:space-between"><h2 style="margin:0">Nagivator</h2><button id="close">Close</button></div>
  <p id="gnote" style="margin-top:8px">Use this beside your sat nav, not instead of it. There is no destination to enter. Tap Turn on GPS before you set off, with the phone fixed in a holder, and it watches the road wherever you go in England, Scotland and Wales. It speaks up about crash spots, sharp bends, lower limits, speed cameras and breaks. Do not touch it while driving.</p>
  <h2>Driving score</h2><div class="row"><button id="scb" aria-pressed="true">Score on</button><button id="scx" hidden>Clear scores</button></div><p style="margin-top:8px">You hear a score out of 100 about every 20 minutes, with one tip, and a score for the whole trip when you stop GPS. It counts time over the speed limit, harsh braking, hard acceleration, fast bends and, with Camera watch, following too closely. It is a rough guide from phone GPS, not an official score. Scores stay in this browser.</p><ul id="scl"></ul>
  <h2>Your trips</h2><div class="row"><button id="tripb" aria-pressed="true">Trips on</button></div><p style="margin-top:8px">The last 12 trips over half a mile. Show one when parked to see it on the 3D map: green line, red where you were over the limit, and a tower at each thing to work on. Hard braking, acceleration and fast bends need the driving score on.</p><p id="tripm" role="status" style="color:var(--ink);font-weight:700"></p><ul id="trips"></ul>
@@ -121,7 +121,7 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <input id="file" type="file" accept=".csv,text/csv,text/plain,.ods" aria-label="Collisions CSV file">
  <p id="msg" role="status"></p>
  <h2>What this is</h2><p>An aid to safer driving, not a sat nav and not a substitute for looking. It cannot see traffic, closures or road works. Hills and scenery are simplified. It can be wrong, so always go by the road and the signs.</p>
- <p id="ver">Version 26 Dec 2026, 14</p>
+ <p id="ver">Version 26 Dec 2026, 15</p>
 </dialog>
 <script src="routes.js"></script>
 <script>
@@ -915,7 +915,7 @@ function helpUi(m){const ios=/iPad|iPhone|Macintosh/.test(navigator.userAgent),a
 /* a place chosen by postcode: shown like a parked GPS position */
 function placeAt(la,lo,name,pre){if(live.on)gpsStop('',1);if(!pre)store.set('ely-last',[+la.toFixed(4),+lo.toFixed(4),name]);SC.w=SC.trip=SC.last=null;st.sim=false;Object.assign(live,{on:true,hk:false,man:name,pre:pre?1:0,err:'',sw:0,acc:999,tg:-1e9,miss:0,pick:null,last:null,pos:null,show:null,hd:null,best:1e9,t0:performance.now(),rest:0,s:null,v:0,off:0,back:0,t:performance.now(),msg:''});fix({coords:{latitude:la,longitude:lo,accuracy:60,speed:0,heading:null}});ui();hud()}
 function gpsStart(){if(!navigator.geolocation||!isSecureContext)return gpsStop('Open this page from an https web address to use GPS.');
- st.sim=false;SC.w=SC.trip=SC.last=null;SC.due=0;Object.assign(live,{on:true,hk:false,man:'',pre:0,err:'',sw:0,acc:999,tg:-1e9,miss:0,pick:null,last:null,pos:null,road:null,show:live.show,hd:null,best:1e9,t0:performance.now(),rest:0,s:null,v:0,off:0,back:0,t:performance.now(),msg:'Finding your position'});st.v=0;st.voice=true;zone='';st.yaw=st.pit=0;ui();hud();wake();CO.zone='';say('Back Seat Driver is on');
+ st.sim=false;SC.w=SC.trip=SC.last=null;SC.due=0;Object.assign(live,{on:true,hk:false,man:'',pre:0,err:'',sw:0,acc:999,tg:-1e9,miss:0,pick:null,last:null,pos:null,road:null,show:live.show,hd:null,best:1e9,t0:performance.now(),rest:0,s:null,v:0,off:0,back:0,t:performance.now(),msg:'Finding your position'});st.v=0;st.voice=true;zone='';st.yaw=st.pit=0;ui();hud();wake();CO.zone='';say('Nagivator is on');
  live.heard=performance.now();listen();
  navigator.geolocation.getCurrentPosition(g=>{if(live.on&&!live.pos)fix(g)},()=>{},{enableHighAccuracy:false,maximumAge:60000,timeout:8000});
  let turn=0;clearInterval(poll);poll=setInterval(()=>{if(!live.on||live.man)return;const now=performance.now(),q=now-live.heard;if(q<5000)return;
