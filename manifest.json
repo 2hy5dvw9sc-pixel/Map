@@ -1,0 +1,18 @@
+{
+ "name": "Ely 3D road watch",
+ "short_name": "Road watch",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#22343d",
+ "theme_color": "#00663a",
+ "icons": [
+  {
+   "src": "icon.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
