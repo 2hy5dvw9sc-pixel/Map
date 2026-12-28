@@ -129,7 +129,7 @@ button{white-space:nowrap}.row>span{white-space:nowrap}
  <h2>Crash records</h2><p>583,000 police-recorded injury crashes in Great Britain, from the government files for 2021 to 2025 and provisional 2026. Crashes close together are joined into one spot. Every spot is shown nearby, but only the worst in each neighbourhood are spoken, so it does not talk all the time. It speaks up more at the times of week when a spot has had more crashes than usual, and stays quiet at times when a well-known spot has had none, unless it is a very bad one. Past crashes do not show where the next one will be.</p><p>On main roads it also looks at how many vehicles use the road each day, from Department for Transport traffic counts. A spot with many crashes for a quiet road is spoken more often. A spot with few for a very busy road is spoken less, unless someone died there or it is very bad. Many counts are estimates. Contains public sector information licensed under the Open Government Licence v3.0.</p>
  <h2>Privacy</h2><p>Your trips, scores, known roads, speed traps, video clips and last position are kept in this browser on this device only. They are never sent to GitHub or to anyone, and the page is built so that it cannot send them there. GitHub only holds the app itself and public crash records, though like any website it can see that your device opened it and which 20 km squares of crash and traffic records it asked for.</p><p>To load things near you, the app tells OpenStreetMap servers, EOX and Amazon's open height maps the rough area you are in, and Open-Meteo and the Environment Agency a point rounded to about 10 km. The Environment Agency also sees which flood areas near you the app looked up. A postcode you look up goes to postcodes.io.</p><button id="wipe">Delete everything saved here</button>
  <h2>What this is</h2><p>An aid to safer driving, not a sat nav and not a substitute for looking. It cannot see traffic, closures or road works. Hills and scenery are simplified. It can be wrong, so always go by the road and the signs.</p>
- <p id="ver">Version 28 Dec 2026, 30</p>
+ <p id="ver">Version 28 Dec 2026, 31</p>
 </dialog>
 <script src="routes.js"></script>
 <script>
@@ -222,7 +222,7 @@ const look=(e,c)=>{const f=nrm([c[0]-e[0],c[1]-e[1],c[2]-e[2]]),s=nrm(crs(f,[0,1
 const model=(x,y,z,yaw,sx=1,sy=sx,sz=sx)=>{const c=cos(yaw),s=sin(yaw);return new Float32Array([c*sx,0,-s*sx,0,0,sy,0,0,s*sz,0,c*sz,0,x,y,z,1])};
 
 /* ---------- mesh builder: pos, normal, colour, uv, kind ---------- */
-/* kinds: 0 matte 1 road 2 water 3 windows 4 lamp 5 leaf 6 glow 7 car paint 8 tail light 9 glass */
+/* kinds: 0 matte 1 road 2 water 3 windows 4 lamp 5 leaf 6 glow 7 car paint 8 tail light 9 glass 13 street 14 church windows 15 roof tiles 16 shop front */
 class B{constructor(){this.a=[];this.g=[]}
  v(p,n,c,u,k,o=this.a){o.push(p[0],p[1],p[2],n[0],n[1],n[2],c[0],c[1],c[2],u[0],u[1],k)}
  tri(a,b,c,col,k=0,u=[[0,0],[0,0],[0,0]],n){n=n||nrm(crs([b[0]-a[0],b[1]-a[1],b[2]-a[2]],[c[0]-a[0],c[1]-a[1],c[2]-a[2]]));this.v(a,n,col,u[0],k);this.v(b,n,col,u[1],k);this.v(c,n,col,u[2],k)}
@@ -231,7 +231,7 @@ class B{constructor(){this.a=[];this.g=[]}
   for(let i=0;i<4;i++){const a=r[i],b=r[(i+1)%4],l=i%2?d:w;this.quad([a[0],y,a[1]],[b[0],y,b[1]],[b[0],y+h,b[1]],[a[0],y+h,a[1]],col,k,l,h,nrm([a[0]+b[0]-2*x,0,a[1]+b[1]-2*z]))}
   this.quad(...r.map(p=>[p[0],y+h,p[1]]),top,k===7?7:0,0,0,[0,1,0])}
  roof(x,y,z,w,h,d,yaw,col,wall=col,o=.4){const c=cos(yaw),s=sin(yaw),q=(i,j,yy)=>[x+i*c+j*s,yy,-i*s+j*c+z],W=w/2+o,D=d/2+o;
-  for(const e of[-1,1]){this.quad(q(-W,e*D,y-.1),q(W,e*D,y-.1),q(W,0,y+h),q(-W,0,y+h),col,0,0,0,nrm([e*s*h,D,e*c*h]));this.tri(q(e*w/2,-d/2,y),q(e*w/2,d/2,y),q(e*w/2,0,y+h-.15),wall,0,undefined,[e*c,0,-e*s])}}
+  for(const e of[-1,1]){this.quad(q(-W,e*D,y-.1),q(W,e*D,y-.1),q(W,0,y+h),q(-W,0,y+h),col,col===LEAD?0:15,2*W,hypot(D,h),nrm([e*s*h,D,e*c*h]));this.tri(q(e*w/2,-d/2,y),q(e*w/2,d/2,y),q(e*w/2,0,y+h-.15),wall,0,undefined,[e*c,0,-e*s])}}
  cyl(x,y,z,r0,r1,h,n,col,k=0,ph=0){for(let i=0;i<n;i++){const a=ph+i/n*2*PI,b=ph+(i+1)/n*2*PI,m=(a+b)/2;this.quad([x+cos(a)*r0,y,z+sin(a)*r0],[x+cos(b)*r0,y,z+sin(b)*r0],[x+cos(b)*r1,y+h,z+sin(b)*r1],[x+cos(a)*r1,y+h,z+sin(a)*r1],col,k,2*r0*sin(PI/n),h,nrm([cos(m),(r0-r1)/h,sin(m)]))
    if(r1>.4)this.tri([x,y+h,z],[x+cos(a)*r1,y+h,z+sin(a)*r1],[x+cos(b)*r1,y+h,z+sin(b)*r1],col,0,undefined,[0,1,0])}}
  blob(x,y,z,r,h,col,R,n=7,m=4){const j=[];for(let i=0;i<=m;i++){j.push([]);for(let k=0;k<n;k++)j[i].push(.82+R()*.3)}
@@ -430,8 +430,20 @@ vec2 q=mat2(.94,.34,-.34,.94)*(W.xz+uO);q.x+=ns(q*.004)*60.;vec2 g=vec2(310.,190
  if(k==13){float x=abs(U.x),s=U.y,aa=max(fwidth(U.x),.012);a=vec3(.135,.14,.145)*(.84+.28*ns(W.xz*7.)*exp(-dist*.03));float l=C.y*smoothstep(.055+aa,.055,x)*step(fract(s/9.),.5)+C.z*smoothstep(.07+aa,.07,abs(x-C.x+.3));a=mix(a,vec3(.78),clamp(l,0.,1.)*.85);rough=.55;}
  if(k==1){float x=U.x,s=U.y,aa=max(fwidth(x),.012);a*=.82+.3*ns(W.xz*7.)*exp(-dist*.03)+.12*ns(vec2(x*1.4,s*.03));a*=1.-.16*exp(-pow((abs(abs(x)-1.9)-.75)*2.6,2.));
   float l=smoothstep(.075+aa,.075,abs(abs(x)-3.65))+smoothstep(.06+aa,.06,abs(x))*step(fract(s/9.),.62);a=mix(a,vec3(.78),clamp(l,0.,1.)*.88);rough=.55;}
- if(k==3||k==14){vec2 g=k==14?vec2(3.6,10.):vec2(2.6,2.75),i=floor(U/g),f=fract(U/g);float w=k==14?step(abs(f.x-.5),.15*clamp((.88-f.y)*6.,0.,1.))*step(.24,f.y):step(.28,f.x)*step(f.x,.72)*step(.3,f.y)*step(f.y,.78)*step(.4,U.y);float far=smoothstep(420.,160.,dist);w*=far;
+ if(k==14){vec2 g=vec2(3.6,10.),i=floor(U/g),f=fract(U/g);float w=step(abs(f.x-.5),.15*clamp((.88-f.y)*6.,0.,1.))*step(.24,f.y);w*=smoothstep(420.,160.,dist);
   float b=ns(U*vec2(4.,14.));a*=.9+.16*b;float q=h2(i+floor(W.xz*.11));a=mix(a,vec3(.07,.09,.11),w);rough=mix(1.,.12,w);em=w*step(.52,q)*uN*(.5+.6*q);}
+ /* house and shop walls: brick close up, framed windows with a sill, darker towards the ground */
+ if(k==3||k==16){vec2 g=vec2(2.6,2.75),i=floor(U/g),m=(fract(U/g)-vec2(.5,.54))*g,hs=vec2(.57,.66),aa=max(fwidth(U),vec2(.004));float far=smoothstep(420.,160.,dist),nr=smoothstep(75.,30.,dist),ok=step(.4,U.y),shop=k==16?step(U.y,3.45):0.;
+  a*=.9+.16*ns(U*vec2(4.,14.));vec2 bu=U/vec2(.225,.075),bw=aa/vec2(.225,.075);float br=nr*smoothstep(.09,.17,C.r-C.b)*smoothstep(.7,.3,max(bw.x,bw.y));
+  if(br>0.){bu.x+=.5*mod(floor(bu.y),2.);vec2 bf=fract(bu);float l=max(smoothstep(.15+bw.y,.15,bf.y),smoothstep(.05+bw.x,.05,bf.x));a=mix(a,mix(a*(.84+.3*h2(floor(bu))),a*1.18+.05,l*.6),br);}
+  if(shop>.5){m=vec2(m.x,U.y-1.85);hs=vec2(1.2,.95);float s=smoothstep(2.88-aa.y,2.88,U.y);vec3 t=mix(vec3(.10,.22,.17),vec3(.36,.08,.08),step(.5,h2(floor(W.xz*.05))));a=mix(a,t,s*far);}
+  vec2 e=abs(m)-hs;float d=max(e.x,e.y),av=max(aa.x,aa.y),w=smoothstep(av,-av,d)*ok*far*(shop>.5?step(U.y,2.88):1.);
+  float bar=max(smoothstep(-.075-av,-.075,d),shop>.5?0.:smoothstep(.03+aa.x,.03,abs(m.x)))*nr,sill=step(abs(m.x),hs.x+.09)*smoothstep(aa.y,0.,abs(m.y+hs.y+.05)-.05)*ok*nr*(1.-shop);
+  a=mix(a,vec3(.62,.60,.55),sill);a*=1.-.35*nr*(1.-w)*ok*(1.-shop)*step(abs(m.x),hs.x)*smoothstep(-hs.y-.42,-hs.y-.1,m.y)*step(m.y,-hs.y-.1);
+  float q=h2(i+floor(W.xz*.11)),gl=w*(1.-bar);vec3 gc=mix(vec3(.05,.065,.08),vec3(.17,.21,.25),clamp(m.y/hs.y*.5+.5+m.x*.25,0.,1.));gc=mix(vec3(.05,.065,.08),gc,smoothstep(220.,60.,dist));gc=mix(gc,vec3(.42,.40,.36),nr*(1.-shop)*step(.45,q)*smoothstep(.30,.36,abs(m.x))*.7);
+  a=mix(a,shop>.5?vec3(.13,.14,.14):vec3(.74,.73,.70),w*bar);a=mix(a,gc,gl);rough=mix(1.,.12,gl);em=gl*step(shop>.5?.2:.52,q)*uN*(.5+.6*q);
+  a*=mix(.58,1.,smoothstep(.2,1.5,U.y));}
+ if(k==15){vec2 tu=U/vec2(.24,.3),tw=max(fwidth(U),vec2(.004))/vec2(.24,.3);float nr=smoothstep(80.,35.,dist)*smoothstep(.75,.3,max(tw.x,tw.y));a*=.93+.14*ns(W.xz*.9);if(nr>0.){tu.x+=.5*mod(floor(tu.y),2.);vec2 f=fract(tu);float l=max(smoothstep(.16+tw.y,.04,f.y),.55*smoothstep(.07+tw.x,.05,f.x));a*=mix(1.,(.86+.28*h2(floor(tu)))*(1.-.42*l),nr);}}
  if(k==5)a*=.86+.4*ns(W.xz*3.+W.y*2.)*exp(-dist*.02);
  if(k==7){a=uTint;rough=.16;}if(k==9)rough=.05;
  float nl=dot(n,uSun);if(k==5)nl=nl*.6+.4*max(nl,0.)+.12;nl=max(nl,0.);float sh=shade(nl);
@@ -441,7 +453,7 @@ vec2 q=mat2(.94,.34,-.34,.94)*(W.xz+uO);q.x+=ns(q*.004)*60.;vec2 g=vec2(310.,190
  vec3 c=a*L;
  if(k==2){vec2 q=W.xz*1.1;float t=uT*.7;vec3 m=normalize(vec3((ns(q+t)-.5)*.10+(ns(q*3.1-t)-.5)*.06,1.,(ns(q.yx+t+5.)-.5)*.10+(ns(q.yx*3.1-t)-.5)*.06));vec3 r=reflect(-V,m);r.y=abs(r.y);float f=.05+.95*pow(1.-max(dot(m,V),0.),4.);c=mix(vec3(.02,.05,.05)*(uAmb+uSunC*.2),sky(r,false),f)+uSunC*pow(max(dot(r,uSun),0.),260.)*3.*sh;}
  else if(rough<.6){vec3 r=reflect(-V,n);r.y=abs(r.y);float f=(1.-rough)*(.05+.95*pow(1.-max(dot(n,V),0.),5.));vec3 h=normalize(V+uSun);c+=sky(r,false)*f*.75+uSunC*pow(max(dot(n,h),0.),mix(400.,24.,rough))*(1.-rough)*sh*.9;}
- if(k==3||k==14)c+=vec3(1.,.66,.30)*em*(k==14?.7:1.5);if(k==4)c+=C*(.25+uN*3.4);if(k==8)c+=C*(.35+uN*1.6);
+ if(k==3||k==14||k==16)c+=vec3(1.,.66,.30)*em*(k==14?.7:1.5);if(k==4)c+=C*(.25+uN*3.4);if(k==8)c+=C*(.35+uN*1.6);
  float fg=1.-exp(-dist*uFog*exp(-clamp(W.y-uCar.y,0.,400.)*.006));c=mix(c,haze(-V),fg);o=vec4(tone(c),1.);}`;
 const QV=`#version 300 es
 out vec2 v;void main(){v=vec2(gl_VertexID==1?3.:-1.,gl_VertexID==2?3.:-1.);gl_Position=vec4(v,.99999,1.);}`;
@@ -696,9 +708,12 @@ function building(b,w,p,ar,road,gy,close){const T=w.tags,r=rng(w.id%2147483647|0
  const y0=min(...p.map(a=>gy(a[0],a[1])))-.35,lv=parseFloat(T['building:levels'])||(small?0:/bungalow/.test(ty)?1:/apartments|office|hotel|hospital|university|dormitory/.test(ty)?3:/industrial|warehouse|retail|supermarket/.test(ty)?1.6:2),rl=parseFloat(T['roof:levels'])||0,flat=T['roof:shape']==='flat'||(big&&!T['roof:shape']&&!holy)||/garage|carport|roof/.test(ty)&&r()<.6;
  const tall=parseFloat(T.height)||0,H=clamp(tall?tall-(flat?0:min(3.5,tall*.3)):small?2.3:holy?9:lv*2.75+.2,1.9,130)+.35;
  const sr=rng(((road?road.w:w.id)%2147483647)|0),street=WALLS[floor(sr()*sr()*WALLS.length)],roofc=TILES[floor(sr()*4)],wall=cssCol(T['building:colour'])||(holy?STONE:big?[[.66,.60,.50],[.70,.70,.70],[.58,.40,.30],[.60,.55,.46]][floor(r()*4)]:r()<.78?street:WALLS[floor(r()*WALLS.length)]).map(v=>v*(.94+r()*.12)),tile=cssCol(T['roof:colour'])||(flat?[.36,.37,.38]:r()<.8?roofc:TILES[floor(r()*4)]);
- let front=-1,fd=1e9;for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n],l=hypot(c[0]-a[0],c[1]-a[1]);b.quad([a[0],y0,a[1]],[c[0],y0,c[1]],[c[0],y0+H,c[1]],[a[0],y0+H,a[1]],wall,!small&&l>2.2?(holy?14:3):0,l,H);if(road&&l>3){const d=hypot((a[0]+c[0])/2-road.px,(a[1]+c[1])/2-road.pz);if(d<fd){fd=d;front=i}}}
+ let front=-1,fd=1e9;if(road)for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];if(hypot(c[0]-a[0],c[1]-a[1])>3){const d=hypot((a[0]+c[0])/2-road.px,(a[1]+c[1])/2-road.pz);if(d<fd){fd=d;front=i}}}
+ const shop=!holy&&((T.shop&&T.shop!=='no'&&T.shop!=='vacant')||/^(retail|supermarket|shop|kiosk)$/.test(ty)||/^(cafe|restaurant|fast_food|bank|pharmacy)$/.test(T.amenity||''));
+ /* whole windows only: the pattern is stretched a little to fit each wall */
+ for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n],l=hypot(c[0]-a[0],c[1]-a[1]),win=l>2.2&&(!small||(shop&&i===front));b.quad([a[0],y0,a[1]],[c[0],y0,c[1]],[c[0],y0+H,c[1]],[a[0],y0+H,a[1]],wall,win?(holy?14:shop&&i===front?16:3):0,holy?l:max(1,Math.round(l/2.6))*2.6,H)}
  /* a front door on the side that faces the street */
- if(front>=0&&!small&&!big&&!holy&&close){const a=p[front],c=p[(front+1)%n],l=hypot(c[0]-a[0],c[1]-a[1]),ux=(c[0]-a[0])/l,uz=(c[1]-a[1])/l,mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2,s=(road.px-mx)*-uz+(road.pz-mz)*ux>0?1:-1,t=(r()<.5?.28:.72)*l,x=a[0]+ux*t-uz*s*.08,z=a[1]+uz*t+ux*s*.08,y=max(gy(x,z),y0+.2),yw=-Math.atan2(uz,ux);b.box(x,y,z,1.25,2.35,.14,yw,[.82,.81,.77]);b.box(x-uz*s*.06,y,z+ux*s*.06,.92,2.05,.14,yw,DOORS[floor(r()*DOORS.length)]);b.box(x-uz*s*.5,y-.1,z+ux*s*.5,1.3,.2,.9,yw,[.5,.49,.47])}
+ if(front>=0&&!small&&!big&&!holy&&!shop&&close){const a=p[front],c=p[(front+1)%n],l=hypot(c[0]-a[0],c[1]-a[1]),ux=(c[0]-a[0])/l,uz=(c[1]-a[1])/l,mx=(a[0]+c[0])/2,mz=(a[1]+c[1])/2,s=(road.px-mx)*-uz+(road.pz-mz)*ux>0?1:-1,t=(r()<.5?.28:.72)*l,x=a[0]+ux*t-uz*s*.08,z=a[1]+uz*t+ux*s*.08,y=max(gy(x,z),y0+.2),yw=-Math.atan2(uz,ux);b.box(x,y,z,1.25,2.35,.14,yw,[.82,.81,.77]);b.box(x-uz*s*.06,y,z+ux*s*.06,.92,2.05,.14,yw,DOORS[floor(r()*DOORS.length)]);b.box(x-uz*s*.5,y-.1,z+ux*s*.5,1.3,.2,.9,yw,[.5,.49,.47])}
  const top=y0+H;
  if(!flat&&n===4){/* ridge runs along the street, as most terraces and semis do */
   const e=[p[1][0]-p[0][0],p[1][1]-p[0][1]],f=[p[2][0]-p[1][0],p[2][1]-p[1][1]],le=hypot(...e),lf=hypot(...f);let along=le>=lf;if(road&&!holy&&ar<230){const ce=abs(e[0]*road.tx+e[1]*road.tz)/le,cf=abs(f[0]*road.tx+f[1]*road.tz)/lf;if(max(le,lf)/min(le,lf)<2.6)along=ce>cf}
@@ -708,7 +723,7 @@ function building(b,w,p,ar,road,gy,close){const T=w.tags,r=rng(w.id%2147483647|0
   if(holy&&ar>120){const o=W0/2-2,x=cx+cos(yw)*o,z=cz-sin(yw)*o,s=clamp(D0*.45,4,8);b.box(x,y0,z,s,H+9,s,yw,wall,3);b.cyl(x,top+9,z,s*.62,.1,T['roof:shape']==='spire'||r()<.4?14:2,4,LEAD,0,PI/4-yw)}return}
  if(!flat&&n<=16&&ar<700){let d=0,per=0;for(let i=0;i<n;i++)per+=hypot(p[(i+1)%n][0]-p[i][0],p[(i+1)%n][1]-p[i][1]);d=min(4.2,ar/per*1.5);for(let k=0;k<4;k++,d*=.7){const q=inset(p,d);if(q){hip(q,min(3.6,d*.85));return}}}
  for(const t of ears(p))b.tri(...t.map(i=>[p[i][0],top,p[i][1]]),tile,0,undefined,n0);if(big)for(let i=0;i<n;i++){const a=p[i],c=p[(i+1)%n];b.quad([a[0],top,a[1]],[c[0],top,c[1]],[c[0],top+.7,c[1]],[a[0],top+.7,a[1]],wall.map(v=>v*.92))}
- function hip(q,h){for(let i=0;i<n;i++){const j=(i+1)%n;b.quad([p[i][0],top,p[i][1]],[p[j][0],top,p[j][1]],[q[j][0],top+h,q[j][1]],[q[i][0],top+h,q[i][1]],tile)}for(const t of ears(q))b.tri(...t.map(i=>[q[i][0],top+h,q[i][1]]),tile,0,undefined,n0)}}
+ function hip(q,h){for(let i=0;i<n;i++){const j=(i+1)%n;b.quad([p[i][0],top,p[i][1]],[p[j][0],top,p[j][1]],[q[j][0],top+h,q[j][1]],[q[i][0],top+h,q[i][1]],tile,15,hypot(p[j][0]-p[i][0],p[j][1]-p[i][1]),hypot((q[i][0]+q[j][0]-p[i][0]-p[j][0])/2,h,(q[i][1]+q[j][1]-p[i][1]-p[j][1])/2))}for(const t of ears(q))b.tri(...t.map(i=>[q[i][0],top+h,q[i][1]]),tile,0,undefined,n0)}}
 /* cut a flat roof into triangles */
 function ears(p){const n=p.length,o=[],V=p.map((_,i)=>i);let ar=0;for(let i=0;i<n;i++){const a=p[i],b=p[(i+1)%n];ar+=a[0]*b[1]-b[0]*a[1]}if(ar<0)V.reverse();const X=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);let g=n*n;
  while(V.length>3&&g-->0){let cut=0;for(let i=0;i<V.length;i++){const a=V[(i+V.length-1)%V.length],b=V[i],c=V[(i+1)%V.length];if(X(p[a],p[b],p[c])<=0)continue;if(V.some(k=>k!==a&&k!==b&&k!==c&&X(p[a],p[b],p[k])>=0&&X(p[b],p[c],p[k])>=0&&X(p[c],p[a],p[k])>=0))continue;o.push([a,b,c]);V.splice(i,1);cut=1;break}if(!cut)break}
@@ -771,7 +786,7 @@ async function osmBuild(E,cx,cz,R,fast,RR=R){OSM.pg=.55;let wn=0;await brk();con
  OSM.pg=.82;const boxes=[];let nb=0;for(const w of E.filter(w=>w.tags&&w.tags.building&&w.geometry).slice(0,3200)){if(late())await brk();let p=w.geometry.filter(Boolean).map(g=>LL(g.lat,g.lon));if(p.length>3&&hypot(p[0][0]-p.at(-1)[0],p[0][1]-p.at(-1)[1])<.05)p=p.slice(0,-1);if(p.length<3||p.length>140)continue;
   let x0=1e9,x1=-1e9,z0=1e9,z1=-1e9,ar=0;p.forEach((a,i)=>{const c=p[(i+1)%p.length];ar+=a[0]*c[1]-c[0]*a[1];x0=min(x0,a[0]);x1=max(x1,a[0]);z0=min(z0,a[1]);z1=max(z1,a[1])});ar=abs(ar)/2;if(ar<5)continue;boxes.push([x0-3,z0-3,x1+3,z1+3]);
   const mx=(x0+x1)/2,mz=(z0+z1)/2;if(LMK.some(q=>q.keep&&hypot(q.x-mx,q.z-mz)<q.keep))continue;
-  let rd=null,rb=70;for(const g of segs){if(g.h<2||abs(g.x-mx)>220||abs(g.z-mz)>220)continue;const ux=g.u-g.x,uz=g.v-g.z,L=hypot(ux,uz)||1,t=clamp(((mx-g.x)*ux+(mz-g.z)*uz)/L/L,0,1),px=g.x+ux*t,pz=g.z+uz*t,d=hypot(px-mx,pz-mz);if(d<rb){rb=d;rd={w:g.w,px,pz,tx:ux/L,tz:uz/L}}}
+  let rd=null,rb=70;for(const g of segs){if(g.h<2||min(g.x,g.u)-mx>rb||mx-max(g.x,g.u)>rb||min(g.z,g.v)-mz>rb||mz-max(g.z,g.v)>rb)continue;const ux=g.u-g.x,uz=g.v-g.z,L=hypot(ux,uz)||1,t=clamp(((mx-g.x)*ux+(mz-g.z)*uz)/L/L,0,1),px=g.x+ux*t,pz=g.z+uz*t,d=hypot(px-mx,pz-mz);if(d<rb){rb=d;rd={w:g.w,px,pz,tx:ux/L,tz:uz/L}}}
   building(b,w,p,ar,rd,gy,hypot(mx-cx,mz-cz)<430);nb++}
  const rl=await rails(b,E,segs,cx,cz,R,fast,gy,hf);
  /* mapped water and mapped trees */
