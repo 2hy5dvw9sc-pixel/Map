@@ -1,16 +1,19 @@
 # Groups police-recorded crashes into the spots in c/*.json.
 # python3 tools/spots.py FOLDER_OF_CSV_FILES COPY_OF_c NEW_FOLDER   then replace c/ with NEW_FOLDER
 # Crashes at one spot on the same day, or within 12 hours, count once. Spots with fewer than two are left out.
+# On dual carriageways and motorways the twelfth item gives fatal, serious and slight counts for each way of travel: north, north-east and so on.
 # Causes from causes.mjs are carried over from COPY_OF_c, less any crash folded away. Flag 16 marks spots whose kinds are not known.
 import sys,csv,glob,json,math,os,shutil
 from collections import defaultdict as D,Counter as C
 R=6378137*0.9996*1.0008;L0=math.radians(-1.6);T0=math.radians(51.8)
 def xy(la,lo):
     p=math.radians(la);l=math.radians(lo)-L0;b=math.cos(p)*math.sin(l);return R*math.atanh(b),-R*(math.atan2(math.tan(p),math.cos(l))-T0)
-OLD,NEW=sys.argv[2:4];U=sys.argv[1].rstrip('/')+'/';V=D(int);dirs=D(list)
+OLD,NEW=sys.argv[2:4];U=sys.argv[1].rstrip('/')+'/';V=D(int);dirs=D(list);HD=D(int)
 # vehicle facts as bits: 1 bicycle 2 motorbike 4 queue; and directions of those going ahead
 for v in csv.DictReader(open(glob.glob(U+'*vehicle-last-5*.csv')[0],encoding='utf-8-sig')):
     k=v['collision_index'];t=v['vehicle_type'];m=v['vehicle_manoeuvre'];h=v['vehicle_manoeuvre_historic'];b=0
+    q=v['vehicle_direction_from']
+    if q in '12345678' and len(q)==1:HD[k]|=1<<(int(q)+3)%8   # way it was heading: 0 north, 2 east, 4 south, 6 west
     if t=='1':b|=1
     if t in('2','3','4','5','23'):b|=2
     if m in('3','4'):b|=4
@@ -37,10 +40,20 @@ for f in(glob.glob(U+'*collision-last-5*.csv')[0],glob.glob(U+'*provisional-2026
         if J==0 and rt=='6':
             p=dirs.get(k,[]);o=int(any((q,f0) in p and f0 not in('-1','0',q) for f0,q in p))
         s=int(a['collision_severity']);s=s if s in(1,2,3) else 3;lim=int(a['speed_limit'] or 0)
-        P.append((x,z,s,int(a['light_conditions'] in('4','5','6','7')),int(a['road_surface_conditions'] in('2','3','4','5')),J,o,b&1,b>>1&1,int(bool(b&4) or(n>2 and not o)),lim,rt in('3','7') and lim>=60,slot(a),when(a),k))
+        P.append((x,z,s,int(a['light_conditions'] in('4','5','6','7')),int(a['road_surface_conditions'] in('2','3','4','5')),J,o,b&1,b>>1&1,int(bool(b&4) or(n>2 and not o)),lim,rt in('3','7') and lim>=60,slot(a),when(a),k,rt=='3' or(rt=='7' and lim>=60)))
 print(len(P),dict(yr))
 base=C(q[12] for q in P);tb=sum(v for k,v in base.items() if k>=0);print('base',[round(base[k]/tb,4) for k in range(5)],'no time',base[-1]);P.sort(key=lambda q:q[2]);G=D(list)
 for i,q in enumerate(P):G[int(q[0]//95),int(q[1]//95)].append(i)
+def heads(c):
+    # fatal, serious and slight for each of 8 headings, counting vehicles going within an eighth of a turn of it
+    # Crashes with no heading recorded are added wherever at least one other counts. Empty when it makes no difference
+    d='0123456789abcdefghijklmnopqrstuvwxyz';known=[k for k in c if HD.get(P[k][14])];o=''
+    if not known:return ''
+    for h in range(8):
+        m=1<<h|1<<(h+1)%8|1<<(h+7)%8;a=[k for k in known if HD[P[k][14]]&m]
+        if a:a+=[k for k in c if not HD.get(P[k][14])]
+        o+=''.join(d[min(35,sum(P[k][2]==s for k in a))] for s in(1,2,3))
+    al=''.join(d[min(35,sum(P[k][2]==s for k in c))] for s in(1,2,3));return '' if o==al*8 else o
 used=bytearray(len(P));out=[];merged=[0,0];single=[0]
 def nearby(x,z,r):
     cx,cz=int(x//95),int(z//95);r2=r*r
@@ -73,7 +86,7 @@ for i,q in enumerate(P):
     th=[(sum({1:3,2:2,3:1}[P[k][2]] for k in c if P[k][m]),t) for m,t in((6,'o'),(9,'q'),(7,'c'),(8,'b'))];top=max(th,key=lambda a:a[0]);tip=top[1] if top[0] else ''
     pl='R' if sum(P[k][5]==1 for k in c)>=n/3 else 'T' if sum(P[k][5]==2 for k in c)>=n/3 else ''
     dk=int(sum(P[k][3] for k in c)>=n*.4);wt=int(sum(P[k][4] for k in c)>n/2)
-    ts=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[min(35,sum(P[k][12]==j for k in c))] for j in range(5)) if n>=4 else '';b=sorted(c,key=lambda k:P[k][2])[:6];out.append([w,x,z,f,g,n-f-g,pl+tip,dk|wt<<1|(P[i][11] and 4 or 0),ts,[(round(P[k][0]-x),round(P[k][1]-z),P[k][2]) for k in b],[P[k][14] for k in cut]])
+    ts=''.join('0123456789abcdefghijklmnopqrstuvwxyz'[min(35,sum(P[k][12]==j for k in c))] for j in range(5)) if n>=4 else '';b=sorted(c,key=lambda k:P[k][2])[:6];out.append([w,x,z,f,g,n-f-g,pl+tip,dk|wt<<1|(P[i][11] and 4 or 0),ts,[(round(P[k][0]-x),round(P[k][1]-z),P[k][2]) for k in b],[P[k][14] for k in cut],heads(c) if pl!='R' and sum(P[k][15] for k in c)>=.6*n else ''])
 print('groups',len(out))
 # speak only for the worst place in each neighbourhood
 out.sort(key=lambda a:-a[0]);LG=D(list);loud=0
@@ -108,14 +121,14 @@ for k,L in VI.items():
 T=D(list);carried=new=lost=0
 import re
 for g in out:
-    a,c=int(g[1]//S),int(g[2]//S);n=g[3]+g[4]+g[5];x,z=round(g[1]-a*S),round(g[2]-c*S);o=old.get((a,c,x,z));fl=g[7]|g[11]<<3;row=[x,z,g[3],g[4],g[5],g[6],fl,[v for t in g[9] for v in t]];wy=kd=''
+    a,c=int(g[1]//S),int(g[2]//S);n=g[3]+g[4]+g[5];x,z=round(g[1]-a*S),round(g[2]-c*S);o=old.get((a,c,x,z));fl=g[7]|g[12]<<3;row=[x,z,g[3],g[4],g[5],g[6],fl,[v for t in g[9] for v in t]];wy=kd=''
     if o:
-        carried+=1;wy=o[9] if len(o)>9 else '';kd=o[10] if len(o)>10 else '';off=C(t for k in g[10] for t in K[k])
+        carried+=1;row[6]|=o[6]&16;wy=o[9] if len(o)>9 else '';kd=o[10] if len(o)>10 else '';off=C(t for k in g[10] for t in K[k]) if o[2]+o[3]+o[4]==n+len(g[10]) else C()
         kd=''.join(t+str(v) for t,v in((t,min(n,int(v)-off[t])) for t,v in re.findall(r'([a-z])(\d+)',kd)) if v>0)
         if wy:
             k=min(n,int(wy[1:])-off[wy[0]]);ok=k>=(2 if wy[0]=='d' else 3) and k/n>=(.25 if wy[0]=='d' else .4);lost+=not ok;wy=wy[0]+str(k) if ok else ''
     else:new+=1;row[6]|=16   # 16: kinds not known
-    ext=[g[8],wy,kd]
+    ext=[g[8],wy,kd,g[11]]
     while ext and not ext[-1]:ext.pop()
     T[a,c].append(row+ext)
 os.makedirs(NEW,exist_ok=True);tot=0;ix=[]
