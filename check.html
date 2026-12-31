@@ -1,0 +1,11 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Nagivator service check</title>
+<style>body{font:500 17px/1.45 system-ui,sans-serif;max-width:620px;margin:0 auto;padding:20px;color-scheme:light dark}h1{font-size:24px}li{margin:8px 0}b.ok{color:#0a8a53}b.no{color:#d3202c}</style></head><body>
+<h1>Nagivator service check</h1><p>Asks each free service one question about the middle of Ely, not about where you are.</p><ul id="l"></ul><p id="d">Checking…</p>
+<script>
+const T=[['Flood warnings','https://environment.data.gov.uk/flood-monitoring/id/floods?lat=52.4&long=0.3&dist=25',j=>j.items.length+' found'],
+['Flood warnings, all England','https://environment.data.gov.uk/flood-monitoring/id/floods?_limit=3',j=>j.items.length+' read'],
+['Flood warnings, second try','https://environment.data.gov.uk/flood-monitoring/id/floods?lat=52.2&long=0.1&dist=25',j=>j.items.length+' found'],
+['Weather','https://api.open-meteo.com/v1/forecast?latitude=52.4&longitude=0.3&current=temperature_2m',j=>Math.round(j.current.temperature_2m)+' degrees'],
+['Postcodes','https://api.postcodes.io/postcodes/CB74DL',j=>j.status===200?'found':'odd answer']];
+(async()=>{for(const[n,u,f]of T){const li=document.createElement('li'),t=performance.now();li.textContent=n+': ';const b=document.createElement('b');li.append(b);l.append(li);b.textContent='asking…';const a=new AbortController,k=setTimeout(()=>a.abort(),25000);try{const r=await fetch(u,{signal:a.signal});if(!r.ok)throw Error('answered with error '+r.status);const j=await r.json();b.className='ok';b.textContent='working, '+f(j)+', '+((performance.now()-t)/1000).toFixed(1)+' s'}catch(e){b.className='no';b.textContent='not working, '+(e.name==='AbortError'?'no answer in 25 s':e.message)+', '+((performance.now()-t)/1000).toFixed(1)+' s'}clearTimeout(k)}d.textContent='Finished at '+new Date().toLocaleTimeString('en-GB')+'.'})();
+</script></body></html>
