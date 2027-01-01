@@ -1,0 +1,20 @@
+name: Car photo test
+on: {push: {branches: [car-test]}}
+permissions: {contents: write}
+jobs:
+  t:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: cd /tmp && npm init -y >/dev/null && npm i puppeteer-core >/dev/null
+      - run: |
+          python3 -m http.server 8080 >/dev/null 2>&1 &
+          cat > /tmp/t.js <<'X'
+          const p=require('puppeteer-core');(async()=>{const b=await p.launch({executablePath:'/usr/bin/google-chrome',headless:'new',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});const g=await b.newPage();await g.setViewport({width:1100,height:900});g.on('pageerror',e=>console.log('ERR',e.message));await g.goto('http://localhost:8080/car-test.html');await g.waitForFunction(()=>/finished/.test(document.body.innerText),{timeout:600000});require('fs').writeFileSync('out.txt',await g.evaluate(()=>[...document.querySelectorAll('#o>*')].map(e=>e.innerText).join('\n')));await g.screenshot({path:'out.jpg',type:'jpeg',quality:80,fullPage:true});await b.close()})()
+          X
+          NODE_PATH=/tmp/node_modules node /tmp/t.js
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out.txt out.jpg && git commit -m result && git push
