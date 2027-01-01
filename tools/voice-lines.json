@@ -2043,6 +2043,121 @@
 "fast": 0
 },
 {
+"id": "1diohyc",
+"text": "Snow expected in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "1vhx0jr",
+"text": "Ice risk expected in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "lkijix",
+"text": "Fog expected in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "8qmkis",
+"text": "Heavy rain expected in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "1hfkgng",
+"text": "Strong wind expected in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "2101pj",
+"text": "Rain expected in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "1dqm43j",
+"text": "Heavy rain should ease in about 10 minutes.",
+"fast": 0
+},
+{
+"id": "1j4ilc9",
+"text": "Snow expected in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "22n1yk",
+"text": "Ice risk expected in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "r6cmwu",
+"text": "Fog expected in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "ecgnwp",
+"text": "Heavy rain expected in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "1n1ek1d",
+"text": "Strong wind expected in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "7mu53g",
+"text": "Rain expected in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "1jcg7hg",
+"text": "Heavy rain should ease in about 15 minutes.",
+"fast": 0
+},
+{
+"id": "fhonxh",
+"text": "Snow expected in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "xgx6iw",
+"text": "Ice risk expected in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "1mkmrh6",
+"text": "Fog expected in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "19qqsh1",
+"text": "Heavy rain expected in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "jekmml",
+"text": "Strong wind expected in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "13149ns",
+"text": "Rain expected in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "fpma2o",
+"text": "Heavy rain should ease in about 20 minutes.",
+"fast": 0
+},
+{
+"id": "1gtol73",
+"text": "Be ready to slow down.",
+"fast": 0
+},
+{
+"id": "ct9b4h",
+"text": "The road will still be wet.",
+"fast": 0
+},
+{
 "id": "16gglfc",
 "text": "You have been parked for ten minutes.",
 "fast": 0
@@ -4472,6 +4587,14 @@
 "clear": [],
 "calm": [
 {
+"id": "7mpsrd",
+"text": "Let it come."
+},
+{
+"id": "1qt4i03",
+"text": "You have time."
+},
+{
 "id": "1roo6te",
 "text": "Drop your shoulders, and breathe out."
 },
@@ -4537,6 +4660,14 @@
 }
 ],
 "cordelia": [
+{
+"id": "1v12hff",
+"text": "And I left my good umbrella at home."
+},
+{
+"id": "1td4fzv",
+"text": "How inconsiderate of it."
+},
 {
 "id": "11qm6w3",
 "text": "Do sit up, dear."
@@ -4636,6 +4767,14 @@
 ],
 "captain": [
 {
+"id": "6mdl2i",
+"text": "Batten down the hatches."
+},
+{
+"id": "7sm2tg",
+"text": "I felt it in my knee."
+},
+{
 "id": "1tjdn5h",
 "text": "All aboard."
 },
@@ -4717,6 +4856,18 @@
 }
 ],
 "nigel": [
+{
+"id": "xhbqoe",
+"text": "I knew I should have stayed in."
+},
+{
+"id": "lppmla",
+"text": "I have brought a spare coat."
+},
+{
+"id": "1xz85pg",
+"text": "And a spare spare coat."
+},
 {
 "id": "9ifetd",
 "text": "I have checked my seat belt."
