@@ -39,6 +39,7 @@ jobs:
           pattern: voice-*
           path: voice
           merge-multiple: true
+      - run: python3 tools/start_pack.py
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
