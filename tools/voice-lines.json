@@ -1,0 +1,4770 @@
+{
+"styles": {
+"clear": [
+"bf_emma",
+1.04,
+1
+],
+"calm": [
+"bf_emma",
+0.86,
+1
+],
+"cordelia": [
+"bf_isabella",
+0.94,
+1.05
+],
+"captain": [
+"bm_lewis",
+0.95,
+0.95
+],
+"nigel": [
+"bm_fable",
+1.08,
+1.04
+]
+},
+"all": [
+{
+"id": "uwh5md",
+"text": "Sharp left bend.",
+"fast": 1
+},
+{
+"id": "15c47e0",
+"text": "Sharp right bend.",
+"fast": 1
+},
+{
+"id": "1u7z9bg",
+"text": "Ease off.",
+"fast": 1
+},
+{
+"id": "1effz00",
+"text": "Slow down.",
+"fast": 1
+},
+{
+"id": "si9tts",
+"text": "Ease off now.",
+"fast": 1
+},
+{
+"id": "jhb9kf",
+"text": "Ease off and open up the gap.",
+"fast": 1
+},
+{
+"id": "609jrd",
+"text": "Leave a bigger gap.",
+"fast": 1
+},
+{
+"id": "1yve7gw",
+"text": "Closing fast.",
+"fast": 1
+},
+{
+"id": "12l17cr",
+"text": "Too close.",
+"fast": 1
+},
+{
+"id": "c5tprs",
+"text": "Give it room.",
+"fast": 1
+},
+{
+"id": "18indqh",
+"text": "Give them room.",
+"fast": 1
+},
+{
+"id": "atrqcc",
+"text": "Slow down and give plenty of room.",
+"fast": 1
+},
+{
+"id": "1vwoirc",
+"text": "Brake.",
+"fast": 1
+},
+{
+"id": "1afnggs",
+"text": "Car ahead.",
+"fast": 1
+},
+{
+"id": "q3q72h",
+"text": "Car ahead is weaving.",
+"fast": 1
+},
+{
+"id": "qd25td",
+"text": "Car cutting in ahead.",
+"fast": 1
+},
+{
+"id": "elo16i",
+"text": "Car moving into the road.",
+"fast": 1
+},
+{
+"id": "3xb1xz",
+"text": "Drop back from the car ahead.",
+"fast": 1
+},
+{
+"id": "1ta13w4",
+"text": "The car ahead has moved.",
+"fast": 1
+},
+{
+"id": "ykeyyv",
+"text": "Car,",
+"fast": 1
+},
+{
+"id": "1afnggq",
+"text": "Car ahead,",
+"fast": 1
+},
+{
+"id": "1dml6se",
+"text": "Lorry ahead.",
+"fast": 1
+},
+{
+"id": "10i5cp7",
+"text": "Lorry ahead is weaving.",
+"fast": 1
+},
+{
+"id": "10rhbg3",
+"text": "Lorry cutting in ahead.",
+"fast": 1
+},
+{
+"id": "1gdmmv0",
+"text": "Lorry moving into the road.",
+"fast": 1
+},
+{
+"id": "1wutntl",
+"text": "Drop back from the lorry ahead.",
+"fast": 1
+},
+{
+"id": "5lzqye",
+"text": "The lorry ahead has moved.",
+"fast": 1
+},
+{
+"id": "3atk09",
+"text": "Lorry,",
+"fast": 1
+},
+{
+"id": "1dml6sc",
+"text": "Lorry ahead,",
+"fast": 1
+},
+{
+"id": "1az0auo",
+"text": "Bus ahead.",
+"fast": 1
+},
+{
+"id": "1d3fe71",
+"text": "Bus ahead is weaving.",
+"fast": 1
+},
+{
+"id": "1dcrcxx",
+"text": "Bus cutting in ahead.",
+"fast": 1
+},
+{
+"id": "y4euku",
+"text": "Bus moving into the road.",
+"fast": 1
+},
+{
+"id": "4gnwbv",
+"text": "Drop back from the bus ahead.",
+"fast": 1
+},
+{
+"id": "1po4wco",
+"text": "The bus ahead has moved.",
+"fast": 1
+},
+{
+"id": "ykeo2j",
+"text": "Bus,",
+"fast": 1
+},
+{
+"id": "1az0aum",
+"text": "Bus ahead,",
+"fast": 1
+},
+{
+"id": "1uvd60i",
+"text": "Motorbike ahead.",
+"fast": 1
+},
+{
+"id": "1es4nj3",
+"text": "Motorbike ahead is weaving.",
+"fast": 1
+},
+{
+"id": "1f1gm9z",
+"text": "Motorbike cutting in ahead.",
+"fast": 1
+},
+{
+"id": "kvqztc",
+"text": "Motorbike moving into the road.",
+"fast": 1
+},
+{
+"id": "o28zn1",
+"text": "Drop back from the motorbike ahead.",
+"fast": 1
+},
+{
+"id": "1gbtadm",
+"text": "The motorbike ahead has moved.",
+"fast": 1
+},
+{
+"id": "1ugs3h9",
+"text": "Motorbike,",
+"fast": 1
+},
+{
+"id": "1uvd60g",
+"text": "Motorbike ahead,",
+"fast": 1
+},
+{
+"id": "1dtqhvl",
+"text": "Bicycle ahead.",
+"fast": 1
+},
+{
+"id": "1tpacr2",
+"text": "Bicycle ahead is weaving.",
+"fast": 1
+},
+{
+"id": "1tymbhy",
+"text": "Bicycle cutting in ahead.",
+"fast": 1
+},
+{
+"id": "63i6v3",
+"text": "Bicycle moving into the road.",
+"fast": 1
+},
+{
+"id": "zttkak",
+"text": "Drop back from the bicycle ahead.",
+"fast": 1
+},
+{
+"id": "ii1dw9",
+"text": "The bicycle ahead has moved.",
+"fast": 1
+},
+{
+"id": "uv6758",
+"text": "Bicycle,",
+"fast": 1
+},
+{
+"id": "1dtqhvj",
+"text": "Bicycle ahead,",
+"fast": 1
+},
+{
+"id": "g32725",
+"text": "Person ahead.",
+"fast": 1
+},
+{
+"id": "s57w7e",
+"text": "Person ahead is weaving.",
+"fast": 1
+},
+{
+"id": "sejuya",
+"text": "Person cutting in ahead.",
+"fast": 1
+},
+{
+"id": "1bgi7sr",
+"text": "Person moving into the road.",
+"fast": 1
+},
+{
+"id": "bctbdk",
+"text": "Drop back from the person ahead.",
+"fast": 1
+},
+{
+"id": "1lxtcqd",
+"text": "The person ahead has moved.",
+"fast": 1
+},
+{
+"id": "19tiay0",
+"text": "Person,",
+"fast": 1
+},
+{
+"id": "g32723",
+"text": "Person ahead,",
+"fast": 1
+},
+{
+"id": "l4gmrc",
+"text": "Animal ahead.",
+"fast": 1
+},
+{
+"id": "1n7wpnp",
+"text": "Animal ahead is weaving.",
+"fast": 1
+},
+{
+"id": "1nh8oel",
+"text": "Animal cutting in ahead.",
+"fast": 1
+},
+{
+"id": "97gmty",
+"text": "Animal moving into the road.",
+"fast": 1
+},
+{
+"id": "ge7r2r",
+"text": "Drop back from the animal ahead.",
+"fast": 1
+},
+{
+"id": "1vho1v4",
+"text": "The animal ahead has moved.",
+"fast": 1
+},
+{
+"id": "f7kgpv",
+"text": "Animal,",
+"fast": 1
+},
+{
+"id": "l4gmra",
+"text": "Animal ahead,",
+"fast": 1
+},
+{
+"id": "1u5bkhz",
+"text": "Horse ahead.",
+"fast": 1
+},
+{
+"id": "q13oic",
+"text": "Horse ahead is weaving.",
+"fast": 1
+},
+{
+"id": "qafn98",
+"text": "Horse cutting in ahead.",
+"fast": 1
+},
+{
+"id": "16mc0sl",
+"text": "Horse moving into the road.",
+"fast": 1
+},
+{
+"id": "ecfzk2",
+"text": "Drop back from the horse ahead.",
+"fast": 1
+},
+{
+"id": "qtg76n",
+"text": "The horse ahead has moved.",
+"fast": 1
+},
+{
+"id": "pmc36",
+"text": "Horse,",
+"fast": 1
+},
+{
+"id": "1u5bkhx",
+"text": "Horse ahead,",
+"fast": 1
+},
+{
+"id": "4ecsm6",
+"text": "left.",
+"fast": 1
+},
+{
+"id": "7256gh",
+"text": "right.",
+"fast": 1
+},
+{
+"id": "1nau1po",
+"text": "Check the way is clear before you go.",
+"fast": 1
+},
+{
+"id": "164o3da",
+"text": "Camera watch has stopped.",
+"fast": 1
+},
+{
+"id": "1t6ixdk",
+"text": "Too dark for the camera.",
+"fast": 0
+},
+{
+"id": "u8e61d",
+"text": "It will miss things.",
+"fast": 0
+},
+{
+"id": "1fq52iz",
+"text": "Glare is blinding the camera.",
+"fast": 0
+},
+{
+"id": "zd09hp",
+"text": "The camera picture is not clear.",
+"fast": 0
+},
+{
+"id": "18a6g3u",
+"text": "Check the lens and the windscreen.",
+"fast": 0
+},
+{
+"id": "1d5wqpr",
+"text": "Example.",
+"fast": 0
+},
+{
+"id": "1l6wc9r",
+"text": "Camera watch starting.",
+"fast": 0
+},
+{
+"id": "1h3893l",
+"text": "It can miss things, so keep looking.",
+"fast": 0
+},
+{
+"id": "1sukgx8",
+"text": "Video could not be saved.",
+"fast": 0
+},
+{
+"id": "c6c187",
+"text": "Clip store is full.",
+"fast": 0
+},
+{
+"id": "3l4wse",
+"text": "Delete some clips when parked.",
+"fast": 0
+},
+{
+"id": "1675h1u",
+"text": "Saving video.",
+"fast": 0
+},
+{
+"id": "muzsvj",
+"text": "Voice warnings on.",
+"fast": 0
+},
+{
+"id": "1x4thqi",
+"text": "Starting Nagivator.",
+"fast": 0
+},
+{
+"id": "4zzvm6",
+"text": "50 yards ahead.",
+"fast": 0
+},
+{
+"id": "pnfid6",
+"text": "100 yards ahead.",
+"fast": 0
+},
+{
+"id": "132u3cv",
+"text": "150 yards ahead.",
+"fast": 0
+},
+{
+"id": "t1dajf",
+"text": "200 yards ahead.",
+"fast": 0
+},
+{
+"id": "16grvj4",
+"text": "250 yards ahead.",
+"fast": 0
+},
+{
+"id": "wfb2po",
+"text": "300 yards ahead.",
+"fast": 0
+},
+{
+"id": "19upnpd",
+"text": "350 yards ahead.",
+"fast": 0
+},
+{
+"id": "zt8uvx",
+"text": "400 yards ahead.",
+"fast": 0
+},
+{
+"id": "1d8nfvm",
+"text": "450 yards ahead.",
+"fast": 0
+},
+{
+"id": "1376n26",
+"text": "500 yards ahead.",
+"fast": 0
+},
+{
+"id": "4bje2f",
+"text": "here.",
+"fast": 0
+},
+{
+"id": "1v2edk6",
+"text": "ahead.",
+"fast": 0
+},
+{
+"id": "1717cv9",
+"text": "on this stretch.",
+"fast": 0
+},
+{
+"id": "kx3i7z",
+"text": "School here.",
+"fast": 0
+},
+{
+"id": "1akxqum",
+"text": "School ahead.",
+"fast": 0
+},
+{
+"id": "1xinnoa",
+"text": "Watch for children.",
+"fast": 0
+},
+{
+"id": "u5r223",
+"text": "Speed camera,",
+"fast": 0
+},
+{
+"id": "6fde94",
+"text": "Your speed trap,",
+"fast": 0
+},
+{
+"id": "1ea7qkx",
+"text": "Speed camera here.",
+"fast": 0
+},
+{
+"id": "27nwdq",
+"text": "Your speed trap here.",
+"fast": 0
+},
+{
+"id": "1j2udf5",
+"text": "Check your speed.",
+"fast": 0
+},
+{
+"id": "15fg75j",
+"text": "Level crossing here.",
+"fast": 0
+},
+{
+"id": "grlmc1",
+"text": "Level crossing,",
+"fast": 0
+},
+{
+"id": "xubly0",
+"text": "Be ready to stop.",
+"fast": 0
+},
+{
+"id": "1u4ayn2",
+"text": "Never queue on the crossing.",
+"fast": 0
+},
+{
+"id": "1tsmy5e",
+"text": "Ford here.",
+"fast": 0
+},
+{
+"id": "4ac97g",
+"text": "Ford,",
+"fast": 0
+},
+{
+"id": "sakuvj",
+"text": "Check the depth first.",
+"fast": 0
+},
+{
+"id": "1ryvkea",
+"text": "Do not drive through deep or fast water.",
+"fast": 0
+},
+{
+"id": "d8xf7a",
+"text": "Low bridge here.",
+"fast": 0
+},
+{
+"id": "aoyupc",
+"text": "Low bridge,",
+"fast": 0
+},
+{
+"id": "1kqf6tz",
+"text": "Check your height, with anything on the roof.",
+"fast": 0
+},
+{
+"id": "osun2u",
+"text": "Width limit here.",
+"fast": 0
+},
+{
+"id": "1j6wnio",
+"text": "Width limit,",
+"fast": 0
+},
+{
+"id": "114xtnm",
+"text": "Check that you fit.",
+"fast": 0
+},
+{
+"id": "11qp3ct",
+"text": "Narrow bridge here.",
+"fast": 0
+},
+{
+"id": "1gcnno7",
+"text": "Narrow bridge,",
+"fast": 0
+},
+{
+"id": "bpf9h",
+"text": "Give way if something is coming.",
+"fast": 0
+},
+{
+"id": "5ouez7",
+"text": "Zebra crossing here.",
+"fast": 0
+},
+{
+"id": "1f4rlkd",
+"text": "Zebra crossing,",
+"fast": 0
+},
+{
+"id": "16ocur8",
+"text": "Look for people waiting to cross.",
+"fast": 0
+},
+{
+"id": "w8b7lb",
+"text": "Speed bumps here.",
+"fast": 0
+},
+{
+"id": "4ypfex",
+"text": "Speed bumps,",
+"fast": 0
+},
+{
+"id": "1vi1ktl",
+"text": "Road narrows here.",
+"fast": 0
+},
+{
+"id": "tyffk3",
+"text": "Road narrows,",
+"fast": 0
+},
+{
+"id": "2o8lwu",
+"text": "Be ready to give way.",
+"fast": 0
+},
+{
+"id": "13g0z1d",
+"text": "Traffic lights here.",
+"fast": 0
+},
+{
+"id": "r43y2j",
+"text": "Traffic lights,",
+"fast": 0
+},
+{
+"id": "1sydoyg",
+"text": "1.8 metres,",
+"fast": 0
+},
+{
+"id": "14pp5ni",
+"text": "1.8 metres here.",
+"fast": 0
+},
+{
+"id": "q8tc49",
+"text": "1.9 metres,",
+"fast": 0
+},
+{
+"id": "1l5jeyn",
+"text": "1.9 metres here.",
+"fast": 0
+},
+{
+"id": "1khghqp",
+"text": "2.0 metres,",
+"fast": 0
+},
+{
+"id": "1in4zav",
+"text": "2.0 metres here.",
+"fast": 0
+},
+{
+"id": "hrw4wi",
+"text": "2.1 metres,",
+"fast": 0
+},
+{
+"id": "1v6mw",
+"text": "2.1 metres here.",
+"fast": 0
+},
+{
+"id": "1e3fu1f",
+"text": "2.2 metres,",
+"fast": 0
+},
+{
+"id": "ghpfy1",
+"text": "2.2 metres here.",
+"fast": 0
+},
+{
+"id": "bdvh78",
+"text": "2.3 metres,",
+"fast": 0
+},
+{
+"id": "wxjp96",
+"text": "2.3 metres here.",
+"fast": 0
+},
+{
+"id": "17pf6c5",
+"text": "2.4 metres,",
+"fast": 0
+},
+{
+"id": "1dddykb",
+"text": "2.4 metres here.",
+"fast": 0
+},
+{
+"id": "4zuthy",
+"text": "2.5 metres,",
+"fast": 0
+},
+{
+"id": "1tt87vg",
+"text": "2.5 metres here.",
+"fast": 0
+},
+{
+"id": "11beimv",
+"text": "2.6 metres,",
+"fast": 0
+},
+{
+"id": "b7yf7h",
+"text": "2.6 metres here.",
+"fast": 0
+},
+{
+"id": "1xmy7rs",
+"text": "2.7 metres,",
+"fast": 0
+},
+{
+"id": "rnsoim",
+"text": "2.7 metres here.",
+"fast": 0
+},
+{
+"id": "uxduxl",
+"text": "2.8 metres,",
+"fast": 0
+},
+{
+"id": "183mxtr",
+"text": "2.8 metres here.",
+"fast": 0
+},
+{
+"id": "1r8xk2i",
+"text": "2.9 metres,",
+"fast": 0
+},
+{
+"id": "1ojh74w",
+"text": "2.9 metres here.",
+"fast": 0
+},
+{
+"id": "mggnpu",
+"text": "3.0 metres,",
+"fast": 0
+},
+{
+"id": "1m12rh4",
+"text": "3.0 metres here.",
+"fast": 0
+},
+{
+"id": "1is0cur",
+"text": "3.1 metres,",
+"fast": 0
+},
+{
+"id": "3fsyt5",
+"text": "3.1 metres here.",
+"fast": 0
+},
+{
+"id": "g2g00k",
+"text": "3.2 metres,",
+"fast": 0
+},
+{
+"id": "jvn84a",
+"text": "3.2 metres here.",
+"fast": 0
+},
+{
+"id": "1cdzp5h",
+"text": "3.3 metres,",
+"fast": 0
+},
+{
+"id": "10bhhff",
+"text": "3.3 metres here.",
+"fast": 0
+},
+{
+"id": "9ofcba",
+"text": "3.4 metres,",
+"fast": 0
+},
+{
+"id": "1grbqqk",
+"text": "3.4 metres here.",
+"fast": 0
+},
+{
+"id": "15zz1g7",
+"text": "3.5 metres,",
+"fast": 0
+},
+{
+"id": "1x7601p",
+"text": "3.5 metres here.",
+"fast": 0
+},
+{
+"id": "3aeom0",
+"text": "3.6 metres,",
+"fast": 0
+},
+{
+"id": "elw7dq",
+"text": "3.6 metres here.",
+"fast": 0
+},
+{
+"id": "zlydqx",
+"text": "3.7 metres,",
+"fast": 0
+},
+{
+"id": "v1qgov",
+"text": "3.7 metres here.",
+"fast": 0
+},
+{
+"id": "1vxi2vu",
+"text": "3.8 metres,",
+"fast": 0
+},
+{
+"id": "1bhkq00",
+"text": "3.8 metres here.",
+"fast": 0
+},
+{
+"id": "t7xq1n",
+"text": "3.9 metres,",
+"fast": 0
+},
+{
+"id": "1rxezb5",
+"text": "3.9 metres here.",
+"fast": 0
+},
+{
+"id": "1ngkvo3",
+"text": "4.0 metres,",
+"fast": 0
+},
+{
+"id": "1pf0jnd",
+"text": "4.0 metres here.",
+"fast": 0
+},
+{
+"id": "kr0itw",
+"text": "4.1 metres,",
+"fast": 0
+},
+{
+"id": "6tqqze",
+"text": "4.1 metres here.",
+"fast": 0
+},
+{
+"id": "1h2k7yt",
+"text": "4.2 metres,",
+"fast": 0
+},
+{
+"id": "n9l0aj",
+"text": "4.2 metres here.",
+"fast": 0
+},
+{
+"id": "eczv4m",
+"text": "4.3 metres,",
+"fast": 0
+},
+{
+"id": "13pf9lo",
+"text": "4.3 metres here.",
+"fast": 0
+},
+{
+"id": "1aojk9j",
+"text": "4.4 metres,",
+"fast": 0
+},
+{
+"id": "1k59iwt",
+"text": "4.4 metres here.",
+"fast": 0
+},
+{
+"id": "7yz7fc",
+"text": "4.5 metres,",
+"fast": 0
+},
+{
+"id": "1jzq8u",
+"text": "4.5 metres here.",
+"fast": 0
+},
+{
+"id": "14aiwk9",
+"text": "4.6 metres,",
+"fast": 0
+},
+{
+"id": "hztzjz",
+"text": "4.6 metres here.",
+"fast": 0
+},
+{
+"id": "1kyjq2",
+"text": "4.7 metres,",
+"fast": 0
+},
+{
+"id": "yfo8v4",
+"text": "4.7 metres here.",
+"fast": 0
+},
+{
+"id": "xwi8uz",
+"text": "4.8 metres,",
+"fast": 0
+},
+{
+"id": "1evii69",
+"text": "4.8 metres here.",
+"fast": 0
+},
+{
+"id": "1u81xzw",
+"text": "4.9 metres,",
+"fast": 0
+},
+{
+"id": "1vbcrhe",
+"text": "4.9 metres here.",
+"fast": 0
+},
+{
+"id": "pfl1n8",
+"text": "5.0 metres,",
+"fast": 0
+},
+{
+"id": "1ssybtm",
+"text": "5.0 metres here.",
+"fast": 0
+},
+{
+"id": "1lr4qs5",
+"text": "5.1 metres,",
+"fast": 0
+},
+{
+"id": "a7oj5n",
+"text": "5.1 metres here.",
+"fast": 0
+},
+{
+"id": "j1kdxy",
+"text": "5.2 metres,",
+"fast": 0
+},
+{
+"id": "qnisgs",
+"text": "5.2 metres here.",
+"fast": 0
+},
+{
+"id": "1fd432v",
+"text": "5.3 metres,",
+"fast": 0
+},
+{
+"id": "173d1rx",
+"text": "5.3 metres here.",
+"fast": 0
+},
+{
+"id": "cnjq8o",
+"text": "5.4 metres,",
+"fast": 0
+},
+{
+"id": "1nj7b32",
+"text": "5.4 metres here.",
+"fast": 0
+},
+{
+"id": "18z3fdl",
+"text": "5.5 metres,",
+"fast": 0
+},
+{
+"id": "4xxif3",
+"text": "5.5 metres here.",
+"fast": 0
+},
+{
+"id": "118m1nv",
+"text": "Severe flood warning here.",
+"fast": 0
+},
+{
+"id": "gw14m2",
+"text": "Severe flood warning ahead.",
+"fast": 0
+},
+{
+"id": "tmyj7l",
+"text": "Flood warning here.",
+"fast": 0
+},
+{
+"id": "1e5xflc",
+"text": "Flood warning ahead.",
+"fast": 0
+},
+{
+"id": "1d9w2nj",
+"text": "Watch for water on the road, and never drive through it.",
+"fast": 0
+},
+{
+"id": "jjak0b",
+"text": "Severe flood warnings in the area.",
+"fast": 0
+},
+{
+"id": "aekrl",
+"text": "Flood warnings in the area.",
+"fast": 0
+},
+{
+"id": "4a1edh",
+"text": "Never drive through flood water.",
+"fast": 0
+},
+{
+"id": "1bxn9h6",
+"text": "5 limit ahead.",
+"fast": 0
+},
+{
+"id": "1ha8u5j",
+"text": "Limit 5.",
+"fast": 0
+},
+{
+"id": "mqbcpy",
+"text": "10 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hne8dv",
+"text": "Limit 10.",
+"fast": 0
+},
+{
+"id": "xwelaj",
+"text": "15 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hne8ig",
+"text": "Limit 15.",
+"fast": 0
+},
+{
+"id": "1w19i3r",
+"text": "20 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hne984",
+"text": "Limit 20.",
+"fast": 0
+},
+{
+"id": "16b3lig",
+"text": "30 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hnea2d",
+"text": "Limit 30.",
+"fast": 0
+},
+{
+"id": "gkxox5",
+"text": "40 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hneawm",
+"text": "Limit 40.",
+"fast": 0
+},
+{
+"id": "1pvvuay",
+"text": "50 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hnebqv",
+"text": "Limit 50.",
+"fast": 0
+},
+{
+"id": "105pxpn",
+"text": "60 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hnecl4",
+"text": "Limit 60.",
+"fast": 0
+},
+{
+"id": "afk14c",
+"text": "70 limit ahead.",
+"fast": 0
+},
+{
+"id": "1hnedfd",
+"text": "Limit 70.",
+"fast": 0
+},
+{
+"id": "1x0qgex",
+"text": "1 crash here.",
+"fast": 0
+},
+{
+"id": "ij441f",
+"text": "1 crash,",
+"fast": 0
+},
+{
+"id": "1dte6m1",
+"text": "1 crash your way here.",
+"fast": 0
+},
+{
+"id": "7anavn",
+"text": "1 crash your way,",
+"fast": 0
+},
+{
+"id": "c0cej6",
+"text": "2 crashes here.",
+"fast": 0
+},
+{
+"id": "8jt8lo",
+"text": "2 crashes,",
+"fast": 0
+},
+{
+"id": "19vzitu",
+"text": "2 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1std93g",
+"text": "2 crashes your way,",
+"fast": 0
+},
+{
+"id": "1lbajwz",
+"text": "3 crashes here.",
+"fast": 0
+},
+{
+"id": "9o6gh9",
+"text": "3 crashes,",
+"fast": 0
+},
+{
+"id": "w9nrhv",
+"text": "3 crashes your way here.",
+"fast": 0
+},
+{
+"id": "16usih9",
+"text": "3 crashes your way,",
+"fast": 0
+},
+{
+"id": "vl4nbo",
+"text": "4 crashes here.",
+"fast": 0
+},
+{
+"id": "asjocu",
+"text": "4 crashes,",
+"fast": 0
+},
+{
+"id": "inc05w",
+"text": "4 crashes your way here.",
+"fast": 0
+},
+{
+"id": "kw7rv2",
+"text": "4 crashes your way,",
+"fast": 0
+},
+{
+"id": "5uyqqd",
+"text": "5 crashes here.",
+"fast": 0
+},
+{
+"id": "bwww8f",
+"text": "5 crashes,",
+"fast": 0
+},
+{
+"id": "5108tx",
+"text": "5 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1xyr37z",
+"text": "5 crashes your way,",
+"fast": 0
+},
+{
+"id": "1f5ww46",
+"text": "6 crashes here.",
+"fast": 0
+},
+{
+"id": "d1a440",
+"text": "6 crashes,",
+"fast": 0
+},
+{
+"id": "1qfsjh2",
+"text": "6 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1c06cls",
+"text": "6 crashes your way,",
+"fast": 0
+},
+{
+"id": "pfqziv",
+"text": "7 crashes here.",
+"fast": 0
+},
+{
+"id": "e5nbzl",
+"text": "7 crashes,",
+"fast": 0
+},
+{
+"id": "1ctgs53",
+"text": "7 crashes your way here.",
+"fast": 0
+},
+{
+"id": "q1llzl",
+"text": "7 crashes your way,",
+"fast": 0
+},
+{
+"id": "1yqp4wo",
+"text": "8 crashes here.",
+"fast": 0
+},
+{
+"id": "fa0jv6",
+"text": "8 crashes,",
+"fast": 0
+},
+{
+"id": "z750t4",
+"text": "8 crashes your way here.",
+"fast": 0
+},
+{
+"id": "430vde",
+"text": "8 crashes your way,",
+"fast": 0
+},
+{
+"id": "190j8bd",
+"text": "9 crashes here.",
+"fast": 0
+},
+{
+"id": "gedrqr",
+"text": "9 crashes,",
+"fast": 0
+},
+{
+"id": "lkt9h5",
+"text": "9 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1h5k6qb",
+"text": "9 crashes your way,",
+"fast": 0
+},
+{
+"id": "qiedhd",
+"text": "10 crashes here.",
+"fast": 0
+},
+{
+"id": "n36niz",
+"text": "10 crashes,",
+"fast": 0
+},
+{
+"id": "qzya75",
+"text": "10 crashes your way here.",
+"fast": 0
+},
+{
+"id": "3s3z7f",
+"text": "10 crashes your way,",
+"fast": 0
+},
+{
+"id": "s8gw2",
+"text": "11 crashes here.",
+"fast": 0
+},
+{
+"id": "o7jvek",
+"text": "11 crashes,",
+"fast": 0
+},
+{
+"id": "ddmiv6",
+"text": "11 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1gunakc",
+"text": "11 crashes your way,",
+"fast": 0
+},
+{
+"id": "1a36m9v",
+"text": "12 crashes here.",
+"fast": 0
+},
+{
+"id": "pbx3a5",
+"text": "12 crashes,",
+"fast": 0
+},
+{
+"id": "1ysetib",
+"text": "12 crashes your way here.",
+"fast": 0
+},
+{
+"id": "uw2jy5",
+"text": "12 crashes your way,",
+"fast": 0
+},
+{
+"id": "kd0pok",
+"text": "13 crashes here.",
+"fast": 0
+},
+{
+"id": "qgab5q",
+"text": "13 crashes,",
+"fast": 0
+},
+{
+"id": "1l6326c",
+"text": "13 crashes your way here.",
+"fast": 0
+},
+{
+"id": "8xhtby",
+"text": "13 crashes your way,",
+"fast": 0
+},
+{
+"id": "1tnyv2d",
+"text": "14 crashes here.",
+"fast": 0
+},
+{
+"id": "rknj1b",
+"text": "14 crashes,",
+"fast": 0
+},
+{
+"id": "17jraud",
+"text": "14 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1m014ov",
+"text": "14 crashes your way,",
+"fast": 0
+},
+{
+"id": "13xsyh2",
+"text": "15 crashes here.",
+"fast": 0
+},
+{
+"id": "sp0qww",
+"text": "15 crashes,",
+"fast": 0
+},
+{
+"id": "txfjie",
+"text": "15 crashes your way here.",
+"fast": 0
+},
+{
+"id": "101ge2o",
+"text": "15 crashes your way,",
+"fast": 0
+},
+{
+"id": "e7n1vr",
+"text": "16 crashes here.",
+"fast": 0
+},
+{
+"id": "ttdysh",
+"text": "16 crashes,",
+"fast": 0
+},
+{
+"id": "gb3s6f",
+"text": "16 crashes your way here.",
+"fast": 0
+},
+{
+"id": "e2vngh",
+"text": "16 crashes your way,",
+"fast": 0
+},
+{
+"id": "1nil79k",
+"text": "17 crashes here.",
+"fast": 0
+},
+{
+"id": "uxr6o2",
+"text": "17 crashes,",
+"fast": 0
+},
+{
+"id": "2os0ug",
+"text": "17 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1r5eyte",
+"text": "17 crashes your way,",
+"fast": 0
+},
+{
+"id": "xsfao9",
+"text": "18 crashes here.",
+"fast": 0
+},
+{
+"id": "w24ejn",
+"text": "18 crashes,",
+"fast": 0
+},
+{
+"id": "1o3kbhl",
+"text": "18 crashes your way here.",
+"fast": 0
+},
+{
+"id": "156u877",
+"text": "18 crashes your way,",
+"fast": 0
+},
+{
+"id": "829e2y",
+"text": "19 crashes here.",
+"fast": 0
+},
+{
+"id": "x6hmf8",
+"text": "19 crashes,",
+"fast": 0
+},
+{
+"id": "1ah8k5m",
+"text": "19 crashes your way here.",
+"fast": 0
+},
+{
+"id": "j89hl0",
+"text": "19 crashes your way,",
+"fast": 0
+},
+{
+"id": "twc5nm",
+"text": "20 crashes here.",
+"fast": 0
+},
+{
+"id": "1o3avh8",
+"text": "20 crashes,",
+"fast": 0
+},
+{
+"id": "3puk2q",
+"text": "20 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1ofc6l8",
+"text": "20 crashes your way,",
+"fast": 0
+},
+{
+"id": "46692b",
+"text": "21 crashes here.",
+"fast": 0
+},
+{
+"id": "1p7o3ct",
+"text": "21 crashes,",
+"fast": 0
+},
+{
+"id": "1p4mupv",
+"text": "21 crashes your way here.",
+"fast": 0
+},
+{
+"id": "12grfz1",
+"text": "21 crashes your way,",
+"fast": 0
+},
+{
+"id": "1dh4eg4",
+"text": "22 crashes here.",
+"fast": 0
+},
+{
+"id": "1qc1b8e",
+"text": "22 crashes,",
+"fast": 0
+},
+{
+"id": "1bib3dw",
+"text": "22 crashes your way here.",
+"fast": 0
+},
+{
+"id": "gi6pcu",
+"text": "22 crashes your way,",
+"fast": 0
+},
+{
+"id": "nqyhut",
+"text": "23 crashes here.",
+"fast": 0
+},
+{
+"id": "1rgej3z",
+"text": "23 crashes,",
+"fast": 0
+},
+{
+"id": "xvzc1x",
+"text": "23 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1tkq0pr",
+"text": "23 crashes your way,",
+"fast": 0
+},
+{
+"id": "1x1wn8m",
+"text": "24 crashes here.",
+"fast": 0
+},
+{
+"id": "1skrqzk",
+"text": "24 crashes,",
+"fast": 0
+},
+{
+"id": "k9nkpy",
+"text": "24 crashes your way here.",
+"fast": 0
+},
+{
+"id": "17m5a3k",
+"text": "24 crashes your way,",
+"fast": 0
+},
+{
+"id": "17bqqnb",
+"text": "25 crashes here.",
+"fast": 0
+},
+{
+"id": "1tp4yv5",
+"text": "25 crashes,",
+"fast": 0
+},
+{
+"id": "6nbtdz",
+"text": "25 crashes your way here.",
+"fast": 0
+},
+{
+"id": "lnkjhd",
+"text": "25 crashes your way,",
+"fast": 0
+},
+{
+"id": "hlku20",
+"text": "26 crashes here.",
+"fast": 0
+},
+{
+"id": "1uti6qq",
+"text": "26 crashes,",
+"fast": 0
+},
+{
+"id": "1s24414",
+"text": "26 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1yq3uua",
+"text": "26 crashes your way,",
+"fast": 0
+},
+{
+"id": "1qwizft",
+"text": "27 crashes here.",
+"fast": 0
+},
+{
+"id": "1vxvemb",
+"text": "27 crashes,",
+"fast": 0
+},
+{
+"id": "1efscp5",
+"text": "27 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1crj483",
+"text": "27 crashes your way,",
+"fast": 0
+},
+{
+"id": "116d2ui",
+"text": "28 crashes here.",
+"fast": 0
+},
+{
+"id": "1x28mhw",
+"text": "28 crashes,",
+"fast": 0
+},
+{
+"id": "10tgld6",
+"text": "28 crashes your way here.",
+"fast": 0
+},
+{
+"id": "qsydlw",
+"text": "28 crashes your way,",
+"fast": 0
+},
+{
+"id": "bg7697",
+"text": "29 crashes here.",
+"fast": 0
+},
+{
+"id": "1y6ludh",
+"text": "29 crashes,",
+"fast": 0
+},
+{
+"id": "n74u17",
+"text": "29 crashes your way here.",
+"fast": 0
+},
+{
+"id": "4udmzp",
+"text": "29 crashes your way,",
+"fast": 0
+},
+{
+"id": "xa9xtv",
+"text": "30 crashes here.",
+"fast": 0
+},
+{
+"id": "q2b1gd",
+"text": "30 crashes,",
+"fast": 0
+},
+{
+"id": "1fguvxf",
+"text": "30 crashes your way here.",
+"fast": 0
+},
+{
+"id": "1a1gbzx",
+"text": "30 crashes your way,",
+"fast": 0
+},
+{
+"id": "7k418k",
+"text": "31 crashes here.",
+"fast": 0
+},
+{
+"id": "r6o9by",
+"text": "31 crashes,",
+"fast": 0
+},
+{
+"id": "1gv26md",
+"text": "32 crashes here.",
+"fast": 0
+},
+{
+"id": "sb1h7j",
+"text": "32 crashes,",
+"fast": 0
+},
+{
+"id": "r4wa12",
+"text": "33 crashes here.",
+"fast": 0
+},
+{
+"id": "tfep34",
+"text": "33 crashes,",
+"fast": 0
+},
+{
+"id": "1eqdfr",
+"text": "34 crashes here.",
+"fast": 0
+},
+{
+"id": "ujrwyp",
+"text": "34 crashes,",
+"fast": 0
+},
+{
+"id": "1apoitk",
+"text": "35 crashes here.",
+"fast": 0
+},
+{
+"id": "vo54ua",
+"text": "35 crashes,",
+"fast": 0
+},
+{
+"id": "kzim89",
+"text": "36 crashes here.",
+"fast": 0
+},
+{
+"id": "wsicpv",
+"text": "36 crashes,",
+"fast": 0
+},
+{
+"id": "1uagrm2",
+"text": "37 crashes here.",
+"fast": 0
+},
+{
+"id": "xwvklg",
+"text": "37 crashes,",
+"fast": 0
+},
+{
+"id": "14kav0r",
+"text": "38 crashes here.",
+"fast": 0
+},
+{
+"id": "z18sh1",
+"text": "38 crashes,",
+"fast": 0
+},
+{
+"id": "eu4yfg",
+"text": "39 crashes here.",
+"fast": 0
+},
+{
+"id": "105m0cm",
+"text": "39 crashes,",
+"fast": 0
+},
+{
+"id": "10o7q04",
+"text": "40 crashes here.",
+"fast": 0
+},
+{
+"id": "1r2f9em",
+"text": "40 crashes,",
+"fast": 0
+},
+{
+"id": "ay1tet",
+"text": "41 crashes here.",
+"fast": 0
+},
+{
+"id": "1s6sha7",
+"text": "41 crashes,",
+"fast": 0
+},
+{
+"id": "1k8zysm",
+"text": "42 crashes here.",
+"fast": 0
+},
+{
+"id": "1tb5p5s",
+"text": "42 crashes,",
+"fast": 0
+},
+{
+"id": "uiu27b",
+"text": "43 crashes here.",
+"fast": 0
+},
+{
+"id": "1ufix1d",
+"text": "43 crashes,",
+"fast": 0
+},
+{
+"id": "4so5m0",
+"text": "44 crashes here.",
+"fast": 0
+},
+{
+"id": "1vjw4wy",
+"text": "44 crashes,",
+"fast": 0
+},
+{
+"id": "1e3mazt",
+"text": "45 crashes here.",
+"fast": 0
+},
+{
+"id": "1wo9csj",
+"text": "45 crashes,",
+"fast": 0
+},
+{
+"id": "odgeei",
+"text": "46 crashes here.",
+"fast": 0
+},
+{
+"id": "1xsmko4",
+"text": "46 crashes,",
+"fast": 0
+},
+{
+"id": "1xoejsb",
+"text": "47 crashes here.",
+"fast": 0
+},
+{
+"id": "1ywzsjp",
+"text": "47 crashes,",
+"fast": 0
+},
+{
+"id": "17y8n70",
+"text": "48 crashes here.",
+"fast": 0
+},
+{
+"id": "108yg6",
+"text": "48 crashes,",
+"fast": 0
+},
+{
+"id": "i82qlp",
+"text": "49 crashes here.",
+"fast": 0
+},
+{
+"id": "24m6br",
+"text": "49 crashes,",
+"fast": 0
+},
+{
+"id": "1425i6d",
+"text": "50 crashes here.",
+"fast": 0
+},
+{
+"id": "t1ffdr",
+"text": "50 crashes,",
+"fast": 0
+},
+{
+"id": "1i7h1tu",
+"text": "This is a bad time for it.",
+"fast": 0
+},
+{
+"id": "11mcll5",
+"text": "Wet road crash spot, slow down.",
+"fast": 0
+},
+{
+"id": "1mtu86p",
+"text": "Slippery road crash spot, slow down.",
+"fast": 0
+},
+{
+"id": "uzh4ut",
+"text": "Dark crash spot, slow down.",
+"fast": 0
+},
+{
+"id": "1khzlyu",
+"text": "Roundabout.",
+"fast": 0
+},
+{
+"id": "1jqai1q",
+"text": "Side road.",
+"fast": 0
+},
+{
+"id": "9vcnz4",
+"text": "Keep your distance and check your mirrors.",
+"fast": 0
+},
+{
+"id": "fbzr6s",
+"text": "Look twice before you join.",
+"fast": 0
+},
+{
+"id": "1cq6th3",
+"text": "Watch for vehicles pulling out.",
+"fast": 0
+},
+{
+"id": "1x79w3c",
+"text": "Ease off and stay alert.",
+"fast": 0
+},
+{
+"id": "1dmt2zz",
+"text": "Keep well left and do not overtake.",
+"fast": 0
+},
+{
+"id": "1yqnav1",
+"text": "Leave a bigger gap and look far ahead.",
+"fast": 0
+},
+{
+"id": "un96nd",
+"text": "Check mirrors and blind spots for bicycles.",
+"fast": 0
+},
+{
+"id": "tqs60a",
+"text": "Look twice for motorbikes.",
+"fast": 0
+},
+{
+"id": "3tbe8r",
+"text": "Often someone on foot is hit.",
+"fast": 0
+},
+{
+"id": "s29ybi",
+"text": "Watch for people crossing.",
+"fast": 0
+},
+{
+"id": "j1wgw6",
+"text": "Often someone is turning right.",
+"fast": 0
+},
+{
+"id": "jkis3n",
+"text": "Watch for cars cutting across.",
+"fast": 0
+},
+{
+"id": "1oq4teb",
+"text": "Often someone is turning left.",
+"fast": 0
+},
+{
+"id": "1p7ytls",
+"text": "Check for bicycles on the inside.",
+"fast": 0
+},
+{
+"id": "1t9r349",
+"text": "Cars have ended up in the ditch.",
+"fast": 0
+},
+{
+"id": "fve2u4",
+"text": "Slow down and stay well on the road.",
+"fast": 0
+},
+{
+"id": "4c8i0f",
+"text": "Often a car leaves the road by itself.",
+"fast": 0
+},
+{
+"id": "1rl1ve5",
+"text": "Slow down early.",
+"fast": 0
+},
+{
+"id": "m8uuhv",
+"text": "Often someone skids.",
+"fast": 0
+},
+{
+"id": "16zqk0r",
+"text": "Brake early and gently.",
+"fast": 0
+},
+{
+"id": "48nfge",
+"text": "Often a parked car is hit.",
+"fast": 0
+},
+{
+"id": "kc3ix8",
+"text": "Give parked cars plenty of room.",
+"fast": 0
+},
+{
+"id": "1cynjff",
+"text": "Often someone is overtaking.",
+"fast": 0
+},
+{
+"id": "1wb60kc",
+"text": "Do not overtake here.",
+"fast": 0
+},
+{
+"id": "1lfxim8",
+"text": "Often someone is changing lane.",
+"fast": 0
+},
+{
+"id": "lxrjkk",
+"text": "Check mirrors and blind spots.",
+"fast": 0
+},
+{
+"id": "1d0n5cp",
+"text": "You have braked hard near here before.",
+"fast": 0
+},
+{
+"id": "1x6jwo9",
+"text": "Ease off early.",
+"fast": 0
+},
+{
+"id": "1ybl366",
+"text": "Low sun ahead.",
+"fast": 0
+},
+{
+"id": "1u1c2th",
+"text": "Slow down, and leave a bigger gap.",
+"fast": 0
+},
+{
+"id": "1wdlb3c",
+"text": "Steep hill down ahead.",
+"fast": 0
+},
+{
+"id": "40173d",
+"text": "Use a lower gear.",
+"fast": 0
+},
+{
+"id": "15vhlpr",
+"text": "Time for a break.",
+"fast": 0
+},
+{
+"id": "edq5ir",
+"text": "You have been driving for two hours.",
+"fast": 0
+},
+{
+"id": "1ng35cb",
+"text": "Stop for 15 minutes.",
+"fast": 0
+},
+{
+"id": "1sg41qt",
+"text": "Motorway.",
+"fast": 0
+},
+{
+"id": "10v16f8",
+"text": "Leave at least a two second gap, more in the wet.",
+"fast": 0
+},
+{
+"id": "py3r3c",
+"text": "Dual carriageway.",
+"fast": 0
+},
+{
+"id": "a19yme",
+"text": "Check mirrors and blind spots before changing lane.",
+"fast": 0
+},
+{
+"id": "aqst6i",
+"text": "Town traffic.",
+"fast": 0
+},
+{
+"id": "ofrqtn",
+"text": "City traffic.",
+"fast": 0
+},
+{
+"id": "w2dtd9",
+"text": "Check for bicycles before every turn.",
+"fast": 0
+},
+{
+"id": "121xjij",
+"text": "Open road.",
+"fast": 0
+},
+{
+"id": "r9syrv",
+"text": "Leave a big gap.",
+"fast": 0
+},
+{
+"id": "ch8x9n",
+"text": "Take care with bends, queues and oncoming traffic.",
+"fast": 0
+},
+{
+"id": "vjo7v7",
+"text": "Take care with queues and oncoming traffic.",
+"fast": 0
+},
+{
+"id": "3cmveo",
+"text": "This is a busier hour for crashes.",
+"fast": 0
+},
+{
+"id": "ys6yzz",
+"text": "over the limit.",
+"fast": 1
+},
+{
+"id": "1lqld8q",
+"text": "sharp bend.",
+"fast": 1
+},
+{
+"id": "aok12i",
+"text": "something close ahead.",
+"fast": 1
+},
+{
+"id": "8s350h",
+"text": "much too fast for the bend.",
+"fast": 1
+},
+{
+"id": "11ddafv",
+"text": "school.",
+"fast": 1
+},
+{
+"id": "10hrw9l",
+"text": "crossing, ford or tight spot.",
+"fast": 1
+},
+{
+"id": "1ass4ez",
+"text": "crossing.",
+"fast": 1
+},
+{
+"id": "1iec2kl",
+"text": "ford or tight spot.",
+"fast": 1
+},
+{
+"id": "3oawdr",
+"text": "you braked hard here before.",
+"fast": 1
+},
+{
+"id": "18eycsb",
+"text": "low sun.",
+"fast": 1
+},
+{
+"id": "77nqu8",
+"text": "flood risk.",
+"fast": 1
+},
+{
+"id": "b7anoq",
+"text": "crash spot.",
+"fast": 1
+},
+{
+"id": "4jhv96",
+"text": "snow.",
+"fast": 1
+},
+{
+"id": "1jkgq0t",
+"text": "ice risk.",
+"fast": 1
+},
+{
+"id": "1056vu1",
+"text": "wet road.",
+"fast": 1
+},
+{
+"id": "ykhln3",
+"text": "fog.",
+"fast": 1
+},
+{
+"id": "1qybj6q",
+"text": "strong wind.",
+"fast": 1
+},
+{
+"id": "v2330a",
+"text": "Heavy rain.",
+"fast": 0
+},
+{
+"id": "sj3hhb",
+"text": "Brake gently and leave up to ten times the usual gap.",
+"fast": 0
+},
+{
+"id": "15lekf8",
+"text": "Slow right down and leave a much bigger gap.",
+"fast": 0
+},
+{
+"id": "1wd0mzp",
+"text": "Use dipped headlights, slow down and leave a bigger gap.",
+"fast": 0
+},
+{
+"id": "1ayurs3",
+"text": "Hold the wheel firmly.",
+"fast": 0
+},
+{
+"id": "1ynevzj",
+"text": "Give bikes and high vehicles room.",
+"fast": 0
+},
+{
+"id": "136ffnz",
+"text": "Slow down and leave at least a four second gap.",
+"fast": 0
+},
+{
+"id": "iodb3z",
+"text": "Leave at least a four second gap.",
+"fast": 0
+},
+{
+"id": "wec05e",
+"text": "-12 degrees.",
+"fast": 0
+},
+{
+"id": "13vb9ti",
+"text": "It is about -12 degrees.",
+"fast": 0
+},
+{
+"id": "v9ys9t",
+"text": "-11 degrees.",
+"fast": 0
+},
+{
+"id": "12qy1xx",
+"text": "It is about -11 degrees.",
+"fast": 0
+},
+{
+"id": "u5lke8",
+"text": "-10 degrees.",
+"fast": 0
+},
+{
+"id": "11mku2c",
+"text": "It is about -10 degrees.",
+"fast": 0
+},
+{
+"id": "w2qg3c",
+"text": "-9 degrees.",
+"fast": 0
+},
+{
+"id": "as03sc",
+"text": "It is about -9 degrees.",
+"fast": 0
+},
+{
+"id": "uyd87r",
+"text": "-8 degrees.",
+"fast": 0
+},
+{
+"id": "9nmvwr",
+"text": "It is about -8 degrees.",
+"fast": 0
+},
+{
+"id": "tu00c6",
+"text": "-7 degrees.",
+"fast": 0
+},
+{
+"id": "8j9o16",
+"text": "It is about -7 degrees.",
+"fast": 0
+},
+{
+"id": "spmsgl",
+"text": "-6 degrees.",
+"fast": 0
+},
+{
+"id": "7ewg5l",
+"text": "It is about -6 degrees.",
+"fast": 0
+},
+{
+"id": "rl9kl0",
+"text": "-5 degrees.",
+"fast": 0
+},
+{
+"id": "6aj8a0",
+"text": "It is about -5 degrees.",
+"fast": 0
+},
+{
+"id": "qgwcpf",
+"text": "-4 degrees.",
+"fast": 0
+},
+{
+"id": "5660ef",
+"text": "It is about -4 degrees.",
+"fast": 0
+},
+{
+"id": "pcj4tu",
+"text": "-3 degrees.",
+"fast": 0
+},
+{
+"id": "41ssiu",
+"text": "It is about -3 degrees.",
+"fast": 0
+},
+{
+"id": "o85wy9",
+"text": "-2 degrees.",
+"fast": 0
+},
+{
+"id": "2xfkn9",
+"text": "It is about -2 degrees.",
+"fast": 0
+},
+{
+"id": "1iieukd",
+"text": "-1 degree.",
+"fast": 0
+},
+{
+"id": "1t2cro",
+"text": "It is about -1 degrees.",
+"fast": 0
+},
+{
+"id": "b5kede",
+"text": "0 degrees.",
+"fast": 0
+},
+{
+"id": "nf9fg6",
+"text": "It is about 0 degrees.",
+"fast": 0
+},
+{
+"id": "1kc34cw",
+"text": "1 degree.",
+"fast": 0
+},
+{
+"id": "ojmnbr",
+"text": "It is about 1 degrees.",
+"fast": 0
+},
+{
+"id": "deau4k",
+"text": "2 degrees.",
+"fast": 0
+},
+{
+"id": "pnzv7c",
+"text": "It is about 2 degrees.",
+"fast": 0
+},
+{
+"id": "eio205",
+"text": "3 degrees.",
+"fast": 0
+},
+{
+"id": "qsd32x",
+"text": "It is about 3 degrees.",
+"fast": 0
+},
+{
+"id": "fn19vq",
+"text": "4 degrees.",
+"fast": 0
+},
+{
+"id": "rwqayi",
+"text": "It is about 4 degrees.",
+"fast": 0
+},
+{
+"id": "grehrb",
+"text": "5 degrees.",
+"fast": 0
+},
+{
+"id": "t13iu3",
+"text": "It is about 5 degrees.",
+"fast": 0
+},
+{
+"id": "hvrpmw",
+"text": "6 degrees.",
+"fast": 0
+},
+{
+"id": "u5gqpo",
+"text": "It is about 6 degrees.",
+"fast": 0
+},
+{
+"id": "j04xih",
+"text": "7 degrees.",
+"fast": 0
+},
+{
+"id": "v9tyl9",
+"text": "It is about 7 degrees.",
+"fast": 0
+},
+{
+"id": "k4i5e2",
+"text": "8 degrees.",
+"fast": 0
+},
+{
+"id": "l8vd9n",
+"text": "9 degrees.",
+"fast": 0
+},
+{
+"id": "rxo91v",
+"text": "10 degrees.",
+"fast": 0
+},
+{
+"id": "t21gxg",
+"text": "11 degrees.",
+"fast": 0
+},
+{
+"id": "u6eot1",
+"text": "12 degrees.",
+"fast": 0
+},
+{
+"id": "varwom",
+"text": "13 degrees.",
+"fast": 0
+},
+{
+"id": "wf54k7",
+"text": "14 degrees.",
+"fast": 0
+},
+{
+"id": "xjicfs",
+"text": "15 degrees.",
+"fast": 0
+},
+{
+"id": "ynvkbd",
+"text": "16 degrees.",
+"fast": 0
+},
+{
+"id": "zs8s6y",
+"text": "17 degrees.",
+"fast": 0
+},
+{
+"id": "10wm02j",
+"text": "18 degrees.",
+"fast": 0
+},
+{
+"id": "120z7y4",
+"text": "19 degrees.",
+"fast": 0
+},
+{
+"id": "1sxsh04",
+"text": "20 degrees.",
+"fast": 0
+},
+{
+"id": "1u25ovp",
+"text": "21 degrees.",
+"fast": 0
+},
+{
+"id": "1v6iwra",
+"text": "22 degrees.",
+"fast": 0
+},
+{
+"id": "1waw4mv",
+"text": "23 degrees.",
+"fast": 0
+},
+{
+"id": "1xf9cig",
+"text": "24 degrees.",
+"fast": 0
+},
+{
+"id": "1yjmke1",
+"text": "25 degrees.",
+"fast": 0
+},
+{
+"id": "mvqai",
+"text": "26 degrees.",
+"fast": 0
+},
+{
+"id": "1r8y63",
+"text": "27 degrees.",
+"fast": 0
+},
+{
+"id": "2vm61o",
+"text": "28 degrees.",
+"fast": 0
+},
+{
+"id": "3zzdx9",
+"text": "29 degrees.",
+"fast": 0
+},
+{
+"id": "uwsmz9",
+"text": "30 degrees.",
+"fast": 0
+},
+{
+"id": "w15uuu",
+"text": "31 degrees.",
+"fast": 0
+},
+{
+"id": "x5j2qf",
+"text": "32 degrees.",
+"fast": 0
+},
+{
+"id": "y9wam0",
+"text": "33 degrees.",
+"fast": 0
+},
+{
+"id": "ze9ihl",
+"text": "34 degrees.",
+"fast": 0
+},
+{
+"id": "10imqd6",
+"text": "35 degrees.",
+"fast": 0
+},
+{
+"id": "11mzy8r",
+"text": "36 degrees.",
+"fast": 0
+},
+{
+"id": "12rd64c",
+"text": "37 degrees.",
+"fast": 0
+},
+{
+"id": "13vqdzx",
+"text": "38 degrees.",
+"fast": 0
+},
+{
+"id": "e9f4t",
+"text": "Watch for:",
+"fast": 0
+},
+{
+"id": "46qvts",
+"text": "Also,",
+"fast": 0
+},
+{
+"id": "1k9icpo",
+"text": "wet roads.",
+"fast": 0
+},
+{
+"id": "1lqvnpq",
+"text": "it is dark.",
+"fast": 0
+},
+{
+"id": "pvvieo",
+"text": "it will be dark soon.",
+"fast": 0
+},
+{
+"id": "hmpkf2",
+"text": "children may be going to or from school.",
+"fast": 0
+},
+{
+"id": "2k5yqx",
+"text": "No weather warnings.",
+"fast": 0
+},
+{
+"id": "vs7pni",
+"text": "low sun in the north.",
+"fast": 0
+},
+{
+"id": "1hloq6j",
+"text": "low sun in the north east.",
+"fast": 0
+},
+{
+"id": "mawhb4",
+"text": "low sun in the east.",
+"fast": 0
+},
+{
+"id": "1fggpg3",
+"text": "low sun in the south east.",
+"fast": 0
+},
+{
+"id": "z0s25i",
+"text": "low sun in the south.",
+"fast": 0
+},
+{
+"id": "1ft9bhl",
+"text": "low sun in the south west.",
+"fast": 0
+},
+{
+"id": "mnp3cm",
+"text": "low sun in the west.",
+"fast": 0
+},
+{
+"id": "1hyhc81",
+"text": "low sun in the north west.",
+"fast": 0
+},
+{
+"id": "16gglfc",
+"text": "You have been parked for ten minutes.",
+"fast": 0
+},
+{
+"id": "dehipp",
+"text": "Stopping in 30 seconds to save battery.",
+"fast": 0
+},
+{
+"id": "1v8e2ai",
+"text": "Tap the screen to carry on.",
+"fast": 0
+},
+{
+"id": "7o2ftd",
+"text": "Did you know?",
+"fast": 0
+},
+{
+"id": "1t60xtm",
+"text": "Nearly half of crashes happen at or near a junction.",
+"fast": 0
+},
+{
+"id": "1ville1",
+"text": "Look twice before you pull out.",
+"fast": 0
+},
+{
+"id": "1stnay",
+"text": "About half of drivers and riders in crashes were within three miles of home, where that was recorded.",
+"fast": 0
+},
+{
+"id": "7lz260",
+"text": "Stay sharp on roads you know well.",
+"fast": 0
+},
+{
+"id": "1nuxbae",
+"text": "Someone is hurt in a crash in Britain about every five minutes.",
+"fast": 0
+},
+{
+"id": "1j31mex",
+"text": "A bigger gap gives you more time.",
+"fast": 0
+},
+{
+"id": "9h2h3t",
+"text": "Friday, from 3 to 4 in the afternoon, has more crashes than any other hour of the week.",
+"fast": 0
+},
+{
+"id": "wlikju",
+"text": "Leave extra time for that trip.",
+"fast": 0
+},
+{
+"id": "1qpde6n",
+"text": "More than 8 in 10 crashes happen in fine weather.",
+"fast": 0
+},
+{
+"id": "trish1",
+"text": "Good weather still needs a good gap.",
+"fast": 0
+},
+{
+"id": "fyimzo",
+"text": "About 3 in 4 crashes happen on a dry road.",
+"fast": 0
+},
+{
+"id": "1e87eqb",
+"text": "Keep your gap, even when it is dry.",
+"fast": 0
+},
+{
+"id": "px3dhr",
+"text": "About 7 in 10 crashes happen in daylight.",
+"fast": 0
+},
+{
+"id": "65qjg2",
+"text": "Keep looking well ahead.",
+"fast": 0
+},
+{
+"id": "ophb1e",
+"text": "Only about 3 in 100 crashes happen on motorways.",
+"fast": 0
+},
+{
+"id": "71x32t",
+"text": "Take extra care after you leave one.",
+"fast": 0
+},
+{
+"id": "1d7awnv",
+"text": "Country roads have a third of crashes, but nearly two thirds of the fatal ones.",
+"fast": 0
+},
+{
+"id": "1jv2nlb",
+"text": "Slow down before bends.",
+"fast": 0
+},
+{
+"id": "f7lq6t",
+"text": "Roads with a 60 limit have 1 in 8 crashes, but nearly 1 in 3 fatal ones.",
+"fast": 0
+},
+{
+"id": "47ah1k",
+"text": "The limit is not a target.",
+"fast": 0
+},
+{
+"id": "jr76d1",
+"text": "More than 4 in 10 fatal crashes involve only one vehicle.",
+"fast": 0
+},
+{
+"id": "fkehzf",
+"text": "That includes people hit while walking.",
+"fast": 0
+},
+{
+"id": "djd8yz",
+"text": "Watch for people on foot.",
+"fast": 0
+},
+{
+"id": "1m9hh6n",
+"text": "More than 4 in 10 fatal crashes involve a vehicle leaving the road.",
+"fast": 0
+},
+{
+"id": "1f3wacr",
+"text": "Ease off before bends.",
+"fast": 0
+},
+{
+"id": "9010au",
+"text": "Motorbikes are in about 1 in 6 crashes, and nearly 1 in 4 fatal ones.",
+"fast": 0
+},
+{
+"id": "m4cyb8",
+"text": "Look once more for a motorbike.",
+"fast": 0
+},
+{
+"id": "qu0l2w",
+"text": "More than 1 in 7 crashes involve a bicycle.",
+"fast": 0
+},
+{
+"id": "1vohzun",
+"text": "Check for bicycles before you turn.",
+"fast": 0
+},
+{
+"id": "1npb95j",
+"text": "More than 1 in 7 crashes involve someone turning right.",
+"fast": 0
+},
+{
+"id": "zcs5vz",
+"text": "Wait for a clear gap.",
+"fast": 0
+},
+{
+"id": "1jdrpn0",
+"text": "About 1 in 5 fatal crashes happen between 10 at night and 5 in the morning.",
+"fast": 0
+},
+{
+"id": "t8u5xu",
+"text": "If you feel tired, stop for a break.",
+"fast": 0
+},
+{
+"id": "j6nbek",
+"text": "A quarter of crashes happen between 3 and 6 in the afternoon.",
+"fast": 0
+},
+{
+"id": "79geov",
+"text": "Leave a bit more room then.",
+"fast": 0
+},
+{
+"id": "1t04hg5",
+"text": "Nearly 3 in 4 fatal crashes were at places with no other crash on record.",
+"fast": 0
+},
+{
+"id": "hhffgd",
+"text": "Quiet roads need care too.",
+"fast": 0
+},
+{
+"id": "112a0mp",
+"text": "Friday, from 3 to 4 pm, is the worst hour of the week for crashes.",
+"fast": 0
+},
+{
+"id": "xuoaf4",
+"text": "It has about 25 times as many as the quietest hour.",
+"fast": 0
+},
+{
+"id": "138ogrm",
+"text": "Driving score.",
+"fast": 0
+},
+{
+"id": "1y4m6we",
+"text": "Trip score.",
+"fast": 0
+},
+{
+"id": "1tnlwtt",
+"text": "20 out of 100,",
+"fast": 0
+},
+{
+"id": "gnb9wy",
+"text": "21 out of 100,",
+"fast": 0
+},
+{
+"id": "12o4oz7",
+"text": "22 out of 100,",
+"fast": 0
+},
+{
+"id": "1ooy41g",
+"text": "23 out of 100,",
+"fast": 0
+},
+{
+"id": "bonh4l",
+"text": "24 out of 100,",
+"fast": 0
+},
+{
+"id": "xpgw6u",
+"text": "25 out of 100,",
+"fast": 0
+},
+{
+"id": "1jqab93",
+"text": "26 out of 100,",
+"fast": 0
+},
+{
+"id": "6pzoc8",
+"text": "27 out of 100,",
+"fast": 0
+},
+{
+"id": "sqt3eh",
+"text": "28 out of 100,",
+"fast": 0
+},
+{
+"id": "1ermigq",
+"text": "29 out of 100,",
+"fast": 0
+},
+{
+"id": "b2c45u",
+"text": "30 out of 100,",
+"fast": 0
+},
+{
+"id": "x35j83",
+"text": "31 out of 100,",
+"fast": 0
+},
+{
+"id": "1j3yyac",
+"text": "32 out of 100,",
+"fast": 0
+},
+{
+"id": "63obdh",
+"text": "33 out of 100,",
+"fast": 0
+},
+{
+"id": "s4hqfq",
+"text": "34 out of 100,",
+"fast": 0
+},
+{
+"id": "1e5b5hz",
+"text": "35 out of 100,",
+"fast": 0
+},
+{
+"id": "150il4",
+"text": "36 out of 100,",
+"fast": 0
+},
+{
+"id": "n5txnd",
+"text": "37 out of 100,",
+"fast": 0
+},
+{
+"id": "196ncpm",
+"text": "38 out of 100,",
+"fast": 0
+},
+{
+"id": "1v7grrv",
+"text": "39 out of 100,",
+"fast": 0
+},
+{
+"id": "ri6dgz",
+"text": "40 out of 100,",
+"fast": 0
+},
+{
+"id": "1dizsj8",
+"text": "41 out of 100,",
+"fast": 0
+},
+{
+"id": "ip5md",
+"text": "42 out of 100,",
+"fast": 0
+},
+{
+"id": "mjikom",
+"text": "43 out of 100,",
+"fast": 0
+},
+{
+"id": "18kbzqv",
+"text": "44 out of 100,",
+"fast": 0
+},
+{
+"id": "1ul5et4",
+"text": "45 out of 100,",
+"fast": 0
+},
+{
+"id": "hkurw9",
+"text": "46 out of 100,",
+"fast": 0
+},
+{
+"id": "13lo6yi",
+"text": "47 out of 100,",
+"fast": 0
+},
+{
+"id": "1pmhm0r",
+"text": "48 out of 100,",
+"fast": 0
+},
+{
+"id": "cm6z3w",
+"text": "49 out of 100,",
+"fast": 0
+},
+{
+"id": "17y0ms4",
+"text": "50 out of 100,",
+"fast": 0
+},
+{
+"id": "1tyu1ud",
+"text": "51 out of 100,",
+"fast": 0
+},
+{
+"id": "gyjexi",
+"text": "52 out of 100,",
+"fast": 0
+},
+{
+"id": "12zctzr",
+"text": "53 out of 100,",
+"fast": 0
+},
+{
+"id": "1p06920",
+"text": "54 out of 100,",
+"fast": 0
+},
+{
+"id": "bzvm55",
+"text": "55 out of 100,",
+"fast": 0
+},
+{
+"id": "y0p17e",
+"text": "56 out of 100,",
+"fast": 0
+},
+{
+"id": "1k1ig9n",
+"text": "57 out of 100,",
+"fast": 0
+},
+{
+"id": "717tcs",
+"text": "58 out of 100,",
+"fast": 0
+},
+{
+"id": "t218f1",
+"text": "59 out of 100,",
+"fast": 0
+},
+{
+"id": "1oduw39",
+"text": "60 out of 100,",
+"fast": 0
+},
+{
+"id": "bdk96e",
+"text": "61 out of 100,",
+"fast": 0
+},
+{
+"id": "xedo8n",
+"text": "62 out of 100,",
+"fast": 0
+},
+{
+"id": "1jf73aw",
+"text": "63 out of 100,",
+"fast": 0
+},
+{
+"id": "6ewge1",
+"text": "64 out of 100,",
+"fast": 0
+},
+{
+"id": "sfpvga",
+"text": "65 out of 100,",
+"fast": 0
+},
+{
+"id": "1egjaij",
+"text": "66 out of 100,",
+"fast": 0
+},
+{
+"id": "1g8nlo",
+"text": "67 out of 100,",
+"fast": 0
+},
+{
+"id": "nh22nx",
+"text": "68 out of 100,",
+"fast": 0
+},
+{
+"id": "19hvhq6",
+"text": "69 out of 100,",
+"fast": 0
+},
+{
+"id": "5sl3fa",
+"text": "70 out of 100,",
+"fast": 0
+},
+{
+"id": "rteihj",
+"text": "71 out of 100,",
+"fast": 0
+},
+{
+"id": "1du7xjs",
+"text": "72 out of 100,",
+"fast": 0
+},
+{
+"id": "txamx",
+"text": "73 out of 100,",
+"fast": 0
+},
+{
+"id": "muqpp6",
+"text": "74 out of 100,",
+"fast": 0
+},
+{
+"id": "18vk4rf",
+"text": "75 out of 100,",
+"fast": 0
+},
+{
+"id": "1uwdjto",
+"text": "76 out of 100,",
+"fast": 0
+},
+{
+"id": "hw2wwt",
+"text": "77 out of 100,",
+"fast": 0
+},
+{
+"id": "13wwbz2",
+"text": "78 out of 100,",
+"fast": 0
+},
+{
+"id": "1pxpr1b",
+"text": "79 out of 100,",
+"fast": 0
+},
+{
+"id": "m8fcqf",
+"text": "80 out of 100,",
+"fast": 0
+},
+{
+"id": "1898rso",
+"text": "81 out of 100,",
+"fast": 0
+},
+{
+"id": "1ua26ux",
+"text": "82 out of 100,",
+"fast": 0
+},
+{
+"id": "h9rjy2",
+"text": "83 out of 100,",
+"fast": 0
+},
+{
+"id": "13akz0b",
+"text": "84 out of 100,",
+"fast": 0
+},
+{
+"id": "1pbee2k",
+"text": "85 out of 100,",
+"fast": 0
+},
+{
+"id": "cb3r5p",
+"text": "86 out of 100,",
+"fast": 0
+},
+{
+"id": "ybx67y",
+"text": "87 out of 100,",
+"fast": 0
+},
+{
+"id": "1kcqla7",
+"text": "88 out of 100,",
+"fast": 0
+},
+{
+"id": "7cfydc",
+"text": "89 out of 100,",
+"fast": 0
+},
+{
+"id": "12o9m1k",
+"text": "90 out of 100,",
+"fast": 0
+},
+{
+"id": "1op313t",
+"text": "91 out of 100,",
+"fast": 0
+},
+{
+"id": "bose6y",
+"text": "92 out of 100,",
+"fast": 0
+},
+{
+"id": "xplt97",
+"text": "93 out of 100,",
+"fast": 0
+},
+{
+"id": "1jqf8bg",
+"text": "94 out of 100,",
+"fast": 0
+},
+{
+"id": "6q4lel",
+"text": "95 out of 100,",
+"fast": 0
+},
+{
+"id": "sqy0gu",
+"text": "96 out of 100,",
+"fast": 0
+},
+{
+"id": "1errfj3",
+"text": "97 out of 100,",
+"fast": 0
+},
+{
+"id": "1rgsm8",
+"text": "98 out of 100,",
+"fast": 0
+},
+{
+"id": "nsa7oh",
+"text": "99 out of 100,",
+"fast": 0
+},
+{
+"id": "iqoq0w",
+"text": "100 out of 100,",
+"fast": 0
+},
+{
+"id": "b51c47",
+"text": "excellent.",
+"fast": 0
+},
+{
+"id": "b51c45",
+"text": "excellent,",
+"fast": 0
+},
+{
+"id": "4b1lr0",
+"text": "good.",
+"fast": 0
+},
+{
+"id": "4b1lqy",
+"text": "good,",
+"fast": 0
+},
+{
+"id": "4a19sl",
+"text": "fair.",
+"fast": 0
+},
+{
+"id": "4a19sj",
+"text": "fair,",
+"fast": 0
+},
+{
+"id": "1we7et9",
+"text": "needs care.",
+"fast": 0
+},
+{
+"id": "1we7et7",
+"text": "needs care,",
+"fast": 0
+},
+{
+"id": "4kwco9",
+"text": "up 1.",
+"fast": 0
+},
+{
+"id": "96c7h8",
+"text": "down 1.",
+"fast": 0
+},
+{
+"id": "4kwcp6",
+"text": "up 2.",
+"fast": 0
+},
+{
+"id": "96c7i5",
+"text": "down 2.",
+"fast": 0
+},
+{
+"id": "4kwcq3",
+"text": "up 3.",
+"fast": 0
+},
+{
+"id": "96c7j2",
+"text": "down 3.",
+"fast": 0
+},
+{
+"id": "4kwcr0",
+"text": "up 4.",
+"fast": 0
+},
+{
+"id": "96c7jz",
+"text": "down 4.",
+"fast": 0
+},
+{
+"id": "4kwcrx",
+"text": "up 5.",
+"fast": 0
+},
+{
+"id": "96c7kw",
+"text": "down 5.",
+"fast": 0
+},
+{
+"id": "4kwcsu",
+"text": "up 6.",
+"fast": 0
+},
+{
+"id": "96c7lt",
+"text": "down 6.",
+"fast": 0
+},
+{
+"id": "4kwctr",
+"text": "up 7.",
+"fast": 0
+},
+{
+"id": "96c7mq",
+"text": "down 7.",
+"fast": 0
+},
+{
+"id": "4kwcuo",
+"text": "up 8.",
+"fast": 0
+},
+{
+"id": "96c7nn",
+"text": "down 8.",
+"fast": 0
+},
+{
+"id": "4kwcvl",
+"text": "up 9.",
+"fast": 0
+},
+{
+"id": "96c7ok",
+"text": "down 9.",
+"fast": 0
+},
+{
+"id": "93fid5",
+"text": "up 10.",
+"fast": 0
+},
+{
+"id": "ioqmz0",
+"text": "down 10.",
+"fast": 0
+},
+{
+"id": "93fie2",
+"text": "up 11.",
+"fast": 0
+},
+{
+"id": "ioqmzx",
+"text": "down 11.",
+"fast": 0
+},
+{
+"id": "93fiez",
+"text": "up 12.",
+"fast": 0
+},
+{
+"id": "ioqn0u",
+"text": "down 12.",
+"fast": 0
+},
+{
+"id": "93fifw",
+"text": "up 13.",
+"fast": 0
+},
+{
+"id": "ioqn1r",
+"text": "down 13.",
+"fast": 0
+},
+{
+"id": "93figt",
+"text": "up 14.",
+"fast": 0
+},
+{
+"id": "ioqn2o",
+"text": "down 14.",
+"fast": 0
+},
+{
+"id": "93fihq",
+"text": "up 15.",
+"fast": 0
+},
+{
+"id": "ioqn3l",
+"text": "down 15.",
+"fast": 0
+},
+{
+"id": "93fiin",
+"text": "up 16.",
+"fast": 0
+},
+{
+"id": "ioqn4i",
+"text": "down 16.",
+"fast": 0
+},
+{
+"id": "93fijk",
+"text": "up 17.",
+"fast": 0
+},
+{
+"id": "ioqn5f",
+"text": "down 17.",
+"fast": 0
+},
+{
+"id": "93fikh",
+"text": "up 18.",
+"fast": 0
+},
+{
+"id": "ioqn6c",
+"text": "down 18.",
+"fast": 0
+},
+{
+"id": "93file",
+"text": "up 19.",
+"fast": 0
+},
+{
+"id": "ioqn79",
+"text": "down 19.",
+"fast": 0
+},
+{
+"id": "93fj7e",
+"text": "up 20.",
+"fast": 0
+},
+{
+"id": "ioqnt9",
+"text": "down 20.",
+"fast": 0
+},
+{
+"id": "93fj8b",
+"text": "up 21.",
+"fast": 0
+},
+{
+"id": "ioqnu6",
+"text": "down 21.",
+"fast": 0
+},
+{
+"id": "93fj98",
+"text": "up 22.",
+"fast": 0
+},
+{
+"id": "ioqnv3",
+"text": "down 22.",
+"fast": 0
+},
+{
+"id": "93fja5",
+"text": "up 23.",
+"fast": 0
+},
+{
+"id": "ioqnw0",
+"text": "down 23.",
+"fast": 0
+},
+{
+"id": "93fjb2",
+"text": "up 24.",
+"fast": 0
+},
+{
+"id": "ioqnwx",
+"text": "down 24.",
+"fast": 0
+},
+{
+"id": "93fjbz",
+"text": "up 25.",
+"fast": 0
+},
+{
+"id": "ioqnxu",
+"text": "down 25.",
+"fast": 0
+},
+{
+"id": "93fjcw",
+"text": "up 26.",
+"fast": 0
+},
+{
+"id": "ioqnyr",
+"text": "down 26.",
+"fast": 0
+},
+{
+"id": "93fjdt",
+"text": "up 27.",
+"fast": 0
+},
+{
+"id": "ioqnzo",
+"text": "down 27.",
+"fast": 0
+},
+{
+"id": "93fjeq",
+"text": "up 28.",
+"fast": 0
+},
+{
+"id": "ioqo0l",
+"text": "down 28.",
+"fast": 0
+},
+{
+"id": "93fjfn",
+"text": "up 29.",
+"fast": 0
+},
+{
+"id": "ioqo1i",
+"text": "down 29.",
+"fast": 0
+},
+{
+"id": "93fk1n",
+"text": "up 30.",
+"fast": 0
+},
+{
+"id": "ioqoni",
+"text": "down 30.",
+"fast": 0
+},
+{
+"id": "93fk2k",
+"text": "up 31.",
+"fast": 0
+},
+{
+"id": "ioqoof",
+"text": "down 31.",
+"fast": 0
+},
+{
+"id": "93fk3h",
+"text": "up 32.",
+"fast": 0
+},
+{
+"id": "ioqopc",
+"text": "down 32.",
+"fast": 0
+},
+{
+"id": "93fk4e",
+"text": "up 33.",
+"fast": 0
+},
+{
+"id": "ioqoq9",
+"text": "down 33.",
+"fast": 0
+},
+{
+"id": "93fk5b",
+"text": "up 34.",
+"fast": 0
+},
+{
+"id": "ioqor6",
+"text": "down 34.",
+"fast": 0
+},
+{
+"id": "93fk68",
+"text": "up 35.",
+"fast": 0
+},
+{
+"id": "ioqos3",
+"text": "down 35.",
+"fast": 0
+},
+{
+"id": "93fk75",
+"text": "up 36.",
+"fast": 0
+},
+{
+"id": "ioqot0",
+"text": "down 36.",
+"fast": 0
+},
+{
+"id": "93fk82",
+"text": "up 37.",
+"fast": 0
+},
+{
+"id": "ioqotx",
+"text": "down 37.",
+"fast": 0
+},
+{
+"id": "93fk8z",
+"text": "up 38.",
+"fast": 0
+},
+{
+"id": "ioqouu",
+"text": "down 38.",
+"fast": 0
+},
+{
+"id": "93fk9w",
+"text": "up 39.",
+"fast": 0
+},
+{
+"id": "ioqovr",
+"text": "down 39.",
+"fast": 0
+},
+{
+"id": "93fkvw",
+"text": "up 40.",
+"fast": 0
+},
+{
+"id": "ioqphr",
+"text": "down 40.",
+"fast": 0
+},
+{
+"id": "1lsr3o3",
+"text": "Smooth driving, keep it up.",
+"fast": 0
+},
+{
+"id": "7da0sc",
+"text": "Ease off sooner when the limit drops.",
+"fast": 0
+},
+{
+"id": "n346xj",
+"text": "Look further ahead and brake earlier.",
+"fast": 0
+},
+{
+"id": "10d9bg1",
+"text": "Slow down before bends, not in them.",
+"fast": 0
+},
+{
+"id": "l3flf0",
+"text": "Press the accelerator more gently.",
+"fast": 0
+},
+{
+"id": "bmik",
+"text": "Leave a two second gap to the car ahead.",
+"fast": 0
+},
+{
+"id": "c1bqb5",
+"text": "This road.",
+"fast": 0
+},
+{
+"id": "1s3k9ux",
+"text": "Mostly bicycles.",
+"fast": 0
+},
+{
+"id": "khol4r",
+"text": "Mostly bicycles and motorbikes.",
+"fast": 0
+},
+{
+"id": "s0u4ye",
+"text": "Mostly bicycles and people on foot.",
+"fast": 0
+},
+{
+"id": "1a9fnfu",
+"text": "Mostly bicycles and cars turning right.",
+"fast": 0
+},
+{
+"id": "1czuytu",
+"text": "Mostly bicycles and bumps in queues.",
+"fast": 0
+},
+{
+"id": "xwkagq",
+"text": "Mostly bicycles and skids.",
+"fast": 0
+},
+{
+"id": "1xbu702",
+"text": "Mostly bicycles and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "xtoet6",
+"text": "Mostly motorbikes.",
+"fast": 0
+},
+{
+"id": "129gq2v",
+"text": "Mostly motorbikes and people on foot.",
+"fast": 0
+},
+{
+"id": "issqqj",
+"text": "Mostly motorbikes and cars turning right.",
+"fast": 0
+},
+{
+"id": "vr021v",
+"text": "Mostly motorbikes and bumps in queues.",
+"fast": 0
+},
+{
+"id": "1cmvqrv",
+"text": "Mostly motorbikes and skids.",
+"fast": 0
+},
+{
+"id": "1uiguo3",
+"text": "Mostly motorbikes and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "s9eoet",
+"text": "Mostly people on foot.",
+"fast": 0
+},
+{
+"id": "1w2ejva",
+"text": "Mostly people on foot and cars turning right.",
+"fast": 0
+},
+{
+"id": "1vbujum",
+"text": "Mostly people on foot and bumps in queues.",
+"fast": 0
+},
+{
+"id": "iwspba",
+"text": "Mostly people on foot and skids.",
+"fast": 0
+},
+{
+"id": "1g4z4ta",
+"text": "Mostly people on foot and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "w76kix",
+"text": "Mostly cars turning right.",
+"fast": 0
+},
+{
+"id": "v9m6vm",
+"text": "Mostly cars turning right and bumps in queues.",
+"fast": 0
+},
+{
+"id": "119koze",
+"text": "Mostly cars turning right and skids.",
+"fast": 0
+},
+{
+"id": "wl1tgy",
+"text": "Mostly cars turning right and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1kuosvl",
+"text": "Mostly bumps in queues.",
+"fast": 0
+},
+{
+"id": "rf01tu",
+"text": "Mostly bumps in queues and skids.",
+"fast": 0
+},
+{
+"id": "15niywq",
+"text": "Mostly bumps in queues and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1dhgcyh",
+"text": "Mostly skids.",
+"fast": 0
+},
+{
+"id": "1fusr6q",
+"text": "Mostly skids and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "gw2aa9",
+"text": "Mostly cars leaving the road.",
+"fast": 0
+},
+{
+"id": "yczj6l",
+"text": "Often bicycles.",
+"fast": 0
+},
+{
+"id": "4ajkof",
+"text": "Often bicycles and motorbikes.",
+"fast": 0
+},
+{
+"id": "1qy2cju",
+"text": "Often bicycles and people on foot.",
+"fast": 0
+},
+{
+"id": "1cftlge",
+"text": "Often bicycles and cars turning right.",
+"fast": 0
+},
+{
+"id": "1syl1vq",
+"text": "Often bicycles and bumps in queues.",
+"fast": 0
+},
+{
+"id": "1g9tka6",
+"text": "Often bicycles and skids.",
+"fast": 0
+},
+{
+"id": "17g6msm",
+"text": "Often bicycles and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "12zmhgu",
+"text": "Often motorbikes.",
+"fast": 0
+},
+{
+"id": "1vvl4zf",
+"text": "Often motorbikes and people on foot.",
+"fast": 0
+},
+{
+"id": "19zwwcv",
+"text": "Often motorbikes and cars turning right.",
+"fast": 0
+},
+{
+"id": "elgy8n",
+"text": "Often motorbikes and bumps in queues.",
+"fast": 0
+},
+{
+"id": "kym9fj",
+"text": "Often motorbikes and skids.",
+"fast": 0
+},
+{
+"id": "c7cbp3",
+"text": "Often motorbikes and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "vw9uyx",
+"text": "Often people on foot.",
+"fast": 0
+},
+{
+"id": "1fn2j62",
+"text": "Often people on foot and cars turning right.",
+"fast": 0
+},
+{
+"id": "15g6zn6",
+"text": "Often people on foot and bumps in queues.",
+"fast": 0
+},
+{
+"id": "1gm3q56",
+"text": "Often people on foot and skids.",
+"fast": 0
+},
+{
+"id": "jxjpjm",
+"text": "Often people on foot and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1ekfucd",
+"text": "Often cars turning right.",
+"fast": 0
+},
+{
+"id": "1lghzk6",
+"text": "Often cars turning right and bumps in queues.",
+"fast": 0
+},
+{
+"id": "1h8as1a",
+"text": "Often cars turning right and skids.",
+"fast": 0
+},
+{
+"id": "llzjvq",
+"text": "Often cars turning right and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "yr1pd1",
+"text": "Often bumps in queues.",
+"fast": 0
+},
+{
+"id": "34axme",
+"text": "Often bumps in queues and skids.",
+"fast": 0
+},
+{
+"id": "18b2soe",
+"text": "Often bumps in queues and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1enwk5p",
+"text": "Often skids.",
+"fast": 0
+},
+{
+"id": "1i16p7a",
+"text": "Often skids and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "r1u3np",
+"text": "Often cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1lkctv9",
+"text": "Look out for bicycles.",
+"fast": 0
+},
+{
+"id": "bglj",
+"text": "Look out for bicycles and motorbikes.",
+"fast": 0
+},
+{
+"id": "htme02",
+"text": "Look out for bicycles and people on foot.",
+"fast": 0
+},
+{
+"id": "1whpl4m",
+"text": "Look out for bicycles and cars turning right.",
+"fast": 0
+},
+{
+"id": "1vjbj8e",
+"text": "Look out for bicycles and bumps in queues.",
+"fast": 0
+},
+{
+"id": "tgkrpi",
+"text": "Look out for bicycles and skids.",
+"fast": 0
+},
+{
+"id": "1o8fe4e",
+"text": "Look out for bicycles and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "lwr6fa",
+"text": "Look out for motorbikes.",
+"fast": 0
+},
+{
+"id": "atmxn7",
+"text": "Look out for motorbikes and people on foot.",
+"fast": 0
+},
+{
+"id": "5ly3on",
+"text": "Look out for motorbikes and cars turning right.",
+"fast": 0
+},
+{
+"id": "1dn5pdb",
+"text": "Look out for motorbikes and bumps in queues.",
+"fast": 0
+},
+{
+"id": "13513mf",
+"text": "Look out for motorbikes and skids.",
+"fast": 0
+},
+{
+"id": "zmcvbj",
+"text": "Look out for motorbikes and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "g2dbhd",
+"text": "Look out for people on foot.",
+"fast": 0
+},
+{
+"id": "172bx0i",
+"text": "Look out for people on foot and cars turning right.",
+"fast": 0
+},
+{
+"id": "1m8fqyy",
+"text": "Look out for people on foot and bumps in queues.",
+"fast": 0
+},
+{
+"id": "1haw3g2",
+"text": "Look out for people on foot and skids.",
+"fast": 0
+},
+{
+"id": "o0g8kq",
+"text": "Look out for people on foot and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "rr71rp",
+"text": "Look out for cars turning right.",
+"fast": 0
+},
+{
+"id": "1mkjwda",
+"text": "Look out for cars turning right and bumps in queues.",
+"fast": 0
+},
+{
+"id": "1jt19dy",
+"text": "Look out for cars turning right and skids.",
+"fast": 0
+},
+{
+"id": "k6krlq",
+"text": "Look out for cars turning right and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "9k083h",
+"text": "Look out for bumps in queues.",
+"fast": 0
+},
+{
+"id": "pub4lq",
+"text": "Look out for bumps in queues and skids.",
+"fast": 0
+},
+{
+"id": "10wo4qu",
+"text": "Look out for bumps in queues and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "58k8yt",
+"text": "Look out for skids.",
+"fast": 0
+},
+{
+"id": "31ymwe",
+"text": "Look out for skids and cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1mojc65",
+"text": "Look out for cars leaving the road.",
+"fast": 0
+},
+{
+"id": "1epkq2v",
+"text": "Check your mirrors before you turn.",
+"fast": 0
+},
+{
+"id": "951kys",
+"text": "Look twice at junctions and check your mirrors.",
+"fast": 0
+},
+{
+"id": "ahf35k",
+"text": "Watch for people stepping out.",
+"fast": 0
+},
+{
+"id": "yguvds",
+"text": "Slow down early for bends.",
+"fast": 0
+},
+{
+"id": "1rt0ne3",
+"text": "Many kinds of crash here.",
+"fast": 0
+},
+{
+"id": "1jeznps",
+"text": "Leave extra room and look well ahead.",
+"fast": 0
+}
+],
+"own": {
+"clear": [],
+"calm": [
+{
+"id": "1roo6te",
+"text": "Drop your shoulders, and breathe out."
+},
+{
+"id": "1u04xqz",
+"text": "Settle in."
+},
+{
+"id": "kv1q93",
+"text": "There is no rush today."
+},
+{
+"id": "1vkwzbk",
+"text": "Soft hands on the wheel."
+},
+{
+"id": "mt33zi",
+"text": "Let the speed melt away."
+},
+{
+"id": "1btwllr",
+"text": "Gently ease off."
+},
+{
+"id": "1cu0y7",
+"text": "Breathe out, and ease your foot up."
+},
+{
+"id": "1juywiy",
+"text": "Slowly let the speed go."
+},
+{
+"id": "jammlr",
+"text": "Nice and steady."
+},
+{
+"id": "rh9tbo",
+"text": "Let that settle, and breathe."
+},
+{
+"id": "zrvs6r",
+"text": "Beautifully smooth."
+},
+{
+"id": "1s6zwyv",
+"text": "That was lovely and steady."
+},
+{
+"id": "jwehi3",
+"text": "Every drive is a fresh start."
+},
+{
+"id": "2ozmzo",
+"text": "Be kind to yourself, and go gently."
+},
+{
+"id": "2pdczf",
+"text": "Your body will thank you."
+},
+{
+"id": "v1bqb8",
+"text": "Thank you for driving gently today."
+}
+],
+"cordelia": [
+{
+"id": "11qm6w3",
+"text": "Do sit up, dear."
+},
+{
+"id": "1o1e7we",
+"text": "People can see in."
+},
+{
+"id": "ys4dzw",
+"text": "I have worn my good gloves, so drive accordingly."
+},
+{
+"id": "w2h0ek",
+"text": "We shall arrive with dignity, or not at all."
+},
+{
+"id": "16tejux",
+"text": "Gracefully, dear."
+},
+{
+"id": "1howdr1",
+"text": "We are not a delivery."
+},
+{
+"id": "17c6f0v",
+"text": "Slower."
+},
+{
+"id": "1236qrb",
+"text": "I wish to be admired."
+},
+{
+"id": "1iy44m0",
+"text": "We do not hurtle in this family."
+},
+{
+"id": "ekrubi",
+"text": "Speed is terribly common, dear."
+},
+{
+"id": "1ps2gwk",
+"text": "My hat was not designed for this."
+},
+{
+"id": "7no02i",
+"text": "Chin up."
+},
+{
+"id": "10avgx",
+"text": "We are about to be photographed."
+},
+{
+"id": "rvwj7t",
+"text": "Do look respectable for the picture."
+},
+{
+"id": "1bo2abw",
+"text": "I shall mention that at luncheon."
+},
+{
+"id": "uifjvb",
+"text": "One does like to be well informed."
+},
+{
+"id": "4flfuu",
+"text": "Splendid."
+},
+{
+"id": "z57zzg",
+"text": "I shall tell simply everyone."
+},
+{
+"id": "70mfym",
+"text": "Almost as smooth as my sherry trifle."
+},
+{
+"id": "kyo4mv",
+"text": "We shall say the gardener was driving."
+},
+{
+"id": "1x87gdc",
+"text": "I shall not be mentioning this at bridge club."
+},
+{
+"id": "a0jzq5",
+"text": "Somewhere with proper teacups, if you please."
+},
+{
+"id": "hd8lf3",
+"text": "Park straight, dear."
+},
+{
+"id": "1pef3qv",
+"text": "The neighbours are watching."
+}
+],
+"captain": [
+{
+"id": "1tjdn5h",
+"text": "All aboard."
+},
+{
+"id": "14uashs",
+"text": "Cast off when ready."
+},
+{
+"id": "lhl0jb",
+"text": "A fine day to leave harbour."
+},
+{
+"id": "cywkzz",
+"text": "Anchor up, and eyes on the horizon."
+},
+{
+"id": "703pfw",
+"text": "Trim the sails."
+},
+{
+"id": "1q07qhe",
+"text": "Half speed ahead."
+},
+{
+"id": "1cb1q71",
+"text": "Steady."
+},
+{
+"id": "15m7d99",
+"text": "You will have the mast off."
+},
+{
+"id": "o1cz3r",
+"text": "Ease her back, sailor."
+},
+{
+"id": "1jn97sj",
+"text": "Lighthouse off the bow."
+},
+{
+"id": "if4r8d",
+"text": "Look lively."
+},
+{
+"id": "92d5lx",
+"text": "Put that in the ship’s log."
+},
+{
+"id": "6iti7",
+"text": "Learned that the hard way, off Cromer."
+},
+{
+"id": "1jsjold",
+"text": "Smooth as a millpond."
+},
+{
+"id": "x14949",
+"text": "I would sail with you again."
+},
+{
+"id": "16emp8a",
+"text": "The parrot has asked to be let off."
+},
+{
+"id": "1pya849",
+"text": "Choppy waters, that."
+},
+{
+"id": "1oq8kyq",
+"text": "Drop anchor, and put the kettle on."
+},
+{
+"id": "of63rw",
+"text": "Safe in harbour."
+},
+{
+"id": "15uxczd",
+"text": "Well sailed."
+}
+],
+"nigel": [
+{
+"id": "9ifetd",
+"text": "I have checked my seat belt."
+},
+{
+"id": "8mo2bz",
+"text": "Twice."
+},
+{
+"id": "33bzyk",
+"text": "I am fine."
+},
+{
+"id": "tpkkor",
+"text": "Are you fine?"
+},
+{
+"id": "g1drf1",
+"text": "I packed sandwiches, in case of bends."
+},
+{
+"id": "10n91zn",
+"text": "Oh good."
+},
+{
+"id": "153ikqh",
+"text": "I like the slow bits."
+},
+{
+"id": "11yip3i",
+"text": "Lovely."
+},
+{
+"id": "1gt7jt2",
+"text": "Slower is lovely."
+},
+{
+"id": "1u8j9pj",
+"text": "My knuckles have gone white."
+},
+{
+"id": "1u74p0x",
+"text": "I am pressing a brake that is not there."
+},
+{
+"id": "1ip8jgs",
+"text": "I have started smiling already."
+},
+{
+"id": "xa6oi",
+"text": "I wish I did not know that."
+},
+{
+"id": "ekyckt",
+"text": "I shall think about that all night."
+},
+{
+"id": "11hrrqo",
+"text": "I only closed my eyes twice."
+},
+{
+"id": "kpgzae",
+"text": "I nearly enjoyed that."
+},
+{
+"id": "vyc78b",
+"text": "I may walk home."
+},
+{
+"id": "p4i8tt",
+"text": "I have eaten all the emergency mints."
+},
+{
+"id": "t36rce",
+"text": "Oh, thank goodness."
+},
+{
+"id": "1ijd8mb",
+"text": "We made it."
+},
+{
+"id": "1loheao",
+"text": "I never doubted you."
+},
+{
+"id": "4fegio",
+"text": "Much."
+}
+]
+}
+}

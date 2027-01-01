@@ -1,0 +1,48 @@
+name: Record voices
+# Turns tools/voice-lines.json into the recordings in voice/, and commits them. The same free method as the yoga app.
+on:
+  push:
+    branches: [main]
+    paths: [tools/voice-lines.json, tools/make_voice.py, .github/workflows/voice.yml]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: voice
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      matrix:
+        style: [clear, calm, cordelia, captain, nigel]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq espeak-ng ffmpeg
+      - run: pip install -q "torch==2.7.1" --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q "kokoro==0.9.4" "transformers<5" soundfile pip
+      - run: python tools/make_voice.py ${{ matrix.style }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: voice-${{ matrix.style }}
+          path: voice/${{ matrix.style }}.*
+          retention-days: 1
+  save:
+    needs: record
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: voice-*
+          path: voice
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add voice
+          git diff --cached --quiet || git commit -m "Record voices"
+          git pull --rebase origin main
+          git push
